@@ -18,6 +18,7 @@ export function notesPanel(examId, active, notes) {
     ${notes.length ? `<article class="surface exam-note" data-note-reader hidden>
       <h3 tabindex="-1" data-note-title></h3>
       <label class="exam-note-revised"><input type="checkbox" data-note-revised disabled> Mark this note revised</label>
+      <small class="topic-note-coverage" data-note-syllabus-coverage hidden>Covered by your syllabus checklist</small>
       <figure class="exam-note-visual" data-note-visual hidden>
         <a target="_blank" rel="noopener">
           <img decoding="async" alt="">
@@ -80,6 +81,7 @@ export function bindExamNotes(root, examId, notes, selectTab, progressKey, onRev
   const content = reader.querySelector('[data-note-content]');
   const search = root.querySelector('[data-notes-search]');
   const revisionInput = root.querySelector('[data-note-revised]');
+  const readerCoverage = reader.querySelector('[data-note-syllabus-coverage]');
   const visual = reader.querySelector('[data-note-visual]');
   const visualLink = visual.querySelector('a');
   const byId = new Map(notes.map(note => [note.id, note]));
@@ -91,13 +93,24 @@ export function bindExamNotes(root, examId, notes, selectTab, progressKey, onRev
   const progressCount = summary.querySelector('[data-note-progress]');
   let activeId;
   let request = 0;
+  let markedNotes = new Set();
+  let coveredNotes = new Set();
 
-  function syncRevision() {
-    const revised = new Set(readStored(progressKey, []).filter(id => byId.has(id)));
-    progressCount.textContent = `${revised.size} of ${notes.length} notes revised`;
-    revisionInput.checked = revised.has(activeId);
+  function syncReaderRevision() {
+    revisionInput.checked = markedNotes.has(activeId);
+    readerCoverage.hidden = markedNotes.has(activeId) || !coveredNotes.has(activeId);
+  }
+
+  function syncRevision(revision) {
+    markedNotes = revision.markedNotes;
+    coveredNotes = revision.coveredNotes;
+    const revised = notes.filter(({id}) => markedNotes.has(id) || coveredNotes.has(id));
+    progressCount.textContent = `${revised.length} of ${notes.length} notes revised`;
+    syncReaderRevision();
     for (const checkbox of root.querySelectorAll('[data-syllabus-note-revised]')) {
-      checkbox.checked = revised.has(checkbox.dataset.syllabusNoteRevised);
+      const id = checkbox.dataset.syllabusNoteRevised;
+      checkbox.checked = markedNotes.has(id);
+      checkbox.closest('label').querySelector('[data-note-syllabus-coverage]').hidden = checkbox.checked || !coveredNotes.has(id);
     }
   }
 
@@ -110,8 +123,7 @@ export function bindExamNotes(root, examId, notes, selectTab, progressKey, onRev
     } catch {
       status.textContent = 'Your device could not save this revision.';
     }
-    syncRevision();
-    onRevisionChange?.();
+    onRevisionChange();
   }
 
   revisionInput.onchange = () => changeRevision(activeId, revisionInput.checked);
@@ -126,7 +138,7 @@ export function bindExamNotes(root, examId, notes, selectTab, progressKey, onRev
     history.replaceState(null, '', url);
     reader.hidden = false;
     revisionInput.disabled = true;
-    syncRevision();
+    syncReaderRevision();
     title.textContent = note.title;
     const image = document.createElement('img');
     image.alt = `Visual study guide for ${note.title}`;
@@ -166,7 +178,8 @@ export function bindExamNotes(root, examId, notes, selectTab, progressKey, onRev
     row.innerHTML = `<button type="button" class="ui-button" data-note-id="${h(note.id)}"
       aria-label="Read notes for ${h(note.title)}">${abbreviated?'Read notes':h(note.title)}</button>
       <label><input type="checkbox" data-syllabus-note-revised="${h(note.id)}"
-        aria-label="Mark ${h(note.title)} revised"> Revised</label>`;
+        aria-label="Mark ${h(note.title)} revised"> Revised
+        <small class="topic-note-coverage" data-note-syllabus-coverage hidden>Covered by syllabus</small></label>`;
     const checkbox = row.querySelector('input');
     checkbox.onchange = () => changeRevision(note.id, checkbox.checked);
     return row;
@@ -195,8 +208,6 @@ export function bindExamNotes(root, examId, notes, selectTab, progressKey, onRev
     for (const note of matches) links.append(makeSyllabusRow(note, matches.length === 1));
     checkbox.closest('label').after(links);
   }
-  syncRevision();
-
   root.querySelectorAll('[data-note-id]').forEach(button => {
     button.onclick = () => {
       selectTab();

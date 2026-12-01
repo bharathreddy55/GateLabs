@@ -66,17 +66,19 @@ export function createExamPrep(examId){
   key(kind){return `exam-${kind}:${auth.currentUser?.uid}:${examId}`;},
   syllabusRevision(){
     const manual=new Set(read(this.key('progress')));
-    const revisedNotes=new Set(read(this.key('note-progress')));
+    const markedNotes=new Set(read(this.key('note-progress')));
+    const coveredNotes=new Set();
     const fromNotes=new Set();
     for(const [topic,noteIds] of linkedNotes){
-      if(noteIds.every(id=>revisedNotes.has(id))) fromNotes.add(topic);
+      if(noteIds.every(id=>markedNotes.has(id))) fromNotes.add(topic);
+      if(manual.has(topic)) for(const id of noteIds) coveredNotes.add(id);
     }
     const counts=sections.map(({topics},i)=>topics.filter((_,j)=>{
       const id=`${i}-${j}`;
       return manual.has(id)||fromNotes.has(id);
     }).length);
     const completed=counts.reduce((total,count)=>total+count,0);
-    return {manual,fromNotes,counts,percent:totalTopics?Math.round(completed/totalTopics*100):0};
+    return {manual,markedNotes,coveredNotes,fromNotes,counts,percent:totalTopics?Math.round(completed/totalTopics*100):0};
   },
   async load(){if(this.loaded)return;if(!this.loading)this.loading=this.loadLibrary().finally(()=>this.loading=null);return this.loading;},
   async loadLibrary(){
@@ -213,8 +215,11 @@ export function createExamPrep(examId){
     const syllabusPercent=root.querySelector('#syllabus-percent');
     const progressPercent=root.querySelector('[data-progress-percent]');
     const bar=root.querySelector('.syllabus-progress>div');
-    const refreshSyllabus=()=>{
-      const {manual,fromNotes,counts,percent}=this.syllabusRevision();
+    let refreshNotes;
+    const refreshRevision=()=>{
+      const revision=this.syllabusRevision();
+      const {manual,fromNotes,counts,percent}=revision;
+      refreshNotes?.(revision);
       for(const input of topics){
         input.checked=manual.has(input.dataset.topic);
         input.closest('label').querySelector('[data-topic-note-coverage]').hidden=!fromNotes.has(input.dataset.topic);
@@ -227,7 +232,7 @@ export function createExamPrep(examId){
       progressPercent.textContent=`${percent}%`;
       if(bar) bar.style.width=`${percent}%`;
     };
-    const refreshNotes=bindExamNotes(root,examId,notes,()=>this.selectTab('notes'),noteKey,refreshSyllabus);
+    refreshNotes=bindExamNotes(root,examId,notes,()=>this.selectTab('notes'),noteKey,refreshRevision);
     for(const input of topics){
       input.onchange=()=>{
         const manual=new Set(read(progressKey));
@@ -238,17 +243,16 @@ export function createExamPrep(examId){
         } catch {
           showToast('Your device could not save this revision.','warning');
         }
-        refreshSyllabus();
+        refreshRevision();
       };
     }
     this.revisionListener?.abort();
     this.revisionListener=new AbortController();
     window.addEventListener('storage',event=>{
       if(event.key!==null && event.key!==progressKey && event.key!==noteKey) return;
-      refreshNotes?.();
-      refreshSyllabus();
+      refreshRevision();
     },{signal:this.revisionListener.signal});
-    refreshSyllabus();
+    refreshRevision();
     bindMockLibrary(root);
     root.querySelectorAll('[data-prep-tab]').forEach(el=>{el.onclick=()=>this.selectTab(el.dataset.prepTab);el.onkeydown=event=>{const buttons=[...root.querySelectorAll('[data-prep-tab]')],index=buttons.indexOf(el);let next;if(event.key==='ArrowRight')next=(index+1)%buttons.length;if(event.key==='ArrowLeft')next=(index+buttons.length-1)%buttons.length;if(event.key==='Home')next=0;if(event.key==='End')next=buttons.length-1;if(next!==undefined){event.preventDefault();this.selectTab(buttons[next].dataset.prepTab);buttons[next].focus();}};});
     root.querySelector('[data-tabs-next]')?.addEventListener('click',()=>{const index=tabs.findIndex(([key])=>key===this.activeTab);this.selectTab(tabs[(index+1)%tabs.length][0]);});

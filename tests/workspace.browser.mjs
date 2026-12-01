@@ -144,6 +144,42 @@ try{
      await lcm.uncheck();
      await manualTopic.uncheck();
      await checkCoverage(0,0);
+
+     // Load the same kind of saved state as an existing Station Master account.
+     const savedTopics=Array.from({length:9},(_,i)=>`0-${i}`);
+     await page.evaluate(topics=>{
+       localStorage.setItem('exam-progress:exam-test-user:rrb',JSON.stringify(topics));
+     },savedTopics);
+     await page.locator('[data-prep-tab=progress]').click();
+     await page.reload();
+     await progress.locator('[data-note-progress]').waitFor();
+     await checkCoverage(9,23);
+     assert.equal(await progress.locator('[data-note-progress]').textContent(),'10 of 50 notes revised');
+
+     await page.locator('[data-prep-tab=syllabus]').click();
+     await syllabus.locator('.syllabus-section summary').first().click();
+     const algebraBadge=algebra.locator('..').locator('[data-note-syllabus-coverage]');
+     await algebraBadge.waitFor();
+     assert.equal(await algebra.isChecked(),false);
+     await algebra.check();
+     assert.equal(await algebraBadge.isHidden(),true);
+     assert.equal(await progress.locator('[data-note-progress]').textContent(),'10 of 50 notes revised');
+     await syllabus.locator('[data-topic="0-7"]').uncheck();
+     await checkCoverage(8,21);
+     assert.ok(await algebra.isChecked());
+     assert.equal(await progress.locator('[data-note-progress]').textContent(),'9 of 50 notes revised');
+
+     // One reading note is linked to both syllabus topics and counts only once.
+     await syllabus.locator('.syllabus-section summary').nth(2).click();
+     await syllabus.locator('[data-topic="2-6"]').check();
+     await syllabus.locator('[data-topic="2-7"]').check();
+     assert.equal(await progress.locator('[data-note-progress]').textContent(),'12 of 50 notes revised');
+     await syllabus.locator('[data-topic="2-7"]').uncheck();
+     assert.equal(await progress.locator('[data-note-progress]').textContent(),'10 of 50 notes revised');
+     await page.locator('[data-prep-tab=notes]').click();
+     await notesTab.locator('[data-note-section]').nth(2).locator('summary').click();
+     await notesTab.locator('[data-note-id="comprehension-main-idea"]').click();
+     await reader.locator('[data-note-syllabus-coverage]').waitFor();
    }
    if(route==='gate'){assert.match(await page.locator('.countdown-date').innerText(),/2027-02-06/);assert.equal(await page.locator('.countdown-badge').textContent(),'Official exam window');assert.notEqual(await page.locator('.countdown-number').innerText(),'—');assert.match(await page.locator('.countdown-hint').innerText(),/CS-specific/);}
    assert.ok(await page.locator('.countdown-spotlight').evaluate(el=>el.getBoundingClientRect().top<document.querySelector('.prep-tab-strip').getBoundingClientRect().top),'Countdown must precede the tabs');
