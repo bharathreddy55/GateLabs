@@ -308,6 +308,27 @@ try{
  await page.locator('[data-mock-subjects] details summary').first().click();
  await page.getByRole('button',{name:'Start 8-question mini-section'}).first().click();
  await page.getByRole('heading',{name:/mini-section/}).waitFor();
+ await page.evaluate(()=>{
+   const key='gate_attempts:exam-test-user';
+   const attempts=JSON.parse(localStorage.getItem(key) || '[]');
+   attempts.push({id:'railway-edition-legacy',examId:'rrb',mode:'full',scope:'RRB Station Master CBT · Practice model 14',
+     score:0,timestamp:new Date().toISOString()});
+   localStorage.setItem(key,JSON.stringify(attempts));
+ });
+ for(const [model,revision] of [[14,null],[17,'rail-reading-v1']]){
+   await page.goto('http://127.0.0.1:3011/#/rrb-station-master?tab=mocks');
+   const title=`RRB Station Master CBT · Practice model ${model}`;
+   const paper=page.locator('[data-panel=mocks] [data-library-card]').filter({has:page.getByRole('heading',{name:title,exact:true})});
+   await paper.getByRole('button',{name:'Start full mock'}).click({timeout:12000}).catch(async error=>{
+     throw new Error(`${error.message}\nRoute: ${page.url()}\nBrowser errors: ${errors.join(' | ')}\n${(await page.locator('body').innerText()).slice(-1200)}`);
+   });
+   await page.getByRole('heading',{name:`RRB Station Master CBT · Practice model ${model}`,exact:true}).waitFor();
+   const started=await page.evaluate(async()=>{
+     const {MockTest}=await import('/src/pages/ExamRunner.js');
+     return {revision:MockTest.pending.paperRevision ?? null,railway:MockTest.pending.questions.filter(q=>q.id.startsWith('rrb-rail-reading-')).length};
+   });
+   assert.deepEqual(started,{revision,railway:revision?4:0});
+ }
  await page.goto('http://127.0.0.1:3011/#/sbi-clerk?tab=notes&note=english-reading');
  const readingGuide=page.getByRole('img',{name:'Visual study guide for English Reading Comprehension'});
  await readingGuide.waitFor();

@@ -4,6 +4,10 @@ import { test } from 'node:test';
 import { EXAMS } from '../src/config/exams.js';
 import { stationMasterExpansion } from '../scripts/rrb-expansion/index.mjs';
 import { measureStationMasterSimilarity, similarityLimit } from '../scripts/rrb-paper-similarity.mjs';
+import { railwayReadingVariant, railReadingRevision } from '../src/config/railwayReading.js';
+import { selectRailwayPaperEdition } from '../src/utils/railwayPaperEdition.js';
+import { libraryPaperKey, sectionPaperKey } from '../src/utils/paperProgress.js';
+import { inspectPaper } from '../scripts/paper-quality.mjs';
 
 const published=(file)=>JSON.parse(readFileSync(new URL('../public/exams/'+file,import.meta.url),'utf8'));
 
@@ -34,4 +38,44 @@ test('each of the 105 Station Master practice model pairs is strictly below 15%'
   assert.deepEqual([...new Set(rows.flatMap(({left,right})=>[left,right]))],Array.from({length:15},(_,i)=>i+6));
   assert.equal(rows.length,105);
   for (const {left,right,percent} of rows) assert.ok(percent<similarityLimit,`Models ${left} and ${right}: ${percent}%`);
+});
+
+test('railway passages replace only four comprehension items in each selected model',()=>{
+  const papers=published('rrb.json');
+  const editions=papers.map(railwayReadingVariant);
+  const variants=editions.filter((paper,index)=>paper!==papers[index]);
+  assert.deepEqual(variants.map(paper=>Number(paper.title.match(/\d+$/)[0])),[8,11,14,17,20]);
+  for(const variant of variants){
+    const original=papers.find(paper=>paper.title===variant.title);
+    assert.deepEqual(inspectPaper({...variant,examId:'rrb',full:true,original:true}).errors,[]);
+    const changes=variant.questions.filter((question,index)=>question!==original.questions[index]);
+    assert.equal(changes.length,4);
+    assert.equal(new Set(changes.map(question=>question.passage)).size,1);
+    for(const question of changes){
+      assert.equal(question.section,'Logical Capability');
+      assert.equal(question.topic,'English reading comprehension');
+      assert.ok(question.passage.includes(question.solution.steps[0].quote));
+    }
+  }
+  // Baseline, all variants, and each single substitution test every pair of editions.
+  for(const bank of [editions,...variants.map(variant=>papers.map(p=>p.title===variant.title?variant:p))]){
+    const rows=measureStationMasterSimilarity(bank);
+    assert.equal(rows.length,105);
+    assert.ok(rows.every(row=>row.percent<similarityLimit));
+  }
+});
+
+test('completed papers and subject tests keep their original edition',()=>{
+  const paper=published('rrb.json').find(p=>p.title.endsWith('model 8'));
+  const key=libraryPaperKey(paper);
+  const edition=(attempts,sync='synced',pending)=>selectRailwayPaperEdition(paper,attempts,sync,pending);
+  assert.equal(edition([]).revision,railReadingRevision);
+  assert.equal(edition([{scope:paper.title}]),paper);
+  assert.equal(edition([{paperKey:key}]),paper);
+  assert.equal(edition([{paperKey:sectionPaperKey(key,'Data Analysis')}]),paper);
+  assert.equal(edition([{responses:[{id:paper.questions[0].id}]}]),paper);
+  assert.equal(edition([],'synced',{paperKey:key}),paper);
+  assert.equal(edition([],'offline'),paper);
+  assert.equal(edition([{paperKey:key,paperRevision:railReadingRevision}],'offline').revision,railReadingRevision);
+  assert.equal(edition([{paperKey:key,paperRevision:railReadingRevision},{scope:paper.title}]),paper);
 });

@@ -35,7 +35,7 @@ export const MockTest = {
     this.startExam({examId:'rrb',questions,title,
       full:false,minutes,study:{skill,returnTo: returnTo ?? '#/rrb-station-master',kind:outcome}});
   },
-  startExam({examId, questions, title, full=true, minutes, paperKey, study}) {
+  startExam({examId, questions, title, full=true, minutes, paperKey, paperRevision, study}) {
     const errors=validatePaper(examId,questions,full);
     if(errors.length) { showToast(errors.slice(0,3).join(' · '),'error'); return false; }
     this.stop(); this.result=null;this.saveMessage=null;
@@ -43,6 +43,7 @@ export const MockTest = {
     if(!Number.isFinite(duration)||duration<=0){showToast('Invalid test duration','error');return false;}
     this.pending={examId,questions,title,full,minutes:duration,ruleVersion:EXAMS[examId].version,ownerId:auth.currentUser?.uid,paperKey};
     if (study) this.pending.study=study;
+    if (paperRevision) this.pending.paperRevision=paperRevision;
     this.ownerId=auth.currentUser?.uid;
     window.location.hash='#/mock-test';
     if(document.getElementById('exam-root')) this.refresh();
@@ -470,6 +471,7 @@ export const MockTest = {
     });
     if (this.visited) result.responses.forEach(q=>{q.wasVisited=Boolean(this.visited[q.id]);});
     if (this.pending.paperKey) result.paperKey=this.pending.paperKey;
+    if (this.pending.paperRevision) result.paperRevision=this.pending.paperRevision;
     if (this.pending.study) result.study=this.pending.study;
     this.stop();this.result=result;
     try{result.id=crypto.randomUUID();const archived=await writeAttemptArchive(result.userId,[result]);const key=`exam-results:${result.userId}`;const rows=readStored(key,[]);rows.push(result);localStorage.setItem(key,JSON.stringify(archived?compactAttemptCache(rows):rows));localStorage.removeItem(activeKey);this.saveMessage='Saved on this device; syncing attempt history.';}catch{this.saveMessage='Device storage failed. Keep this review open until sync completes.';}

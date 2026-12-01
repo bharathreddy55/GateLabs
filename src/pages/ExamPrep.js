@@ -15,6 +15,8 @@ import { reviewSbiPractice } from '../utils/sbiPractice.js';
 import { MockTest } from './ExamRunner.js';
 import {dailyPractice} from '../components/RrbStudy.js';
 import {studyAttempts} from '../utils/rrbStudy.js';
+import {selectRailwayPaperEdition} from '../utils/railwayPaperEdition.js';
+import {hasRailwayReadingVariant} from '../config/railwayReading.js';
 import { showToast } from '../utils/toast';
 
 const sbiPapers = [
@@ -118,12 +120,17 @@ export function createExamPrep(examId){
     const historyPromise=getAttemptRecords();
     try{await this.load();this.loadError=null;}catch(error){this.loadError=error.message;}
     const uploads=read(this.key('papers'));
+    const history=await historyPromise;this.syncState=history.syncState;this.attempts=history.attempts.filter(a=>a.examId===examId);
+    const uid=auth.currentUser?.uid;
+    const active=read(`exam-active:${uid}`,null)?.pending;
+    const editions=examId==='rrb'?this.papers.map(paper=>selectRailwayPaperEdition(
+      paper,history.attempts.filter(a=>!a.examId || a.examId==='rrb'),history.syncState,active?.ownerId===uid?active:undefined
+    )):this.papers;
     this.paperKeys=new Map([
-      ...this.papers.map(paper=>[paper,libraryPaperKey(paper)]),
+      ...editions.map(paper=>[paper,libraryPaperKey(paper)]),
       ...uploads.map(paper=>[paper,libraryPaperKey(paper,true)])
     ]);
     this.available=[...this.paperKeys.keys()].sort((a,b)=>Number(!!this.paperView(a).errors.length)-Number(!!this.paperView(b).errors.length));
-    const history=await historyPromise;this.syncState=history.syncState;this.attempts=history.attempts.filter(a=>a.examId===examId);
     this.paperAttempts=indexPaperAttempts(this.attempts,this.available.flatMap(paper=>{
       const key=this.paperKeys.get(paper);
       return [
@@ -194,13 +201,28 @@ export function createExamPrep(examId){
     const key=this.paperKeys.get(paper);
     return this.paperAttempts.get(section ? sectionPaperKey(key,section) : key);
   },
-  startSection(index,name,mini=false){
-    const paper=this.available[index], exam=EXAMS[examId];
+  async paperForLaunch(index){
+    const shown=this.available[index];
+    if(examId!=='rrb' || !hasRailwayReadingVariant(shown)) return shown;
+    const original=this.papers.find(paper=>paper.title===shown.title);
+    if (!original) return shown;
+    const uid=auth.currentUser?.uid, route=location.hash;
+    const history=await getAttemptRecords({force:true});
+    if(auth.currentUser?.uid!==uid || location.hash!==route) return null;
+    const active=read(`exam-active:${uid}`,null)?.pending;
+    return selectRailwayPaperEdition(original,history.attempts.filter(a=>!a.examId || a.examId==='rrb'),
+      history.syncState,active?.ownerId===uid?active:undefined);
+  },
+  async startSection(index,name,mini=false){
+    const key=this.paperKeys.get(this.available[index]);
+    const paper=await this.paperForLaunch(index);
+    if(!paper) return;
+    const exam=EXAMS[examId];
     const section=this.paperView(paper).sections.get(name);
     const questions=mini?section.slice(0,8):section;
     const title=sectionPaperTitle(paper.title,mini?`${name} mini-section`:name);
-    const paperKey=sectionPaperKey(this.paperKeys.get(paper),mini?`${name} mini-section`:name);
-    MockTest.startExam({examId,questions,title,paperKey,full:false,minutes:practiceMinutes(exam,questions.length)});
+    const paperKey=sectionPaperKey(key,mini?`${name} mini-section`:name);
+    MockTest.startExam({examId,questions,title,paperKey,paperRevision:paper.revision,full:false,minutes:practiceMinutes(exam,questions.length)});
   },
   importPanel(){return `<details class="surface import-panel"><summary>Add your own paper <span>Advanced</span></summary><p>Import a reviewed JSON paper using the <a href="/exams/group2.json" target="_blank" rel="noopener">example format</a>. Required: title, provenance, questions with stable IDs, section, topic, options, answer key, marks, explanation and source.</p><label>Choose JSON file<input type="file" accept="application/json,.json" id="import-${examId}"></label><p id="import-status" role="status"></p></details>`;},
   weakTopics(){
@@ -293,7 +315,14 @@ export function createExamPrep(examId){
     root.querySelectorAll('[data-prep-tab]').forEach(el=>{el.onclick=()=>this.selectTab(el.dataset.prepTab);el.onkeydown=event=>{const buttons=[...root.querySelectorAll('[data-prep-tab]')],index=buttons.indexOf(el);let next;if(event.key==='ArrowRight')next=(index+1)%buttons.length;if(event.key==='ArrowLeft')next=(index+buttons.length-1)%buttons.length;if(event.key==='Home')next=0;if(event.key==='End')next=buttons.length-1;if(next!==undefined){event.preventDefault();this.selectTab(buttons[next].dataset.prepTab);buttons[next].focus();}};});
     root.querySelector('[data-tabs-next]')?.addEventListener('click',()=>{const index=tabs.findIndex(([key])=>key===this.activeTab);this.selectTab(tabs[(index+1)%tabs.length][0]);});
     root.querySelectorAll('[data-open-tab]').forEach(el=>el.onclick=()=>{this.selectTab(el.dataset.openTab);root.querySelector('[data-prep-tab][aria-selected="true"]')?.focus({preventScroll:true});root.querySelector('.prep-tabs').scrollIntoView({block:'start'});});
-    root.querySelectorAll('[data-paper]').forEach(el=>el.onclick=()=>{const p=this.available[Number(el.dataset.paper)];MockTest.startExam({examId,questions:p.questions,title:p.title,paperKey:this.paperKeys.get(p),full:p.full!==false,minutes:practiceMinutes(EXAMS[examId],p.questions.length)});});
+    root.querySelectorAll('[data-paper]').forEach(button=>button.onclick=async()=>{
+      const index=Number(button.dataset.paper);
+      const key=this.paperKeys.get(this.available[index]);
+      const paper=await this.paperForLaunch(index);
+      if(!paper) return;
+      MockTest.startExam({examId,questions:paper.questions,title:paper.title,paperKey:key,paperRevision:paper.revision,
+        full:paper.full!==false,minutes:practiceMinutes(EXAMS[examId],paper.questions.length)});
+    });
     root.querySelectorAll('[data-section]').forEach(el=>el.onchange=()=>{if(el.value)this.startSection(Number(el.dataset.section),el.value);});
     root.querySelectorAll('[data-launch-section]').forEach(el=>el.onclick=()=>this.startSection(Number(el.dataset.launchSection),el.dataset.examSubject));
     root.querySelectorAll('[data-launch-mini]').forEach(el=>el.onclick=()=>this.startSection(Number(el.dataset.launchMini),el.dataset.examSubject,true));
