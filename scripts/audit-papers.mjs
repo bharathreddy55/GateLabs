@@ -4,6 +4,7 @@ import { normaliseQuestions } from '../src/utils/examAdapters.js';
 import { parseExamText } from '../src/utils/parseExamText.js';
 import { reviewSbiPractice } from '../src/utils/sbiPractice.js';
 import { inspectPaper, crossPaperRepeats } from './paper-quality.mjs';
+import { measureStationMasterSimilarity, similarityLimit } from './rrb-paper-similarity.mjs';
 
 const publicDir=new URL('../public/',import.meta.url);
 const json=path=>JSON.parse(fs.readFileSync(new URL(path,publicDir),'utf8'));
@@ -59,7 +60,11 @@ function main() {
       console.log(row.title,JSON.stringify({choiceGroups:row.repeatedChoices.map(group=>group.map(q=>q.id)),stemPairs:row.similar}));
     }
   }
-  if(audit.some(row=>row.errors.length))process.exitCode=1;
+  const comparisons=measureStationMasterSimilarity(papers.filter(paper=>paper.examId==='rrb'));
+  const exceeded=comparisons.filter(row=>row.percent>=similarityLimit);
+  console.log(`Station Master models 6–20: ${comparisons.length} pairs checked, ${exceeded.length} at or above ${similarityLimit}%.`);
+  for(const {left,right,percent} of exceeded) console.error(`Station Master models ${left} and ${right}: ${percent}% similarity.`);
+  if(audit.some(row=>row.errors.length)||comparisons.length!==105||exceeded.length)process.exitCode=1;
 }
 
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url)main();

@@ -129,5 +129,7 @@ export function stationMasterReviewTopic(question) {
   const match = rules?.find(([pattern]) => pattern.test(title));
   const isSequence = question.section === 'Mental Reasoning' && /series|sequence|recurrence|progression|alternating gaps/i.test(title);
   const noteId = match?.[1] ?? (isSequence ? 'number-series' : fallback);
-  return {title, noteId};
+  const rule = question.solution?.rule;
+  const summary = noteId ? undefined : rule?.text ?? rule?.formula ?? question.solution?.steps?.[0]?.text;
+  return {title, noteId, ...(summary ? {summary} : {})};
 }

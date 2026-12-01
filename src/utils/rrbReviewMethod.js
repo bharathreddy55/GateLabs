@@ -177,6 +177,7 @@ export function rrbReviewMethod(question, solution, battery) {
   if (solution.rule?.formula) {
     return {heading:'Formula used', equation:solution.rule};
   }
+  if (solution.rule?.text) return {heading:'Rule used', text:solution.rule.text};
   const section = question.section;
   const scienceText = topic === 'Arithmetic and basic science' ? stationMasterReviewTopic(question)?.title ?? stem : topic;
   const appliedScienceRule = /^(Probability without replacement|Relative speed|Areas|Volumes|Heat and temperature)$/.test(topic)
