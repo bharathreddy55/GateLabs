@@ -1,5 +1,6 @@
 import { icon } from '../config/navigation.js';
-import { escapeHtml as h } from '../utils/examEngine.js';
+import { escapeHtml as h, practiceMinutes } from '../utils/examEngine.js';
+import { EXAMS } from '../config/exams.js';
 import { explainAnswer } from '../utils/answerSolutions.js';
 import { renderMath } from '../utils/documentLibraries.js';
 import { outcomeLabels as statuses } from '../utils/attemptInsights.js';
@@ -142,8 +143,16 @@ export function mountAnswerReview(root, {
   root.setAttribute('aria-labelledby','answer-review-heading');
   root.innerHTML = `<header class="review-header">
     <div class="review-title"><span aria-hidden="true">${icon('book')}</span><h2 id="answer-review-heading" tabindex="-1">Answer review</h2></div>
-    ${practise ? `<button type="button" class="ui-button" id="practise-weak" ${counts.wrong+counts.skipped===0?'disabled':''}>Retry missed questions</button>` : ''}
+    ${practise ? '<button type="button" class="ui-button" id="practise-weak" aria-haspopup="dialog">Retry missed questions</button>' : ''}
   </header>
+  ${practise ? `<dialog class="review-retry-dialog" aria-labelledby="review-retry-heading">
+    <h3 id="review-retry-heading">Which questions do you want to retry?</h3>
+    <div class="review-retry-options">
+      <button type="button" class="ui-button" data-retry-choice="wrong">Wrong questions only <span></span></button>
+      <button type="button" class="ui-button" data-retry-choice="marked">Wrong + marked for review <span></span></button>
+    </div>
+    <button type="button" class="ui-button" data-retry-cancel autofocus>Cancel</button>
+  </dialog>` : ''}
   <div class="review-filters" role="group" aria-label="Filter questions">
     ${groups.map(([key,label])=>`<button type="button" data-review-filter="${key}">${label} <span>${counts[key]}</span></button>`).join('')}
   </div>
@@ -162,6 +171,9 @@ export function mountAnswerReview(root, {
   </div>`;
   const palette = root.querySelector('[data-review-palette]');
   const content = root.querySelector('[data-review-content]');
+  const retryButton = root.querySelector('#practise-weak');
+  const retryDialog = root.querySelector('.review-retry-dialog');
+  const retryQuestions = includeMarked => responses.filter(q=>q.status==='wrong' || (includeMarked && q.markedForReview===true));
   let mistakesOnly = false;
   let visible, cursor, savingMark = false;
 
@@ -265,6 +277,7 @@ export function mountAnswerReview(root, {
     for(const button of root.querySelectorAll('.review-filters button')) {
       button.querySelector('span').textContent=counts[button.dataset.reviewFilter];
     }
+    if (retryButton) retryButton.disabled = retryQuestions(true).length===0;
   }
 
   root.onclick = async event => {
@@ -318,7 +331,21 @@ export function mountAnswerReview(root, {
         button.setAttribute('aria-pressed',String(bookmarks.includes(id)));
       }
     } else if (button.id==='practise-weak') {
-      practise();
+      for (const choice of retryDialog.querySelectorAll('[data-retry-choice]')) {
+        const count=retryQuestions(choice.dataset.retryChoice==='marked').length;
+        choice.disabled=count===0;
+        choice.querySelector('span').textContent=count
+          ? `${count} ${count===1?'question':'questions'} · ${practiceMinutes(EXAMS[examId],count)} min`
+          : '0 questions';
+      }
+      retryDialog.showModal();
+    } else if (button.hasAttribute('data-retry-cancel')) {
+      retryDialog.close();
+    } else if (button.dataset.retryChoice) {
+      const includeMarked=button.dataset.retryChoice==='marked';
+      const questions=retryQuestions(includeMarked);
+      retryDialog.close();
+      if (questions.length) practise(questions,practiceMinutes(EXAMS[examId],questions.length),includeMarked);
     }
   };
   setScope(state.scope?.indices,state.scope?.label,state.scope?.mistakesOnly);

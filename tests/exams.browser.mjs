@@ -174,6 +174,24 @@ try{
  assert.equal(await review.locator('[data-review-question]').count(),150);
  if(process.env.GATELABS_REVIEW_SCREENSHOTS)await review.screenshot({path:path.join(process.env.GATELABS_REVIEW_SCREENSHOTS,'review-desktop.png')});
  assert.equal(await page.locator('#practise-weak').isEnabled(),true);
+ const retry=page.getByRole('dialog',{name:'Which questions do you want to retry?'});
+ await page.locator('#practise-weak').click();
+ await retry.getByRole('button',{name:/Wrong questions only.*1 question · 1 min/}).waitFor();
+ await retry.getByRole('button',{name:/Wrong \+ marked for review.*2 questions · 2 min/}).waitFor();
+ await page.keyboard.press('Escape');
+ assert.equal(await retry.isVisible(),false);
+ for (const [option,indices] of [['wrong',[1]],['marked',[1,2]]]) {
+   await page.locator('#practise-weak').click();
+   await retry.locator(`[data-retry-choice="${option}"]`).click();
+   await page.getByRole('heading',{name:/^Retry wrong/}).waitFor();
+   const pending=await page.evaluate(async()=>{
+     const {MockTest}=await import('/src/pages/ExamRunner.js');
+     return {minutes:MockTest.pending.minutes,ids:MockTest.pending.questions.map(q=>q.id)};
+   });
+   assert.deepEqual(pending,{minutes:indices.length,ids:indices.map(i=>groupPaper.questions[i].id)});
+   await page.goto(`http://127.0.0.1:3011/#/mock-test?attempt=${encodeURIComponent(result.id)}`);
+   await review.getByRole('heading',{name:'Answer review',exact:true}).waitFor();
+ }
  await page.getByRole('link',{name:'Return to preparation'}).click();
  await page.locator('#prep-group2').waitFor();
  assert.equal(await page.locator('[data-topic]').first().isChecked(),true);

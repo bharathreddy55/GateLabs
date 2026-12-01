@@ -1,4 +1,7 @@
 import { EXAMS } from '../config/exams.js';
+export function practiceMinutes(exam, questionCount) {
+  return Math.max(1,Math.ceil(questionCount*exam.minutes/exam.count));
+}
 export const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function validQuestionImage(q) {
   return typeof q.questionImage==='string' && /^\/questions\/figures\/[a-z0-9-]+\.png$/.test(q.questionImage)

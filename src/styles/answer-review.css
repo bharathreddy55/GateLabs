@@ -10,6 +10,20 @@
 }
 
 .dark .answer-review { --review-good: #86dbb9; --review-bad: #ffc0b6; --review-marked: #c4a5ff; }
+
+.review-retry-dialog {
+  width: min(29rem, calc(100% - 2rem));
+  margin: auto;
+  padding: 1.25rem;
+  border: 1px solid var(--ws-line, currentColor);
+  border-radius: 1rem;
+  background: var(--ws-panel);
+  color: var(--ws-text);
+}
+.review-retry-dialog::backdrop { background: rgb(12 19 24 / 60%); }
+.review-retry-options { display: grid; gap: .5rem; margin-block: 1rem; }
+.review-retry-options button { display: grid; justify-items: start; text-align: left; }
+.review-retry-options span { color: var(--ws-muted); font-size: .875em; }
 .answer-review svg { width: 18px; height: 18px; flex: none; }
 .review-header, .review-title, .review-nav-heading, .review-card-footer, .cbat-result {
   display: flex;

@@ -1,6 +1,6 @@
 import { icon } from '../config/navigation.js';
 import { CBAT_BATTERIES, CBAT_PRACTICE_SETS } from '../config/rrbCbat.js';
-import { escapeHtml as h } from '../utils/examEngine.js';
+import { escapeHtml as h, practiceMinutes } from '../utils/examEngine.js';
 import { paperAttemptLabel } from '../utils/paperProgress.js';
 import '../styles/mock-library.css';
 
@@ -11,10 +11,6 @@ export function paperSourceLabel(paper) {
   if (/^official released paper\b/i.test(paper.provenance ?? '')) return 'Official released paper';
   if (/^gatelabs original\b/i.test(paper.provenance ?? '')) return 'GateLabs original';
   return paper.category || 'Practice paper';
-}
-
-export function practiceMinutes(exam, questionCount) {
-  return Math.max(1,Math.ceil(questionCount*exam.minutes/exam.count));
 }
 
 export function testStats(questions, minutes) {

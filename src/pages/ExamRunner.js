@@ -185,9 +185,9 @@ export const MockTest = {
           return null;
         }
       },
-      practise:()=>{
-        const questions=result.responses.filter(q=>q.status!=='correct');
-        this.startExam({examId:result.examId,questions,title:'Weak topic revision',full:false,minutes:Math.max(1,Math.ceil(questions.length*1.5))});
+      practise:(questions,minutes,includeMarked)=>{
+        const title=includeMarked?'Retry wrong and marked questions':'Retry wrong questions';
+        this.startExam({examId:result.examId,questions,title,full:false,minutes});
       }
     });
   },
