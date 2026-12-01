@@ -1,3 +1,4 @@
+import {currentRailwayEdition} from '../src/utils/railwayPaperEdition.js';
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { normaliseQuestions } from '../src/utils/examAdapters.js';
@@ -16,7 +17,7 @@ export function loadPublishedPapers() {
   papers.push({examId:'rrb', title:'Station Master targeted skill practice', questions:skillQuestions, full:false, original:true});
   for(const folder of ['exams/','exams/challenges/']){
     for(const file of files(folder).filter(name=>name.endsWith('.json')&&name!=='sbi-corrections.json')){
-      for(const paper of json(folder+file))papers.push({...paper,examId:file.slice(0,-5),full:paper.full!==false,original:true});
+      for(const paper of json(folder+file))papers.push({...currentRailwayEdition(paper),examId:file.slice(0,-5),full:paper.full!==false,original:true});
     }
   }
   const corrections=new Map(json('exams/sbi-corrections.json').map(paper=>[paper.file,paper]));

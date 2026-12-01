@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import { EXAMS } from '../src/config/exams.js';
 import { logicalReasoning, reserveDeductions } from './rrb-logical.mjs';
 import { stationMasterExpansion } from './rrb-expansion/index.mjs';
+import { addDiverseEditions } from './rrb-revision/diverse-editions.mjs';
 import { reviseStationMasterModels } from './rrb-revision/rebuild.mjs';
 import { copyeditStationMaster } from '../src/utils/rrbCopyedit.js';
 const banks={group2:[],rrb:[]};
@@ -331,7 +332,7 @@ for(const [exam,questions] of Object.entries(banks)){
    challengeOutput=[challengeFile,[...priorChallenges.map(paper=>({...paper,questions:paper.questions.map(copyeditStationMaster)})),extension.challenge]];
    const edited=papers.map(paper=>({...paper,questions:paper.questions.map(copyeditStationMaster)}));
    papers=[...edited.filter(item=>item.full!==false),...extension.papers,...edited.filter(item=>item.full===false),...extension.drills];
-   papers=reviseStationMasterModels(papers,challengeOutput[1]);
+   papers=addDiverseEditions(reviseStationMasterModels(papers,challengeOutput[1]),challengeOutput[1]);
    if(crossPaperRepeats([...papers,...challengeOutput[1]]).length)throw Error('Repeated question prompts across Station Master papers');
  }
  for(const candidate of papers) {

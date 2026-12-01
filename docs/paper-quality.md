@@ -29,3 +29,9 @@ The comparison normalizes the question text and masks numbers. Within the same e
 ## Question reports and corrections
 
 Answer Review opens a draft GitHub issue with the exam, paper and question revision. Confirm the issue against that question version and record the resolution in the issue. If a published key or explanation changes, add the exam ID, question ID, previous question revision, new version, date and a short correction summary to `src/config/questionCorrections.json`. Answer Review uses that entry to explain the change beside the saved result.
+
+## Station Master structural similarity
+
+New attempts on Models 6–20 use versioned questions and retain the railway comprehension passages. Completed and active papers use the saved edition. Models 1–5 stay fixed. The authoring check compares each revised model to earlier current models and also checks Models 7–20 against the original completed Model 6.
+
+Run `node scripts/rrb-structural-audit.mjs --comparison` to compare all 190 current model pairs with their baseline scores. A pair involving a revised model must have fewer than 15 one-to-one matches per 100 questions. Within a revised model, the audit rejects any flagged pair. It screens masked prompts, explanations and shared authored rules including inverse codes and relaxed versions of a constraint puzzle. Editorial review still matters for methods expressed in substantially different language. Build the editions with `node scripts/build-rrb-editions.mjs`.

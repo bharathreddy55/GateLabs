@@ -203,7 +203,7 @@ export function createExamPrep(examId){
   },
   async paperForLaunch(index){
     const shown=this.available[index];
-    if(examId!=='rrb' || !hasRailwayReadingVariant(shown)) return shown;
+    if(examId!=='rrb' || (!shown.diverseQuestions && !hasRailwayReadingVariant(shown))) return shown;
     const original=this.papers.find(paper=>paper.title===shown.title);
     if (!original) return shown;
     const uid=auth.currentUser?.uid, route=location.hash;

@@ -5,7 +5,7 @@ import { EXAMS } from '../src/config/exams.js';
 import { stationMasterExpansion } from '../scripts/rrb-expansion/index.mjs';
 import { measureStationMasterSimilarity, similarityLimit } from '../scripts/rrb-paper-similarity.mjs';
 import { railwayReadingVariant, railReadingRevision } from '../src/config/railwayReading.js';
-import { selectRailwayPaperEdition } from '../src/utils/railwayPaperEdition.js';
+import { currentRailwayEdition, diverseRevision, selectRailwayPaperEdition } from '../src/utils/railwayPaperEdition.js';
 import { libraryPaperKey, sectionPaperKey } from '../src/utils/paperProgress.js';
 import { inspectPaper } from '../scripts/paper-quality.mjs';
 
@@ -69,13 +69,39 @@ test('completed papers and subject tests keep their original edition',()=>{
   const paper=published('rrb.json').find(p=>p.title.endsWith('model 8'));
   const key=libraryPaperKey(paper);
   const edition=(attempts,sync='synced',pending)=>selectRailwayPaperEdition(paper,attempts,sync,pending);
-  assert.equal(edition([]).revision,railReadingRevision);
+  assert.equal(edition([]).revision,diverseRevision);
   assert.equal(edition([{scope:paper.title}]),paper);
   assert.equal(edition([{paperKey:key}]),paper);
   assert.equal(edition([{paperKey:sectionPaperKey(key,'Data Analysis')}]),paper);
   assert.equal(edition([{responses:[{id:paper.questions[0].id}]}]),paper);
   assert.equal(edition([],'synced',{paperKey:key}),paper);
   assert.equal(edition([],'offline'),paper);
+  assert.equal(edition([{paperKey:key,paperRevision:diverseRevision}],'offline').revision,diverseRevision);
+  assert.deepEqual(edition([]).questions,currentRailwayEdition(paper).questions);
   assert.equal(edition([{paperKey:key,paperRevision:railReadingRevision}],'offline').revision,railReadingRevision);
   assert.equal(edition([{paperKey:key,paperRevision:railReadingRevision},{scope:paper.title}]),paper);
+});
+
+
+test('current Station Master editions keep the completed sixth model and meet the structural limit',async()=>{
+  const {item,reason}=await import('../scripts/rrb-revision/structural-match.mjs');
+  const papers=published('rrb.json').filter(p=>/model \d+$/.test(p.title));
+  const editions=papers.map(currentRailwayEdition);
+  assert.equal(editions.length,20);
+  const profiles=editions.map(p=>p.questions.map(item));
+  const sixth=papers[5];
+  assert.equal(selectRailwayPaperEdition(sixth,[{paperKey:libraryPaperKey(sixth)}],'synced'),sixth);
+  const archivedSixth=sixth.questions.map(item);
+  for(const [index,current] of profiles.entries()){
+    if(index<5){assert.equal(editions[index],papers[index]);continue;}
+    assert.equal(editions[index].revision,diverseRevision);
+    assert.equal(current.length,100);
+    assert.ok(current.every((a,i)=>current.slice(i+1).every(b=>!reason(a,b))));
+    const others=profiles.slice(0,index);
+    if(index>5)others.push(archivedSixth);
+    for(const other of others){
+      const edges=current.reduce((count,a)=>count+other.filter(b=>reason(a,b)).length,0);
+      assert.ok(edges<15,'Too many structural matches for '+editions[index].title);
+    }
+  }
 });
