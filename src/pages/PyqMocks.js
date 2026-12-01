@@ -6,12 +6,26 @@ import { indexPaperAttempts, paperAttemptLabel } from '../utils/paperProgress.js
 import { db } from '../config/firebase';
 import { showToast } from '../utils/toast';
 import { MockTest } from './MockTest';
+import {gateNotePractice} from '../config/examStudyLinks.js';
+import {loadPublishedQuestions} from '../utils/questionBank.js';
 
 const yearTitle = year => `GATE CS ${year} question-bank practice`;
 const yearKey = year => `year:${year}`;
 
 export const PyqMocks = {
   async render() {
+    const note=new URLSearchParams(location.hash.split('?')[1]).get('note');
+    if (Object.hasOwn(gateNotePractice,note)) {
+      const {subject,ids,title}=gateNotePractice[note];
+      const questions=await loadPublishedQuestions({subject}).catch(()=>[]);
+      this.topicQuestions=normaliseQuestions('gate',questions.filter(q=>ids.includes(q.id)));
+      return `<section class="workspace-page"><header class="page-heading"><div><h1>${h(title)}</h1>
+        <a href="#/gate?tab=notes&amp;note=${encodeURIComponent(note)}">Return to notes</a></div></header>
+        <section class="surface"><h2>Previous-year practice</h2>
+        ${this.topicQuestions.length?`<ul>${this.topicQuestions.map(q=>`<li>${h(q.year)} · ${h(q.type)}${/^\/pyqs\/[\w-]+\.txt$/.test(q.source)?` · <a href="${h(q.source)}">Indexed source</a>`:''}</li>`).join('')}</ul>
+          <button class="ui-button" type="button" data-start-topic>Start topic practice</button>`:
+          '<p>The questions could not be loaded. Reload the page to try again.</p>'}</section></section>`;
+    }
     const [questions,{attempts}]=await Promise.all([db.getQuestions(),getAttemptRecords()]);
     const allQuestions=questions.filter(q=>!/sbi|english language|quantitative aptitude|reasoning ability/i.test(q.subject||''));
     const groups=Object.create(null);allQuestions.forEach(q=>{if(q.year)(groups[q.year]??=[]).push(q);});
@@ -37,6 +51,9 @@ export const PyqMocks = {
 
   async init() {
     window.scrollTo(0, 0);
+    document.querySelector('[data-start-topic]')?.addEventListener('click',()=>MockTest.startExam({
+      examId:'gate',questions:this.topicQuestions,title:'GATE previous-year topic practice',full:false,minutes:15
+    }));
 
     // Bind Start Mock button triggers
     document.querySelectorAll('.start-pyq-mock-btn').forEach(btn => {

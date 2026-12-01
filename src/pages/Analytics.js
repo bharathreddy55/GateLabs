@@ -1,5 +1,6 @@
 import {readStored} from '../utils/safeStorage.js';
 import {getAttemptRecords} from '../utils/attemptRepository.js';
+import {bindMistakeNotebook,mistakeNotebook} from '../components/RrbStudy.js';
 import { escapeHtml } from '../utils/examEngine.js';
 function safeAttempt(a){const clean=v=>{if(Array.isArray(v))return v.map(clean);if(v&&typeof v==='object')return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,clean(x)]));return typeof v==='string'?escapeHtml(v):v;};return clean(a);}
 import { EXAMS } from '../config/exams.js';
@@ -68,10 +69,23 @@ export const Analytics = {
     }
 
     // Aggregate stats
+    const notebook=!this.examFilter || this.examFilter==='rrb' ? mistakeNotebook(attempts,auth.currentUser?.uid) : '';
     const totalTests = attempts.length;
     const avgScore = (attempts.reduce((s, a) => s + a.score, 0) / totalTests).toFixed(1);
     const avgAccuracy = Math.round(attempts.reduce((s, a) => s + a.accuracy, 0) / totalTests);
     const totalMistakes = attempts.reduce((s, a) => s + (a.mistakes?.length || 0), 0);
+    const paperResults=new Map();
+    for (const attempt of attempts.filter(a=>a.mode==='full' && a.paperKey).slice().sort((a,b)=>Date.parse(a.timestamp)-Date.parse(b.timestamp))) {
+      const key=JSON.stringify([attempt.examId,attempt.paperKey,attempt.ruleVersion]);
+      if (!paperResults.has(key)) paperResults.set(key,[]);
+      paperResults.get(key).push(attempt);
+    }
+    const firstAttempts=[...paperResults.values()].map(records=>records[0]);
+    const retakes=[...paperResults.values()].flatMap(records=>records.slice(1));
+    const brief=records=>{
+      const scored=records.filter(a=>Number.isFinite(a.score) && a.totalPossibleMarks>0);
+      return scored.length?`${scored.length} scored · ${(scored.reduce((sum,a)=>sum+100*a.score/a.totalPossibleMarks,0)/scored.length).toFixed(1)}% average`:'No scored attempts';
+    };
 
     // Subject weakness analysis
     const subjectMistakeCounts = {};
@@ -83,6 +97,12 @@ export const Analytics = {
     return `
       <div class="flex flex-col gap-8">
         <!-- Page Header -->
+        ${notebook}
+        ${paperResults.size?`<section class="surface"><h3>Practice performance</h3><dl>
+          <div><dt>First full-mock attempts</dt><dd>${brief(firstAttempts)}</dd></div>
+          <div><dt>Full-mock retakes</dt><dd>${brief(retakes)}</dd></div>
+          <div><dt>Short practice</dt><dd>${brief(attempts.filter(a=>a.mode==='practice'))}</dd></div>
+        </dl></section>`:''}
         <div class="flex items-start justify-between gap-4 flex-wrap">
           <div>
             <h3 class="font-display font-extrabold text-2xl text-slate-900 dark:text-white">Results & mistakes</h3>
@@ -538,6 +558,7 @@ export const Analytics = {
   },
 
   init() {
+    bindMistakeNotebook(document.querySelector('[data-mistake-notebook]'),auth.currentUser?.uid);
     const host=document.getElementById('sub-page-container');
     host?.querySelector('[data-focus-attempt-report]')?.focus();
     if(this.viewMode==='list' && host && !document.getElementById('analytics-exam-filter')){

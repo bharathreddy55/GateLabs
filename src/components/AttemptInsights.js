@@ -227,11 +227,22 @@ export function mountAttemptInsights(root, result, openReview, {grouped=true} = 
     : null);
   const elapsed=Number.isInteger(result.timeSpentSeconds) && result.timeSpentSeconds>=0 ? result.timeSpentSeconds : null;
   const duration=Number.isInteger(result.durationSeconds) && result.durationSeconds>0 ? result.durationSeconds : null;
+  const timed=result.responses.flatMap((q,index)=>Number.isFinite(q.activeSeconds)?[{q,index}]:[]);
+  const slowWrong=timed.filter(({q})=>q.status==='wrong').sort((a,b)=>b.q.activeSeconds-a.q.activeSeconds).slice(0,5);
+  const skipped=result.responses.filter(q=>q.status==='skipped' && q.wasVisited===true).length;
+  const unseen=result.responses.filter(q=>q.wasVisited===false).length;
   root.innerHTML = `<h2>Result breakdown</h2><div class="insight-overview">
     ${outcomeCard(summary)}
     ${marks?marksCard(marks):''}
     ${elapsed===null?'':paceCard(elapsed,duration)}
-  </div>${grouped?groupCard():''}`;
+  </div>${timed.length?`<section class="surface"><h3>Question timing</h3>
+    <p>${timed.length} questions timed while the test tab was visible.</p>
+    ${result.examId==='sbi' && result.responses.some(q=>typeof q.wasVisited==='boolean')?`<p>${skipped} opened and skipped · ${unseen} never opened</p>`:''}
+    ${slowWrong.length?`<button class="ui-button" type="button" data-review-slowest>Review slowest incorrect answers (${slowWrong.length})</button>
+    <ul>${slowWrong.map(({q,index})=>`<li>Question ${index+1} · ${q.activeSeconds}s</li>`).join('')}</ul>`:''}</section>`:''}${grouped?groupCard():''}`;
+  root.querySelector('[data-review-slowest]')?.addEventListener('click',()=>openReview({
+    indices:slowWrong.map(({index})=>index),label:'Slowest incorrect answers',mistakesOnly:true
+  }));
   mountOutcomes(root.querySelector('.insight-outcomes'),summary,openReview);
   if(marks) mountMarks(root,marks);
   if(elapsed!==null) mountPace(root.querySelector('.insight-pace'),elapsed,summary.total);

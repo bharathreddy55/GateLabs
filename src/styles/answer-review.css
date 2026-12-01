@@ -341,7 +341,7 @@
 }
 .review-mistake-list strong { color: var(--ws-text); }
 .review-mistake-stem { color: var(--ws-muted); font-weight: 450; line-height: 1.4; }
-.review-topic {
+.review-topic, .review-report {
   margin-block: 16px;
   padding: 14px 16px;
   border: 1px solid var(--ws-border);

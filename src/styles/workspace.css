@@ -157,6 +157,20 @@ body,.app-shell,.landing-workspace{font-family:Inter,-apple-system,BlinkMacSyste
     font-weight: 700;
     color: var(--ws-primary);
 }
+[data-daily-practice] form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: .75rem;
+}
+[data-daily-practice] label {
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+    min-width: 0;
+}
+[data-daily-practice] select { max-width: 100%; }
+[data-mistake-notebook] article { margin-block: .5rem; }
 .exam-note [data-note-content] > h4 {
     margin-block: 1.25rem .375rem;
     color: var(--ws-text);

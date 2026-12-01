@@ -11,6 +11,7 @@ import { EXAM_CATALOG, icon } from '../config/navigation.js';
 import { escapeHtml as h, validatePaper, scorePaper } from '../utils/examEngine.js';
 import { showToast } from '../utils/toast';
 import { enterExamFullscreen, leaveExamFullscreen, fullscreenButton } from '../utils/examFullscreen.js';
+import { dailySkillSet, skillFor, skills, skillSet, studyState, updateStudy } from '../utils/rrbStudy.js';
 
 const paletteLabels={
   answered:'answered',
@@ -22,13 +23,26 @@ const paletteLabels={
 
 export const MockTest = {
   isTesting:false, pending:null, result:null, timer:null,
-  startExam({examId, questions, title, full=true, minutes, paperKey}) {
+  async startSkill(skill, {minutes=5, limit=3, returnTo, outcome='practice'}={}) {
+    if (!Object.hasOwn(skills, skill)) return;
+    const uid=auth.currentUser?.uid, hash=location.hash;
+    const {attempts}=await getAttemptRecords().catch(()=>({attempts:[]}));
+    if (uid!==auth.currentUser?.uid || hash!==location.hash) return;
+    const {seen}=studyState(uid);
+    const {questions,retry,mixed}=outcome==='daily'?dailySkillSet(skill,attempts,seen,minutes):skillSet(skill,attempts,seen,limit);
+    const title=outcome==='daily'?(retry?'Today’s practice · Review set':mixed?'Today’s practice · Fresh questions and review':'Today’s practice'):
+      `${retry?'Retry':outcome==='recall'?'Recall check':'Skill practice'} · ${skills[skill].title}`;
+    this.startExam({examId:'rrb',questions,title,
+      full:false,minutes,study:{skill,returnTo: returnTo ?? '#/rrb-station-master',kind:outcome}});
+  },
+  startExam({examId, questions, title, full=true, minutes, paperKey, study}) {
     const errors=validatePaper(examId,questions,full);
     if(errors.length) { showToast(errors.slice(0,3).join(' · '),'error'); return false; }
     this.stop(); this.result=null;this.saveMessage=null;
     const duration=full?EXAMS[examId].minutes:(minutes??EXAMS[examId].minutes);
     if(!Number.isFinite(duration)||duration<=0){showToast('Invalid test duration','error');return false;}
     this.pending={examId,questions,title,full,minutes:duration,ruleVersion:EXAMS[examId].version,ownerId:auth.currentUser?.uid,paperKey};
+    if (study) this.pending.study=study;
     this.ownerId=auth.currentUser?.uid;
     window.location.hash='#/mock-test';
     if(document.getElementById('exam-root')) this.refresh();
@@ -36,6 +50,10 @@ export const MockTest = {
   },
   reviewId(){return new URLSearchParams(location.hash.split('?')[1]||'').get('attempt');},
   render() {
+    if (new URLSearchParams(location.hash.split('?')[1]).get('resume')==='study' && !this.isTesting) {
+      this.result=null;
+      this.pending=null;
+    }
     const requested=this.reviewId();
     if(requested&&this.result?.id!==requested)return '<section id="exam-root" class="workspace-loading" data-load-attempt role="status">Loading your result…</section>';
     if(this.result) return this.renderResult();
@@ -95,6 +113,7 @@ export const MockTest = {
         <p id="result-save-status" role="status">${h(this.saveMessage||'Saved on this device.')}</p>
         <div class="button-row">
           <button id="open-answer-review" class="ui-button" type="button">Review answers</button>
+          ${/^#\/(?:mock-test\?attempt=|rrb-station-master)/.test(result.study?.returnTo ?? '') ? `<a href="${h(result.study.returnTo)}">Return to previous activity</a>` : ''}
           ${fromHistory ? '<a href="#/analytics">Back to attempt history</a>' : ''}
           <a href="#/${returnRoute}">Return to preparation</a>
           <button id="retry-save">Retry cloud sync</button>
@@ -109,13 +128,22 @@ export const MockTest = {
     const result=this.result;
     if(this.reviewAttemptId!==result.id || !this.reviewState){
       this.reviewAttemptId=result.id;
-      this.reviewState={};
+      const questionIndex=Number(new URLSearchParams(location.hash.split('?')[1]).get('question') ?? 0);
+      this.reviewState={index:Number.isInteger(questionIndex)?questionIndex:0};
     }
     const key=`exam-bookmarks:${auth.currentUser?.uid}:${result.examId}`;
     const readBookmarks=()=>{const list=readStored(key,[]);return Array.isArray(list)?list:[];};
     return mountAnswerReview(root,{
       responses:result.responses,
       examId:result.examId,
+      reportContext:{examId:result.examId,paper:result.scope,version:result.ruleVersion},
+      skillLink:result.examId==='rrb' ? (question,index)=>{
+        const skill=skillFor(question);
+        if (!skill) return '';
+        const note=skills[skill].note;
+        return `<div class="actions"><button type="button" class="ui-button" data-study-skill="${skill}" data-study-question="${index}">Practise this skill</button>
+          <a class="ui-button" href="#/rrb-station-master?tab=notes&amp;note=${note}">Open study note</a></div>`;
+      } : null,
       state:this.reviewState,
       renderContext:q=>renderQuestionContext(q,{examId:result.examId}),
       toggleReviewMark:async (index, marked)=>{
@@ -216,6 +244,13 @@ export const MockTest = {
     return this.visited[q.id] ? 'unanswered' : 'unvisited';
   },
   async init() {
+    const examRoot=document.getElementById('exam-root');
+    if (examRoot) examRoot.onclick=event=>{
+      const button=event.target.closest('[data-study-question]');
+      if (!button || !this.result) return;
+      const returnTo=`#/mock-test?attempt=${encodeURIComponent(this.result.id)}&question=${button.dataset.studyQuestion}`;
+      this.startSkill(button.dataset.studySkill,{returnTo,limit:1});
+    };
     const loader=document.querySelector('#exam-root[data-load-attempt]');
     if(loader){
       const requested=this.reviewId(), hash=location.hash, uid=auth.currentUser?.uid;
@@ -275,6 +310,7 @@ export const MockTest = {
       const refreshInsights=()=>mountAttemptInsights(insightsRoot,this.result,openReview);
       const openReview=this.initAnswerReview(reviewRoot,refreshInsights);
       refreshInsights();
+      if (new URLSearchParams(location.hash.split('?')[1]).has('question')) reviewRoot.scrollIntoView({block:'start'});
       if (document.querySelector('#exam-root a[href="#/analytics"]')) {
         document.querySelector('#exam-root h1').focus({preventScroll:true});
       }
@@ -290,6 +326,11 @@ export const MockTest = {
   begin() {
     this.questions=this.pending.questions;this.answers={};this.review={};this.visited={};this.currentIdx=0;
     this.startedAt=Date.now();this.deadline=this.startedAt+this.pending.minutes*60000;this.isTesting=true;
+    this.activeTime={};this.activeSince=document.hidden?null:performance.now();
+    this.pausedAt=null;
+    if (this.pending.study && !updateStudy(this.ownerId,state=>{
+      for (const question of this.questions) state.seen[question.id]=this.startedAt;
+    })) showToast('Practice exposure could not be saved on this device.','warning');
     if (!this.allowed(this.currentIdx)) this.currentIdx=this.nextIndex(1, -1);
     this.visited[this.questions[this.currentIdx].id]=true;
     this.paletteOpen=matchMedia('(min-width: 861px)').matches;
@@ -298,7 +339,24 @@ export const MockTest = {
     document.querySelector('.cbt-question')?.focus();
   },
   storageKey(){return `exam-active:${this.ownerId||auth.currentUser?.uid||'anonymous'}`;},
-  persist(){try{localStorage.setItem(this.storageKey(),JSON.stringify({pending:this.pending,answers:this.answers,review:this.review,visited:this.visited,currentIdx:this.currentIdx,startedAt:this.startedAt,deadline:this.deadline}));}catch{showToast('Device storage is full; keep this page open.','warning');}},
+  persist(){
+    this.recordQuestionTime();
+    try{localStorage.setItem(this.storageKey(),JSON.stringify({pending:this.pending,answers:this.answers,review:this.review,visited:this.visited,activeTime:this.activeTime,pausedAt:this.pausedAt,currentIdx:this.currentIdx,startedAt:this.startedAt,deadline:this.deadline}));}
+    catch{showToast('Device storage is full; keep this page open.','warning');}
+  },
+  recordQuestionTime(){
+    if (!this.isTesting) return;
+    const now=performance.now();
+    const id=this.questions[this.currentIdx]?.id;
+    if (id && this.activeTime && this.activeSince!=null) this.activeTime[id]=(this.activeTime[id]??0)+now-this.activeSince;
+    this.activeSince=document.hidden?null:now;
+  },
+  pauseStudy(){
+    this.pausedAt=Date.now();
+    this.persist();
+    this.stop();
+    this.pending=null;
+  },
   restore(){
     try {
       const saved=readStored(this.storageKey(),null);
@@ -306,6 +364,13 @@ export const MockTest = {
           saved.pending.ruleVersion!==EXAMS[saved.pending.examId]?.version ||
           validatePaper(saved.pending.examId,saved.pending.questions,saved.pending.full).length) return;
       Object.assign(this,saved);
+      if (saved.pending.study && Number.isFinite(saved.pausedAt)) {
+        const pauseLength=Math.max(0,Date.now()-saved.pausedAt);
+        this.deadline+=pauseLength;this.startedAt+=pauseLength;
+      }
+      this.pausedAt=null;
+      this.activeTime=saved.activeTime;
+      this.activeSince=document.hidden?null:performance.now();
       this.ownerId=saved.pending.ownerId;
       this.questions=saved.pending.questions;
       this.paletteOpen=matchMedia('(min-width: 861px)').matches;
@@ -314,13 +379,23 @@ export const MockTest = {
       this.visited[this.questions[this.currentIdx].id]=true;
       this.isTesting=true;
       this.installTimer();
+      this.persist();
       if (Date.now()>=this.deadline) this.submitExam();
       else this.refresh();
     } catch {
       showToast('Saved exam could not be restored.','warning');
     }
   },
-  installTimer(){clearInterval(this.timer);if(this.unloadHandler)window.removeEventListener('beforeunload',this.unloadHandler);this.unloadHandler=e=>{e.preventDefault();e.returnValue='';};window.addEventListener('beforeunload',this.unloadHandler);this.timer=setInterval(()=>this.tick(),1000);},
+  installTimer(){
+    clearInterval(this.timer);
+    this.timingListener?.abort();
+    this.timingListener=new AbortController();
+    const options={signal:this.timingListener.signal};
+    document.addEventListener('visibilitychange',()=>{if(this.isTesting)this.persist();},options);
+    window.addEventListener('pagehide',()=>{if(this.isTesting)this.persist();},options);
+    window.addEventListener('beforeunload',event=>{event.preventDefault();event.returnValue='';},options);
+    this.timer=setInterval(()=>this.tick(),1000);
+  },
   tick(){if(!this.isTesting)return;if(Date.now()>=this.deadline){this.submitExam();return;}if(!this.allowed(this.currentIdx))this.selectQuestion(this.nextIndex(1,-1));const el=document.getElementById('exam-clock');if(el)el.textContent=this.clockText();},
   canAnswer(){if(!this.isTesting)return false;if(Date.now()>=this.deadline||!this.allowed(this.currentIdx)){this.tick();return false;}return true;},
   activeSection(){const e=EXAMS[this.pending.examId];return e.sectionalMinutes&&this.pending.full?Math.max(0,Math.min(e.sections.length-1,Math.floor((Date.now()-this.startedAt)/(e.sectionalMinutes*60000)))):-1;},
@@ -353,6 +428,7 @@ export const MockTest = {
       return;
     }
     if (!this.allowed(index)) return;
+    this.recordQuestionTime();
     this.currentIdx=index;
     this.visited[this.questions[index].id]=true;
     this.persist();
@@ -376,8 +452,8 @@ export const MockTest = {
     if(this.isTesting)leaveExamFullscreen();
     this.isTesting=false;
     clearInterval(this.timer);
-    if(this.unloadHandler)window.removeEventListener('beforeunload',this.unloadHandler);
-    this.unloadHandler=null;
+    this.timingListener?.abort();
+    this.activeSince=null;
   },
   abandon(){this.stop();localStorage.removeItem(this.storageKey());this.pending=null;},
   resetForUser(){if(this.ownerId&&this.ownerId!==auth.currentUser?.uid){this.stop();this.pending=null;this.result=null;this.ownerId=null;}},
@@ -388,7 +464,13 @@ export const MockTest = {
     const now=Date.now();
     const timeSpentSeconds=Math.max(0,Math.min(durationSeconds,Math.floor((now-this.startedAt)/1000)));
     const result={...scorePaper(examId,this.questions,this.answers,this.review),examId,ruleVersion:EXAMS[examId].version,mode:this.pending.full?'full':'practice',scope:this.pending.title,timeSpentSeconds,durationSeconds,timestamp:new Date(now).toISOString(),userId:auth.currentUser?.uid};
+    this.recordQuestionTime();
+    if (this.activeTime) result.responses.forEach(q=>{
+      if (Number.isFinite(this.activeTime[q.id])) q.activeSeconds=Math.floor(this.activeTime[q.id]/1000);
+    });
+    if (this.visited) result.responses.forEach(q=>{q.wasVisited=Boolean(this.visited[q.id]);});
     if (this.pending.paperKey) result.paperKey=this.pending.paperKey;
+    if (this.pending.study) result.study=this.pending.study;
     this.stop();this.result=result;
     try{result.id=crypto.randomUUID();const archived=await writeAttemptArchive(result.userId,[result]);const key=`exam-results:${result.userId}`;const rows=readStored(key,[]);rows.push(result);localStorage.setItem(key,JSON.stringify(archived?compactAttemptCache(rows):rows));localStorage.removeItem(activeKey);this.saveMessage='Saved on this device; syncing attempt history.';}catch{this.saveMessage='Device storage failed. Keep this review open until sync completes.';}
     if(auth.currentUser?.uid!==result.userId)return;

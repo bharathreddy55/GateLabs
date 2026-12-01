@@ -6,6 +6,13 @@ import '../styles/mock-library.css';
 
 export const isPastPaper = paper => ['2025 memory-based','Practice reconstruction'].includes(paper.category);
 
+export function paperSourceLabel(paper) {
+  if (isPastPaper(paper)) return 'Memory-based reconstruction';
+  if (/^official released paper\b/i.test(paper.provenance ?? '')) return 'Official released paper';
+  if (/^gatelabs original\b/i.test(paper.provenance ?? '')) return 'GateLabs original';
+  return paper.category || 'Practice paper';
+}
+
 export function practiceMinutes(exam, questionCount) {
   return Math.max(1,Math.ceil(questionCount*exam.minutes/exam.count));
 }
@@ -74,6 +81,7 @@ function renderSubjects(subjects,exam,attemptCount) {
         <div><strong>${h(paper.title)}</strong><p>${testStats(questions,practiceMinutes(exam,questions.length))}</p>
         <span class="paper-attempt-label" data-completed="${attempts>0}">${paperAttemptLabel(attempts)}</span></div>
         <button type="button" class="ui-button" data-launch-section="${index}" data-exam-subject="${h(name)}">Start subject test ${icon('arrow')}</button>
+        ${exam.sectionalMinutes===20 && questions.length>=8?`<button type="button" class="ui-button" data-launch-mini="${index}" data-exam-subject="${h(name)}">Start 8-question mini-section</button>`:''}
       </li>`;
     }).join('')}</ul></details>`);
 }

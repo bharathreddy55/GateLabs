@@ -1,5 +1,7 @@
 import {escapeHtml as h} from '../utils/examEngine.js';
 import {readStored} from '../utils/safeStorage.js';
+import {skills} from '../utils/rrbStudy.js';
+import {gateNotePractice,mainsConnection} from '../config/examStudyLinks.js';
 
 const catalogs = import.meta.glob('../config/notes/*.json', {eager:true, import:'default'});
 
@@ -27,6 +29,7 @@ export function notesPanel(examId, active, notes) {
       </figure>
       <p data-note-status role="status"></p>
       <div data-note-content></div>
+      <div data-note-quiz hidden><button class="ui-button" type="button">Test myself</button><p></p></div>
     </article>
     <div class="surface exam-notes">
       <label for="notes-search-${examId}">Search topics or subjects</label>
@@ -73,7 +76,7 @@ export function formatNote(markdown) {
   }).join('');
 }
 
-export function bindExamNotes(root, examId, notes, selectTab, progressKey, onRevisionChange) {
+export function bindExamNotes(root, examId, notes, selectTab, progressKey, onRevisionChange, recall) {
   if (!notes.length) return;
   const reader = root.querySelector('[data-note-reader]');
   const title = reader.querySelector('[data-note-title]');
@@ -82,6 +85,7 @@ export function bindExamNotes(root, examId, notes, selectTab, progressKey, onRev
   const search = root.querySelector('[data-notes-search]');
   const revisionInput = root.querySelector('[data-note-revised]');
   const readerCoverage = reader.querySelector('[data-note-syllabus-coverage]');
+  const quiz = reader.querySelector('[data-note-quiz]');
   const visual = reader.querySelector('[data-note-visual]');
   const visualLink = visual.querySelector('a');
   const byId = new Map(notes.map(note => [note.id, note]));
@@ -152,6 +156,12 @@ export function bindExamNotes(root, examId, notes, selectTab, progressKey, onRev
     image.src = visualLink.href;
     content.replaceChildren();
     status.textContent = 'Loading notes…';
+    const skill = recall && Object.keys(skills).find(id=>skills[id].note===note.id);
+    quiz.hidden = !skill;
+    if (skill) {
+      quiz.querySelector('button').onclick = () => recall.start(skill);
+      quiz.querySelector('p').textContent = recall.summary(skill);
+    }
     if (focus) {
       title.focus();
       reader.scrollIntoView({block:'start'});
@@ -161,9 +171,13 @@ export function bindExamNotes(root, examId, notes, selectTab, progressKey, onRev
       if (!response.ok) throw new Error('Note unavailable');
       const markdown = await response.text();
       if (current !== request || !root.isConnected) return;
+      const mains=examId==='group2'?mainsConnection({note:id}):null;
+      const gate=examId==='gate' && Object.hasOwn(gateNotePractice,id);
       content.innerHTML = formatNote(markdown) + `<h4>Sources</h4><ul>
         ${note.sources.map(([label, link]) => `<li><a href="${h(link)}" target="_blank" rel="noopener">${h(label)}</a></li>`).join('')}
-        </ul><a class="ui-button" href="${h(note.notion)}" target="_blank" rel="noopener">Open in Notion ↗</a>`;
+        </ul><a class="ui-button" href="${h(note.notion)}" target="_blank" rel="noopener">Open in Notion ↗</a>
+        ${mains?`<a class="ui-button" href="${mains.href}">${mains.label}</a>`:''}
+        ${gate?`<a class="ui-button" href="#/pyq-mocks?note=${encodeURIComponent(id)}">Practise previous-year questions</a>`:''}`;
       status.textContent = '';
       revisionInput.disabled = false;
     } catch {

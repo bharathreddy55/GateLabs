@@ -184,7 +184,9 @@ export const RrbCbat = {
             const count=validCbatResult(key,last)?last.completions??1:0;
             return `<div><button type="button" class="ui-button ${set===1?'primary':''}" data-cbat-start="${battery.id}" data-cbat-set="${set}" aria-label="Start ${battery.title} Set ${set}">Start Set ${set} ${icon('arrow')}</button>
               <span class="paper-attempt-label" data-completed="${count>0}">${paperAttemptLabel(count)}</span>
-              ${count?`<p>Set ${set} · ${completedLabel(last)}</p>`:''}</div>`;
+              ${count?`<p>Set ${set} · ${completedLabel(last)}</p>`:''}
+              ${count && last.history?.length?`<details><summary>Recent sessions</summary><ul>${last.history.map(row=>
+                `<li>${new Date(row.timestamp).toLocaleDateString('en-IN')} · ${completedLabel(row)}${row.seconds===null?'':` · ${timeLabel(row.seconds)}`}</li>`).join('')}</ul></details>`:''}</div>`;
           }).join('')}<button type="button" class="ui-button" data-cbat-note="${battery.id}" aria-label="Read ${battery.title} notes">Read notes</button></div></article>`).join('')}</div></section>`;
   },
   start(battery,set){
@@ -274,7 +276,9 @@ export const RrbCbat = {
       const latest = Object.fromEntries(Object.entries(readStored(this.key,{})).filter(([id,summary])=>validCbatResult(id,summary)));
       const key=cbatResultKey(battery.id,set);
       const previous=latest[key];
-      latest[key] = {...result,completions:(previous?previous.completions??1:0)+1};
+      const elapsed=deadline===null?null:Math.max(0,Math.min(battery.seconds,Math.floor((Date.now()-deadline)/1000)+battery.seconds));
+      const history=[{...result,timestamp:new Date().toISOString(),seconds:elapsed},...(previous?.history??[])].slice(0,5);
+      latest[key] = {...result,completions:(previous?previous.completions??1:0)+1,history};
       localStorage.setItem(this.key,JSON.stringify(latest));
     } catch {
       saveWarning = '<p role="status">This browser could not save the result.</p>';

@@ -25,3 +25,7 @@ The expansion generator checks each key against its calculation, constraint chec
 The published-paper audit checks every pair of these 15 full papers. Run `node scripts/rrb-paper-similarity.mjs --details` to see all 105 comparisons. The check rejects a score of 15% or higher. Practice Models 1–5 and drills are outside this comparison.
 
 The comparison normalizes the question text and masks numbers. Within the same exam section, it looks for identical templates or substantial overlap of consecutive words. Reading comprehension also requires matching or similar passage evidence. The audit counts one-to-one question matches and divides by the size of the smaller paper. Review shared reasoning methods as part of editing since prose similarity alone cannot detect every equivalent problem.
+
+## Question reports and corrections
+
+Answer Review opens a draft GitHub issue with the exam, paper and question revision. Confirm the issue against that question version and record the resolution in the issue. If a published key or explanation changes, add the exam ID, question ID, previous question revision, new version, date and a short correction summary to `src/config/questionCorrections.json`. Answer Review uses that entry to explain the change beside the saved result.

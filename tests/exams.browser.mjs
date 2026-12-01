@@ -158,7 +158,7 @@ try{
  assert.equal(await page.evaluate(()=>document.activeElement?.id),'answer-review-heading');
  assert.equal(await review.locator('.review-card').count(),1);
  assert.equal(await review.locator('.review-steps li').count(),3);
- await review.locator('summary').click();
+ await review.getByText('View all choices',{exact:true}).click();
  assert.match(await review.locator('.review-choices').innerText(),/Correct · selected/);
  await review.locator('[data-bookmark]').click();
  assert.equal(await review.locator('[data-bookmark]').getAttribute('aria-pressed'),'true');
@@ -653,6 +653,9 @@ try{
  await page.getByRole('button',{name:'Back to batteries'}).click();
  const personality=page.locator('.mock-pick').filter({has:page.getByRole('heading',{name:'Personality',exact:true})});
  await personality.getByText('Completed 2 times',{exact:true}).waitFor();
+ await personality.getByText('Recent sessions',{exact:true}).click();
+ assert.equal(await personality.locator('details li:visible').count(),2);
+ assert.match(await personality.locator('details li').first().textContent(),/1\/8 completed/);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth),false);
  await page.getByRole('link',{name:'Stage 1 · CBT'}).click();
  await page.locator('#prep-rrb').waitFor();

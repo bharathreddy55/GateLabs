@@ -203,13 +203,20 @@ export function cbatSummary(questions, answers) {
   return { attempted, correct, total:questions.length };
 }
 
-export function validCbatResult(id, result) {
-  const battery = CBAT_BATTERIES.find(item=>item.id===id||CBAT_PRACTICE_SETS.some(set=>cbatResultKey(item.id,set)===id));
-  return !!battery && result?.total === battery.count &&
-    Object.keys(result).every(key=>['attempted','correct','total','completions'].includes(key)) &&
+function validSummary(battery,result) {
+  return result?.total === battery.count &&
     (!Object.hasOwn(result,'completions') || (Number.isSafeInteger(result.completions) && result.completions>=1)) &&
     Number.isInteger(result.attempted) && result.attempted >= 0 && result.attempted <= result.total &&
     (battery.seconds
       ? Number.isInteger(result.correct) && result.correct >= 0 && result.correct <= result.attempted
       : result.correct === null);
+}
+
+export function validCbatResult(id, result) {
+  const battery = CBAT_BATTERIES.find(item=>item.id===id||CBAT_PRACTICE_SETS.some(set=>cbatResultKey(item.id,set)===id));
+  return !!battery && validSummary(battery,result) &&
+    Object.keys(result).every(key=>['attempted','correct','total','completions','history'].includes(key)) &&
+    (result.history===undefined || (Array.isArray(result.history) && result.history.length<=5 && result.history.every(row=>
+      validSummary(battery,row) && Object.keys(row).every(key=>['attempted','correct','total','timestamp','seconds'].includes(key)) &&
+      Number.isFinite(Date.parse(row.timestamp)) && (battery.seconds ? Number.isInteger(row.seconds) && row.seconds>=0 && row.seconds<=battery.seconds : row.seconds===null))));
 }

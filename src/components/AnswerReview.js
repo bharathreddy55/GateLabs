@@ -6,6 +6,8 @@ import { outcomeLabels as statuses } from '../utils/attemptInsights.js';
 import { renderExamTable, renderQuestionContext } from './QuestionView.js';
 import { loadReviewTopic, renderReviewTopic, reviewTopic } from './ReviewTopic.js';
 import { copyeditStationMaster } from '../utils/rrbCopyedit.js';
+import { mainsConnection } from '../config/examStudyLinks.js';
+import {renderQuestionReport,updateReportLink} from './QuestionReport.js';
 
 const filters = [['all','All answers'],['wrong','Incorrect'],['skipped','Unanswered'],['correct','Correct']];
 const optionLetter = index => String.fromCharCode(65 + Number(index));
@@ -121,7 +123,7 @@ function sourceReference(q) {
 }
 
 export function mountAnswerReview(root, {
-  responses, state = {}, bookmarks = [], toggleBookmark, toggleReviewMark, practise, renderContext = renderQuestionContext, renderOption, examId, battery
+  responses, state = {}, bookmarks = [], toggleBookmark, toggleReviewMark, practise, skillLink, reportContext, renderContext = renderQuestionContext, renderOption, examId, battery
 }) {
   if (!root) return;
   const promptFor = question => examId === 'rrb' ? copyeditStationMaster(question).question : question.question;
@@ -140,7 +142,7 @@ export function mountAnswerReview(root, {
   root.setAttribute('aria-labelledby','answer-review-heading');
   root.innerHTML = `<header class="review-header">
     <div class="review-title"><span aria-hidden="true">${icon('book')}</span><h2 id="answer-review-heading" tabindex="-1">Answer review</h2></div>
-    ${practise ? `<button type="button" class="ui-button" id="practise-weak" ${counts.wrong+counts.skipped===0?'disabled':''}>Practise weak topics</button>` : ''}
+    ${practise ? `<button type="button" class="ui-button" id="practise-weak" ${counts.wrong+counts.skipped===0?'disabled':''}>Retry missed questions</button>` : ''}
   </header>
   <div class="review-filters" role="group" aria-label="Filter questions">
     ${groups.map(([key,label])=>`<button type="button" data-review-filter="${key}">${label} <span>${counts[key]}</span></button>`).join('')}
@@ -180,6 +182,7 @@ export function mountAnswerReview(root, {
     const q = item.question;
     const topic = mistakesOnly ? reviewTopic(q, examId) : null;
     const solution = explainAnswer(q, {examId,battery});
+    const mains=examId==='group2'?mainsConnection({question:q}):null;
     const saved = bookmarks.includes(q.id);
     palette.querySelector('[aria-current]')?.removeAttribute('aria-current');
     const current = palette.querySelector(`[data-review-question="${item.index}"]`);
@@ -199,9 +202,14 @@ export function mountAnswerReview(root, {
         <h3 class="review-question" tabindex="-1">${h(promptFor(q))}</h3>
         ${renderContext(q)}
         ${renderAnswers(q,renderOption)}
+        ${q.status==='wrong' && q.distractorNotes?.[q.userAnswer]?`<aside class="notice"><strong>Why this choice looks plausible</strong>
+          <p>${h(q.distractorNotes[q.userAnswer])}</p></aside>`:''}
         ${topic ? renderReviewTopic(topic, examId, solution) : ''}
         ${renderSolution(q, examId, battery, renderOption, solution)}
         ${sourceReference(q)}
+        ${skillLink?.(q, item.index) ?? ''}
+        ${mains?`<a class="ui-button" href="${mains.href}">${mains.label}</a>`:''}
+        ${renderQuestionReport(q, reportContext)}
       </div>
       <footer class="review-card-footer">
         <button type="button" class="ui-button" data-review-move="-1" ${cursor===0?'disabled':''}>Previous</button>
@@ -210,6 +218,7 @@ export function mountAnswerReview(root, {
       </footer>
     </article>`;
     if (topic) loadReviewTopic(content.querySelector('[data-review-topic-summary]'), topic, examId);
+    content.querySelector('[data-question-report] select')?.addEventListener('change',event=>updateReportLink(event.target,q.id));
     if (content.querySelector('.katex-render')) renderMath(content);
     if (focus) content.querySelector('.review-question').focus();
   }

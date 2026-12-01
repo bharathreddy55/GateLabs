@@ -4,6 +4,7 @@ import { normaliseQuestions } from '../src/utils/examAdapters.js';
 import { parseExamText } from '../src/utils/parseExamText.js';
 import { reviewSbiPractice } from '../src/utils/sbiPractice.js';
 import { inspectPaper, crossPaperRepeats } from './paper-quality.mjs';
+import { skillQuestions } from '../src/utils/rrbStudy.js';
 import { measureStationMasterSimilarity, similarityLimit } from './rrb-paper-similarity.mjs';
 
 const publicDir=new URL('../public/',import.meta.url);
@@ -12,6 +13,7 @@ const files=path=>fs.readdirSync(new URL(path,publicDir)).sort();
 
 export function loadPublishedPapers() {
   const papers=[];
+  papers.push({examId:'rrb', title:'Station Master targeted skill practice', questions:skillQuestions, full:false, original:true});
   for(const folder of ['exams/','exams/challenges/']){
     for(const file of files(folder).filter(name=>name.endsWith('.json')&&name!=='sbi-corrections.json')){
       for(const paper of json(folder+file))papers.push({...paper,examId:file.slice(0,-5),full:paper.full!==false,original:true});
