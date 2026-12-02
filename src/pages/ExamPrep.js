@@ -21,10 +21,16 @@ import { showToast } from '../utils/toast';
 
 const stationMasterShortNotes = `<section class="surface" aria-labelledby="rrb-short-notes">
   <h2 id="rrb-short-notes">Short notes</h2>
-  <a class="resource-row" href="https://app.notion.com/p/42aa289da24f81d8ab20c914eafd0300" target="_blank" rel="noopener">
-    <div>${icon('file')}<strong>Data Analysis</strong></div>
-    <span>Open in Notion ↗</span>
-  </a>
+  <div class="resource-list">
+    <a class="resource-row" href="https://app.notion.com/p/42aa289da24f81d8ab20c914eafd0300" target="_blank" rel="noopener">
+      <div>${icon('file')}<strong>Data Analysis</strong></div>
+      <span>Open in Notion ↗</span>
+    </a>
+    <a class="resource-row" href="https://app.notion.com/p/42aa289da24f8164b852cf7639fe2661" target="_blank" rel="noopener">
+      <div>${icon('file')}<strong>MODULE 1 - LESSON 2 Advanced Tabular Data Interpretation</strong></div>
+      <span>Open in Notion ↗</span>
+    </a>
+  </div>
 </section>`;
 
 const sbiPapers = [
