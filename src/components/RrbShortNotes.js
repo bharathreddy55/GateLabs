@@ -23,6 +23,7 @@ const shortNotes = {
           children: [
             { title: 'Lesson 1 · Bar Graph Interpretation', notionId: '42aa289da24f81a5842ce6a32e3ce006' },
             { title: 'Lesson 2 · Multiple Bar Graph Interpretation', notionId: '42aa289da24f8122aed9f20404bc70b0' },
+            { title: 'Lesson 3 · Stacked Bar Graph Interpretation', notionId: '42aa289da24f81a88588d3277624fdda' },
           ],
         },
       ],
