@@ -14,32 +14,11 @@ import { parseExamText } from '../utils/parseExamText.js';
 import { reviewSbiPractice } from '../utils/sbiPractice.js';
 import { MockTest } from './ExamRunner.js';
 import {dailyPractice} from '../components/RrbStudy.js';
+import { bindStationMasterShortNotes, stationMasterShortNotes } from '../components/RrbShortNotes.js';
 import {studyAttempts} from '../utils/rrbStudy.js';
 import {selectRailwayPaperEdition} from '../utils/railwayPaperEdition.js';
 import {hasRailwayReadingVariant} from '../config/railwayReading.js';
 import { showToast } from '../utils/toast';
-
-const stationMasterShortNotes = `<section class="surface" aria-labelledby="rrb-short-notes">
-  <h2 id="rrb-short-notes">Short notes</h2>
-  <div class="resource-list">
-    <a class="resource-row" href="https://app.notion.com/p/42aa289da24f81d8ab20c914eafd0300" target="_blank" rel="noopener">
-      <div>${icon('file')}<strong>Data Analysis</strong></div>
-      <span>Open in Notion ↗</span>
-    </a>
-    <a class="resource-row" href="https://app.notion.com/p/42aa289da24f8164b852cf7639fe2661" target="_blank" rel="noopener">
-      <div>${icon('file')}<strong>MODULE 1 - LESSON 2 Advanced Tabular Data Interpretation</strong></div>
-      <span>Open in Notion ↗</span>
-    </a>
-    <a class="resource-row" href="https://app.notion.com/p/42aa289da24f81a5842ce6a32e3ce006" target="_blank" rel="noopener">
-      <div>${icon('file')}<strong>MODULE 2 - LESSON 1 Bar Graph Interpretation</strong></div>
-      <span>Open in Notion ↗</span>
-    </a>
-    <a class="resource-row" href="https://app.notion.com/p/42aa289da24f8122aed9f20404bc70b0" target="_blank" rel="noopener">
-      <div>${icon('file')}<strong>Module 2 Lesson 2: Multiple Bar Graph Interpretation</strong></div>
-      <span>Open in Notion ↗</span>
-    </a>
-  </div>
-</section>`;
 
 const sbiPapers = [
   ...Array.from({length:8},(_,i)=>({file:`sbi_clerk_expected_2026_paper_${i+1}`,title:`Practice set ${i+1}`,category:'Practice set'})),
@@ -274,6 +253,7 @@ export function createExamPrep(examId){
     const root=document.getElementById(`prep-${examId}`);if(!root)return;
     localStorage.setItem('last-exam:'+auth.currentUser?.uid,examId);
     bindCountdowns();
+    if (examId==='rrb') bindStationMasterShortNotes(root);
     const progressKey=this.key('progress'),noteKey=this.key('note-progress');
     const dailyForm=root.querySelector('[data-daily-practice] form');
     if (dailyForm) dailyForm.onsubmit=event=>{

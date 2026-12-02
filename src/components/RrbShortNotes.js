@@ -1,0 +1,99 @@
+import { icon } from '../config/navigation.js';
+import { escapeHtml } from '../utils/examEngine.js';
+
+const shortNotes = {
+  title: 'Choose a subject',
+  children: [
+    { title: 'Basic Science and Mathematics' },
+    {
+      title: 'Data Analysis and Interpretation',
+      prompt: 'Choose a module.',
+      children: [
+        {
+          title: 'Module 1 · Tabular Data Interpretation',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'Lesson 1 · Data Analysis', notionId: '42aa289da24f81d8ab20c914eafd0300' },
+            { title: 'Lesson 2 · Advanced Tabular Data Interpretation', notionId: '42aa289da24f8164b852cf7639fe2661' },
+          ],
+        },
+        {
+          title: 'Module 2 · Bar Graphs',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'Lesson 1 · Bar Graph Interpretation', notionId: '42aa289da24f81a5842ce6a32e3ce006' },
+            { title: 'Lesson 2 · Multiple Bar Graph Interpretation', notionId: '42aa289da24f8122aed9f20404bc70b0' },
+          ],
+        },
+      ],
+    },
+    { title: 'Logical Capability' },
+    { title: 'Mental Reasoning' },
+  ],
+};
+
+export const stationMasterShortNotes = `
+  <section class="surface rrb-short-notes" aria-label="Short notes">
+    <button type="button" class="ui-button primary short-notes-trigger" data-short-notes-open
+      aria-haspopup="dialog" aria-controls="rrb-short-notes-dialog">
+      ${icon('book')} Short notes ${icon('arrow')}
+    </button>
+    <dialog class="short-notes-dialog" id="rrb-short-notes-dialog" aria-labelledby="rrb-short-notes-title">
+      <header class="short-notes-header">
+        <h2 id="rrb-short-notes-title">Short notes</h2>
+        <form method="dialog"><button class="ui-button" type="submit">Close</button></form>
+      </header>
+      <div data-short-notes-content></div>
+    </dialog>
+  </section>`;
+
+export function bindStationMasterShortNotes(root) {
+  const trigger = root.querySelector('[data-short-notes-open]');
+  const dialog = root.querySelector('#rrb-short-notes-dialog');
+  const content = dialog.querySelector('[data-short-notes-content]');
+  const trail = [shortNotes];
+
+  function render() {
+    const current = trail.at(-1);
+    const parents = trail.slice(1, -1);
+    const options = current.children ?? [];
+    const rows = options.map(({ title, notionId }, index) => {
+      const label = `<strong>${escapeHtml(title)}</strong>`;
+      return notionId
+        ? `<a class="short-notes-choice" href="https://app.notion.com/p/${notionId}" target="_blank" rel="noopener">
+            ${label}<span class="short-notes-link-label">Open in Notion ↗</span>
+          </a>`
+        : `<button type="button" class="short-notes-choice" data-short-notes-choice="${index}">
+            ${label}${icon('arrow')}
+          </button>`;
+    }).join('');
+
+    content.innerHTML = `
+      ${trail.length > 1 ? '<button class="ui-button short-notes-back" type="button" data-short-notes-back>← Back</button>' : ''}
+      ${parents.length ? `<p class="short-notes-path">${parents.map(({ title }) => escapeHtml(title)).join(' › ')}</p>` : ''}
+      <h3 tabindex="-1">${escapeHtml(current.title)}</h3>
+      ${current.prompt ? `<p>${escapeHtml(current.prompt)}</p>` : ''}
+      ${rows ? `<div class="short-notes-choices">${rows}</div>` : '<p>No short notes are available for this subject yet.</p>'}`;
+
+    if (dialog.open) content.querySelector('h3').focus();
+  }
+
+  trigger.addEventListener('click', () => {
+    trail.length = 1;
+    render();
+    dialog.showModal();
+    content.querySelector('h3').focus();
+  });
+  content.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (button?.hasAttribute('data-short-notes-back')) {
+      trail.pop();
+    } else if (button?.hasAttribute('data-short-notes-choice')) {
+      trail.push(trail.at(-1).children[Number(button.dataset.shortNotesChoice)]);
+    } else {
+      return;
+    }
+    render();
+  });
+  dialog.addEventListener('close', () => trigger.focus());
+}

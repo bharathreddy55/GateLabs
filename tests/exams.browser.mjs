@@ -242,6 +242,50 @@ try{
  await page.locator('#prep-rrb').scrollIntoViewIfNeeded();
  await page.screenshot({path:'artifacts/exams/rrb-mobile-dark.png',fullPage:false});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Mobile page must not overflow horizontally');
+ await page.getByRole('tab',{name:'My progress'}).click();
+ const shortNotesButton=page.getByRole('button',{name:'Short notes',exact:true});
+ assert.equal(await shortNotesButton.evaluate(button=>getComputedStyle(button).animationName),'short-notes-pulse');
+ await page.emulateMedia({reducedMotion:'reduce'});
+ assert.equal(await shortNotesButton.evaluate(button=>getComputedStyle(button).animationName),'none');
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await shortNotesButton.click();
+ const shortNotes=page.getByRole('dialog',{name:'Short notes'});
+ assert.deepEqual((await shortNotes.locator('[data-short-notes-choice]').allTextContents()).map(label=>label.trim()),[
+   'Basic Science and Mathematics','Data Analysis and Interpretation','Logical Capability','Mental Reasoning'
+ ]);
+ for (const subject of ['Basic Science and Mathematics','Logical Capability','Mental Reasoning']) {
+   await shortNotes.getByRole('button',{name:subject,exact:true}).click();
+   await shortNotes.getByText('No short notes are available for this subject yet.').waitFor();
+   await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ }
+ await shortNotes.getByRole('button',{name:'Data Analysis and Interpretation',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'Module 1 · Tabular Data Interpretation',exact:true}).click();
+ assert.deepEqual(await shortNotes.getByRole('link').evaluateAll(links=>links.map(link=>link.href)),[
+   'https://app.notion.com/p/42aa289da24f81d8ab20c914eafd0300',
+   'https://app.notion.com/p/42aa289da24f8164b852cf7639fe2661'
+ ]);
+ await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'Module 2 · Bar Graphs',exact:true}).click();
+ assert.deepEqual(await shortNotes.getByRole('link').evaluateAll(links=>links.map(link=>link.href)),[
+   'https://app.notion.com/p/42aa289da24f81a5842ce6a32e3ce006',
+   'https://app.notion.com/p/42aa289da24f8122aed9f20404bc70b0'
+ ]);
+ const lessonUrl='https://app.notion.com/p/42aa289da24f8122aed9f20404bc70b0';
+ await context.route(lessonUrl,route=>route.fulfill({body:'Notion lesson'}));
+ const [lesson]=await Promise.all([
+   page.waitForEvent('popup'),
+   shortNotes.getByRole('link',{name:/Multiple Bar Graph Interpretation/}).click(),
+ ]);
+ assert.equal(lesson.url(),lessonUrl);
+ await lesson.close();
+ await context.unroute(lessonUrl);
+ await page.keyboard.press('Escape');
+ await shortNotes.waitFor({state:'hidden'});
+ assert.equal(await shortNotesButton.evaluate(button=>document.activeElement===button),true);
+ await shortNotesButton.click();
+ await shortNotes.getByRole('heading',{name:'Choose a subject'}).waitFor();
+ await shortNotes.getByRole('button',{name:'Close',exact:true}).click();
+ await shortNotes.waitFor({state:'hidden'});
  await page.locator('[data-prep-tab=mocks]').click();
  await page.getByRole('button',{name:'Start full mock'}).first().click();
  await page.evaluate(()=>Object.defineProperty(document.getElementById('app'),'requestFullscreen',{

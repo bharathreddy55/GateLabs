@@ -143,3 +143,86 @@
   font-size: 1rem;
   white-space: pre-line;
 }
+
+.short-notes-trigger {
+  gap: .7rem;
+  padding-inline: 1.15rem;
+  font-size: 1rem;
+  animation: short-notes-pulse 1.6s ease-out 3;
+}
+.short-notes-trigger svg,
+.short-notes-choice svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+}
+.rrb-short-notes:has(dialog[open]) .short-notes-trigger,
+.short-notes-trigger:is(:hover, :focus-visible) {
+  animation-play-state: paused;
+}
+@keyframes short-notes-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  30% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-from) 42%, transparent); }
+  75% { box-shadow: 0 0 0 8px transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .short-notes-trigger { animation: none; }
+}
+
+.short-notes-dialog {
+  width: min(33rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: clamp(1rem, 4vw, 1.6rem);
+  overflow: auto;
+  border: 1px solid var(--ws-border);
+  border-radius: 1rem;
+  background: var(--ws-panel);
+  color: var(--ws-text);
+}
+.short-notes-dialog::backdrop { background: rgb(12 19 24 / 62%); }
+.short-notes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: 1rem;
+  padding-bottom: .8rem;
+  border-bottom: 1px solid var(--ws-border);
+}
+.short-notes-path { margin-top: .65rem; }
+.short-notes-dialog [data-short-notes-content] h3 {
+  margin: .55rem 0 .3rem;
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+.short-notes-choices {
+  display: grid;
+  gap: .5rem;
+  margin-top: .8rem;
+}
+.short-notes-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 3rem;
+  padding: .65rem .8rem;
+  border: 1px solid var(--ws-border);
+  border-radius: .65rem;
+  background: var(--ws-bg);
+  color: var(--ws-text);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.short-notes-choice:hover { border-color: var(--accent-from); }
+.short-notes-choice:focus-visible {
+  outline: 2px solid var(--accent-from);
+  outline-offset: 2px;
+}
+.short-notes-choice svg,
+.short-notes-link-label { color: var(--ws-primary); }
+.short-notes-link-label { flex: none; font-size: .8rem; }
+@media (max-width: 440px) {
+  a.short-notes-choice { align-items: flex-start; flex-direction: column; gap: .2rem; }
+}
