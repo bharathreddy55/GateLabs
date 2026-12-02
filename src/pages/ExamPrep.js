@@ -34,6 +34,10 @@ const stationMasterShortNotes = `<section class="surface" aria-labelledby="rrb-s
       <div>${icon('file')}<strong>MODULE 2 - LESSON 1 Bar Graph Interpretation</strong></div>
       <span>Open in Notion ↗</span>
     </a>
+    <a class="resource-row" href="https://app.notion.com/p/42aa289da24f8122aed9f20404bc70b0" target="_blank" rel="noopener">
+      <div>${icon('file')}<strong>Module 2 Lesson 2: Multiple Bar Graph Interpretation</strong></div>
+      <span>Open in Notion ↗</span>
+    </a>
   </div>
 </section>`;
 
