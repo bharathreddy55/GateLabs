@@ -265,12 +265,13 @@ try{
    'https://app.notion.com/p/42aa289da24f8164b852cf7639fe2661'
  ]);
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
- await shortNotes.getByRole('button',{name:'Module 2 · Bar Graphs',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'Module 2 · Bar and Line Graphs',exact:true}).click();
  assert.deepEqual(await shortNotes.getByRole('link').evaluateAll(links=>links.map(link=>link.href)),[
    'https://app.notion.com/p/42aa289da24f81a5842ce6a32e3ce006',
    'https://app.notion.com/p/42aa289da24f8122aed9f20404bc70b0',
    'https://app.notion.com/p/42aa289da24f81a88588d3277624fdda',
-   'https://app.notion.com/p/42aa289da24f810cbd26d5bc2fb525af'
+   'https://app.notion.com/p/42aa289da24f810cbd26d5bc2fb525af',
+   'https://app.notion.com/p/42aa289da24f81ee90fecc7c63758133'
  ]);
  const lessonUrl='https://app.notion.com/p/42aa289da24f8122aed9f20404bc70b0';
  await context.route(lessonUrl,route=>route.fulfill({body:'Notion lesson'}));
