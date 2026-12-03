@@ -20,6 +20,13 @@ const shortNotes = {
             { title: 'Lesson 6 · Number System – Advanced Models & Complete Chapter Revision', notionId: '42ba289da24f81ed9a09f584dda3b1fd' },
           ],
         },
+        {
+          title: 'Module 2 · Ratio and Proportion',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'Lesson 7 · Ratio and Proportion – Complete Foundation to Advanced', notionId: '42ba289da24f810c8737e5a2a229faed' },
+          ],
+        },
       ],
     },
     {

@@ -264,6 +264,10 @@ try{
    'https://app.notion.com/p/42ba289da24f81ed9a09f584dda3b1fd'
  ]);
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'Module 2 · Ratio and Proportion',exact:true}).click();
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 7 · Ratio and Proportion/}).getAttribute('href'),
+   'https://app.notion.com/p/42ba289da24f810c8737e5a2a229faed');
+ await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  for (const subject of ['Logical Capability','Mental Reasoning']) {
    await shortNotes.getByRole('button',{name:subject,exact:true}).click();
