@@ -88,6 +88,7 @@ const shortNotes = {
           children: [
             { title: 'Lesson 1 · Understanding Scatter Plots', notionId: '42ba289da24f81589e82f08ef23c469d' },
             { title: 'Lesson 2 · Advanced Correlation Interpretation', notionId: '42ba289da24f81e8b4a7d552edf3b35a' },
+            { title: 'Lesson 3 · Scatter Plot Calculations and Data-Based Questions', notionId: '42ba289da24f81c499bfddd3dee78772' },
           ],
         },
       ],
