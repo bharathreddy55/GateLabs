@@ -28,6 +28,13 @@ const shortNotes = {
             { title: 'Lesson 8 · Advanced Ratio and Proportion', notionId: '42ba289da24f8101bf5cfdca3feab9db' },
           ],
         },
+        {
+          title: 'Module 3 · Averages',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'Lesson 9 · Averages – Basic to Advanced', notionId: '42ba289da24f811b8f61e2b566d1b885' },
+          ],
+        },
       ],
     },
     {

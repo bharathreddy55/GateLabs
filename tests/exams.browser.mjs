@@ -270,6 +270,10 @@ try{
  assert.equal(await shortNotes.getByRole('link',{name:/Lesson 8 · Advanced Ratio and Proportion/}).getAttribute('href'),
    'https://app.notion.com/p/42ba289da24f8101bf5cfdca3feab9db');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'Module 3 · Averages',exact:true}).click();
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 9 · Averages/}).getAttribute('href'),
+   'https://app.notion.com/p/42ba289da24f811b8f61e2b566d1b885');
+ await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  for (const subject of ['Logical Capability','Mental Reasoning']) {
    await shortNotes.getByRole('button',{name:subject,exact:true}).click();
