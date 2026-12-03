@@ -28,6 +28,13 @@ const shortNotes = {
             { title: 'Lesson 5 · Line Graph Interpretation', notionId: '42aa289da24f81ee90fecc7c63758133' },
           ],
         },
+        {
+          title: 'Module 3 · Pie Charts',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'Pie Chart Interpretation', notionId: '42ba289da24f81848c70f4433f984734' },
+          ],
+        },
       ],
     },
     { title: 'Logical Capability' },

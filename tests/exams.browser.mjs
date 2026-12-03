@@ -273,11 +273,13 @@ try{
    'https://app.notion.com/p/42aa289da24f810cbd26d5bc2fb525af',
    'https://app.notion.com/p/42aa289da24f81ee90fecc7c63758133'
  ]);
- const lessonUrl='https://app.notion.com/p/42aa289da24f8122aed9f20404bc70b0';
+ await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'Module 3 · Pie Charts',exact:true}).click();
+ const lessonUrl='https://app.notion.com/p/42ba289da24f81848c70f4433f984734';
  await context.route(lessonUrl,route=>route.fulfill({body:'Notion lesson'}));
  const [lesson]=await Promise.all([
    page.waitForEvent('popup'),
-   shortNotes.getByRole('link',{name:/Multiple Bar Graph Interpretation/}).click(),
+   shortNotes.getByRole('link',{name:/Pie Chart Interpretation/}).click(),
  ]);
  assert.equal(lesson.url(),lessonUrl);
  await lesson.close();
