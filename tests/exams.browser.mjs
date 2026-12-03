@@ -258,7 +258,8 @@ try{
  assert.deepEqual(await shortNotes.getByRole('link').evaluateAll(links=>links.map(link=>link.href)),[
    'https://app.notion.com/p/42ba289da24f81c0a551dbb70ecd7841',
    'https://app.notion.com/p/42ba289da24f81f7983be5db851c7132',
-   'https://app.notion.com/p/42ba289da24f818bb3ace72d665faabe'
+   'https://app.notion.com/p/42ba289da24f818bb3ace72d665faabe',
+   'https://app.notion.com/p/42ba289da24f818899d0d24ddb7a4eb0'
  ]);
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
