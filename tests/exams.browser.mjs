@@ -275,11 +275,15 @@ try{
  ]);
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'Module 3 · Pie Charts',exact:true}).click();
- const lessonUrl='https://app.notion.com/p/42ba289da24f81848c70f4433f984734';
+ assert.equal(await shortNotes.getByRole('link',{name:/Pie Chart Interpretation/}).getAttribute('href'),
+   'https://app.notion.com/p/42ba289da24f81848c70f4433f984734');
+ await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'Module 4 · Mixed Data Interpretation',exact:true}).click();
+ const lessonUrl='https://app.notion.com/p/42ba289da24f8132ab2ee8fdb632e16f';
  await context.route(lessonUrl,route=>route.fulfill({body:'Notion lesson'}));
  const [lesson]=await Promise.all([
    page.waitForEvent('popup'),
-   shortNotes.getByRole('link',{name:/Pie Chart Interpretation/}).click(),
+   shortNotes.getByRole('link',{name:/Caselet DI/}).click(),
  ]);
  assert.equal(lesson.url(),lessonUrl);
  await lesson.close();

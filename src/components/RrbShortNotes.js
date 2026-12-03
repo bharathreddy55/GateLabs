@@ -35,6 +35,13 @@ const shortNotes = {
             { title: 'Pie Chart Interpretation', notionId: '42ba289da24f81848c70f4433f984734' },
           ],
         },
+        {
+          title: 'Module 4 · Mixed Data Interpretation',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'Lesson 1 · Caselet DI', notionId: '42ba289da24f8132ab2ee8fdb632e16f' },
+          ],
+        },
       ],
     },
     { title: 'Logical Capability' },
