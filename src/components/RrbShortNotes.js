@@ -40,6 +40,7 @@ const shortNotes = {
           prompt: 'Choose a lesson.',
           children: [
             { title: 'Lesson 1 · Caselet DI', notionId: '42ba289da24f8132ab2ee8fdb632e16f' },
+            { title: 'Lesson 2 · Combined Charts', notionId: '42ba289da24f81d6bd4fd0ba410b8afb' },
           ],
         },
       ],
