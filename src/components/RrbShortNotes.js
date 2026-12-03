@@ -16,6 +16,7 @@ const shortNotes = {
             { title: 'Lesson 2 · Number System – Advanced Question Models', notionId: '42ba289da24f81f7983be5db851c7132' },
             { title: 'Lesson 3 · Number System – Prime Factorisation and Factors', notionId: '42ba289da24f818bb3ace72d665faabe' },
             { title: 'Lesson 4 · Number System – Consecutive Integers & Divisibility Patterns', notionId: '42ba289da24f818899d0d24ddb7a4eb0' },
+            { title: 'Lesson 5 · Number System – Fractions, Decimals & BODMAS', notionId: '42ba289da24f81c784adca9ca0338b17' },
           ],
         },
       ],
