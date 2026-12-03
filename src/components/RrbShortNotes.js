@@ -74,6 +74,13 @@ const shortNotes = {
             { title: 'Lesson 7 · Exam-Level Mixed Statistical DI Practice', notionId: '42ba289da24f81219775d74ca74d2c92' },
           ],
         },
+        {
+          title: 'Module 6 · Scatter Plots',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'Lesson 1 · Understanding Scatter Plots', notionId: '42ba289da24f81589e82f08ef23c469d' },
+          ],
+        },
       ],
     },
     { title: 'Logical Capability' },
