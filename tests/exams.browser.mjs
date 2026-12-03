@@ -253,7 +253,16 @@ try{
  assert.deepEqual((await shortNotes.locator('[data-short-notes-choice]').allTextContents()).map(label=>label.trim()),[
    'Basic Science and Mathematics','Data Analysis and Interpretation','Logical Capability','Mental Reasoning'
  ]);
- for (const subject of ['Basic Science and Mathematics','Logical Capability','Mental Reasoning']) {
+ await shortNotes.getByRole('button',{name:'Basic Science and Mathematics',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'Module 1 · Mathematics',exact:true}).click();
+ assert.deepEqual(await shortNotes.getByRole('link').evaluateAll(links=>links.map(link=>link.href)),[
+   'https://app.notion.com/p/42ba289da24f81c0a551dbb70ecd7841',
+   'https://app.notion.com/p/42ba289da24f81f7983be5db851c7132',
+   'https://app.notion.com/p/42ba289da24f818bb3ace72d665faabe'
+ ]);
+ await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ for (const subject of ['Logical Capability','Mental Reasoning']) {
    await shortNotes.getByRole('button',{name:subject,exact:true}).click();
    await shortNotes.getByText('No short notes are available for this subject yet.').waitFor();
    await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();

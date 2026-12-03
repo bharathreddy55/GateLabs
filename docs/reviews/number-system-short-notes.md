@@ -1,0 +1,11 @@
+# Number System short notes review — 3 December 2026
+
+Destination: https://app.notion.com/p/42ba289da24f81c0a551dbb70ecd7841
+
+Scope: supplied roadmap and Module 1 Mathematics, Lesson 1 Number System. Basic Science is a roadmap only; no science lessons were supplied. Beginner partial lesson, not a full exam or previous-year paper. The eight-item diagnostic mixes classification recall with short divisibility, remainder, cyclicity and factor-count applications; it makes no claim to full-paper difficulty.
+
+Blueprint reviewed: CEN 08/2026 §15.1, https://files.govtjobsalert.in/2026/10/rrb-station-master-cen-08-2026-detailed-notification-out-notification-2.pdf. Objective multiple-choice CBT: 100 questions/marks, 120 minutes, one-third penalty, indicative 30/30/20/20 section allocations. Adjacent released-paper archive inspected: https://vault.sscdrishti.com/english_file_uploads/1767878095_RRB-NTPC-Graduate-level-CBT-1-Question-Paper-English-05-06-2025-Shift-I.pdf. This older NTPC paper is not a released standalone Station Master paper.
+
+Independent solutions: Q1 B (positive integer 1); Q2 A (4536 digit sum 18); Q3 B (157 = 12×13+1); Q4 C (3^27 ends in 7); Q5 C (36 has 9 positive divisors); Q6 C (√7 irrational); Q7 B (25! has 6 trailing zeros); Q8 A (9+x divisible by 3, smallest digit 0). Alternatives checked individually. Q1 originally admitted both 0 and 1, so the stem now specifies a positive integer. Q2 originally had no correct option; 4521 became 4536. Added worked-answer toggles, integer restrictions for rational numbers, recurring decimals, remainder normalization and the zero-remainder convention for power cycles. Examples independently checked: missing digit 5, digits 0/3/6/9, remainders 2 and 1, unit digit 3, 12 divisors of 72, square 144, cube 216, 24 trailing zeros of 100!.
+
+The supplied questions repeat basic skills intentionally for a beginner diagnostic. They are not inserted into the published mock bank. The library audit was run with --details: retained SBI choice/stem groups and historical GATE pool similarities are existing library reports; Station Master models 6–20 have zero pairs at or above 15%. No published question keys or saved attempt revisions were changed.

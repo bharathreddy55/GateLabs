@@ -4,7 +4,21 @@ import { escapeHtml } from '../utils/examEngine.js';
 const shortNotes = {
   title: 'Choose a subject',
   children: [
-    { title: 'Basic Science and Mathematics' },
+    {
+      title: 'Basic Science and Mathematics',
+      prompt: 'Choose a module.',
+      children: [
+        {
+          title: 'Module 1 · Mathematics',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'Lesson 1 · Number System', notionId: '42ba289da24f81c0a551dbb70ecd7841' },
+            { title: 'Lesson 2 · Number System – Advanced Question Models', notionId: '42ba289da24f81f7983be5db851c7132' },
+            { title: 'Lesson 3 · Number System – Prime Factorisation and Factors', notionId: '42ba289da24f818bb3ace72d665faabe' },
+          ],
+        },
+      ],
+    },
     {
       title: 'Data Analysis and Interpretation',
       prompt: 'Choose a module.',
