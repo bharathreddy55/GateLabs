@@ -25,6 +25,7 @@ const shortNotes = {
           prompt: 'Choose a lesson.',
           children: [
             { title: 'Lesson 7 · Ratio and Proportion – Complete Foundation to Advanced', notionId: '42ba289da24f810c8737e5a2a229faed' },
+            { title: 'Lesson 8 · Advanced Ratio and Proportion', notionId: '42ba289da24f8101bf5cfdca3feab9db' },
           ],
         },
       ],
