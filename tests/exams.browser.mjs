@@ -309,11 +309,13 @@ try{
    'https://app.notion.com/p/42ba289da24f813bad67f88d431b343d');
  assert.equal(await shortNotes.getByRole('link',{name:/Missing Frequency Problems/}).getAttribute('href'),
    'https://app.notion.com/p/42ba289da24f8180966afe5b73aae0c3');
- const lessonUrl='https://app.notion.com/p/42ba289da24f814db0d5d8eea1704ffa';
+ assert.equal(await shortNotes.getByRole('link',{name:/Histograms, Frequency Polygons and Ogives/}).getAttribute('href'),
+   'https://app.notion.com/p/42ba289da24f814db0d5d8eea1704ffa');
+ const lessonUrl='https://app.notion.com/p/42ba289da24f81219775d74ca74d2c92';
  await context.route(lessonUrl,route=>route.fulfill({body:'Notion lesson'}));
  const [lesson]=await Promise.all([
    page.waitForEvent('popup'),
-   shortNotes.getByRole('link',{name:/Histograms, Frequency Polygons and Ogives/}).click(),
+   shortNotes.getByRole('link',{name:/Exam-Level Mixed Statistical DI Practice/}).click(),
  ]);
  assert.equal(lesson.url(),lessonUrl);
  await lesson.close();
