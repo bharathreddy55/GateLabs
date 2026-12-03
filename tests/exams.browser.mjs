@@ -260,7 +260,8 @@ try{
    'https://app.notion.com/p/42ba289da24f81f7983be5db851c7132',
    'https://app.notion.com/p/42ba289da24f818bb3ace72d665faabe',
    'https://app.notion.com/p/42ba289da24f818899d0d24ddb7a4eb0',
-   'https://app.notion.com/p/42ba289da24f81c784adca9ca0338b17'
+   'https://app.notion.com/p/42ba289da24f81c784adca9ca0338b17',
+   'https://app.notion.com/p/42ba289da24f81ed9a09f584dda3b1fd'
  ]);
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
