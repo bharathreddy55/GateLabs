@@ -35,6 +35,13 @@ const shortNotes = {
             { title: 'Lesson 9 · Averages – Basic to Advanced', notionId: '42ba289da24f811b8f61e2b566d1b885' },
           ],
         },
+        {
+          title: 'Module 4 · Percentages',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'Lesson 10 · Percentages – Basic to Advanced', notionId: '42ba289da24f8137898df50c64e93ca7' },
+          ],
+        },
       ],
     },
     {
