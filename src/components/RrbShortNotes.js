@@ -67,6 +67,7 @@ const shortNotes = {
             { title: 'Lesson 2 · Mean of Grouped Frequency Distributions', notionId: '42ba289da24f81829033d7815ebc2319' },
             { title: 'Lesson 3 · Median of Grouped Frequency Distributions', notionId: '42ba289da24f8118967ac05e8e28cf9a' },
             { title: 'Lesson 4 · Mode of Grouped Frequency Distributions', notionId: '42ba289da24f813bad67f88d431b343d' },
+            { title: 'Lesson 5 · Missing Frequency Problems and Combined Applications', notionId: '42ba289da24f8180966afe5b73aae0c3' },
           ],
         },
       ],
