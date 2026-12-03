@@ -306,11 +306,13 @@ try{
    'https://app.notion.com/p/42ba289da24f8118967ac05e8e28cf9a');
  assert.equal(await shortNotes.getByRole('link',{name:/Mode of Grouped Frequency Distributions/}).getAttribute('href'),
    'https://app.notion.com/p/42ba289da24f813bad67f88d431b343d');
- const lessonUrl='https://app.notion.com/p/42ba289da24f8180966afe5b73aae0c3';
+ assert.equal(await shortNotes.getByRole('link',{name:/Missing Frequency Problems/}).getAttribute('href'),
+   'https://app.notion.com/p/42ba289da24f8180966afe5b73aae0c3');
+ const lessonUrl='https://app.notion.com/p/42ba289da24f814db0d5d8eea1704ffa';
  await context.route(lessonUrl,route=>route.fulfill({body:'Notion lesson'}));
  const [lesson]=await Promise.all([
    page.waitForEvent('popup'),
-   shortNotes.getByRole('link',{name:/Missing Frequency Problems/}).click(),
+   shortNotes.getByRole('link',{name:/Histograms, Frequency Polygons and Ogives/}).click(),
  ]);
  assert.equal(lesson.url(),lessonUrl);
  await lesson.close();
