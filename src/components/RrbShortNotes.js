@@ -49,6 +49,7 @@ const shortNotes = {
           prompt: 'Choose a lesson.',
           children: [
             { title: 'Lesson 1 · Understanding Statistical Distributions', notionId: '42ba289da24f8191b850f87c057e7433' },
+            { title: 'Lesson 2 · Mean of Grouped Frequency Distributions', notionId: '42ba289da24f81829033d7815ebc2319' },
           ],
         },
       ],

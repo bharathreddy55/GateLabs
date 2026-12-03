@@ -287,11 +287,13 @@ try{
    'https://app.notion.com/p/42ba289da24f812f9954e204fb06417e');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'Module 5 · Statistical Distributions',exact:true}).click();
- const lessonUrl='https://app.notion.com/p/42ba289da24f8191b850f87c057e7433';
+ assert.equal(await shortNotes.getByRole('link',{name:/Understanding Statistical Distributions/}).getAttribute('href'),
+   'https://app.notion.com/p/42ba289da24f8191b850f87c057e7433');
+ const lessonUrl='https://app.notion.com/p/42ba289da24f81829033d7815ebc2319';
  await context.route(lessonUrl,route=>route.fulfill({body:'Notion lesson'}));
  const [lesson]=await Promise.all([
    page.waitForEvent('popup'),
-   shortNotes.getByRole('link',{name:/Understanding Statistical Distributions/}).click(),
+   shortNotes.getByRole('link',{name:/Mean of Grouped Frequency Distributions/}).click(),
  ]);
  assert.equal(lesson.url(),lessonUrl);
  await lesson.close();
