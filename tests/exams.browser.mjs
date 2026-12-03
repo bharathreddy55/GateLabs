@@ -319,11 +319,13 @@ try{
    'https://app.notion.com/p/42ba289da24f81219775d74ca74d2c92');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'Module 6 · Scatter Plots',exact:true}).click();
- const lessonUrl='https://app.notion.com/p/42ba289da24f81589e82f08ef23c469d';
+ assert.equal(await shortNotes.getByRole('link',{name:/Understanding Scatter Plots/}).getAttribute('href'),
+   'https://app.notion.com/p/42ba289da24f81589e82f08ef23c469d');
+ const lessonUrl='https://app.notion.com/p/42ba289da24f81e8b4a7d552edf3b35a';
  await context.route(lessonUrl,route=>route.fulfill({body:'Notion lesson'}));
  const [lesson]=await Promise.all([
    page.waitForEvent('popup'),
-   shortNotes.getByRole('link',{name:/Understanding Scatter Plots/}).click(),
+   shortNotes.getByRole('link',{name:/Advanced Correlation Interpretation/}).click(),
  ]);
  assert.equal(lesson.url(),lessonUrl);
  await lesson.close();
