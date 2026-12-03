@@ -281,11 +281,13 @@ try{
  await shortNotes.getByRole('button',{name:'Module 4 · Mixed Data Interpretation',exact:true}).click();
  assert.equal(await shortNotes.getByRole('link',{name:/Caselet DI/}).getAttribute('href'),
    'https://app.notion.com/p/42ba289da24f8132ab2ee8fdb632e16f');
- const lessonUrl='https://app.notion.com/p/42ba289da24f81d6bd4fd0ba410b8afb';
+ assert.equal(await shortNotes.getByRole('link',{name:/Combined Charts/}).getAttribute('href'),
+   'https://app.notion.com/p/42ba289da24f81d6bd4fd0ba410b8afb');
+ const lessonUrl='https://app.notion.com/p/42ba289da24f812f9954e204fb06417e';
  await context.route(lessonUrl,route=>route.fulfill({body:'Notion lesson'}));
  const [lesson]=await Promise.all([
    page.waitForEvent('popup'),
-   shortNotes.getByRole('link',{name:/Combined Charts/}).click(),
+   shortNotes.getByRole('link',{name:/Advanced Mixed DI/}).click(),
  ]);
  assert.equal(lesson.url(),lessonUrl);
  await lesson.close();
