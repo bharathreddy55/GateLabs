@@ -335,11 +335,13 @@ try{
    'https://app.notion.com/p/42ba289da24f81e8b4a7d552edf3b35a');
  assert.equal(await shortNotes.getByRole('link',{name:/Scatter Plot Calculations and Data-Based Questions/}).getAttribute('href'),
    'https://app.notion.com/p/42ba289da24f81c499bfddd3dee78772');
- const lessonUrl='https://app.notion.com/p/42ba289da24f811681ebf8a1332438c8';
+ assert.equal(await shortNotes.getByRole('link',{name:/Exam-Level Scatter Plot Data Interpretation/}).getAttribute('href'),
+   'https://app.notion.com/p/42ba289da24f811681ebf8a1332438c8');
+ const lessonUrl='https://app.notion.com/p/42ba289da24f81a494c9f1b2555be839';
  await context.route(lessonUrl,route=>route.fulfill({body:'Notion lesson'}));
  const [lesson]=await Promise.all([
    page.waitForEvent('popup'),
-   shortNotes.getByRole('link',{name:/Exam-Level Scatter Plot Data Interpretation/}).click(),
+   shortNotes.getByRole('link',{name:/Full-Length Scatter Plot Assessment/}).click(),
  ]);
  assert.equal(lesson.url(),lessonUrl);
  await lesson.close();
