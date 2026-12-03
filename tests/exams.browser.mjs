@@ -283,11 +283,15 @@ try{
    'https://app.notion.com/p/42ba289da24f8132ab2ee8fdb632e16f');
  assert.equal(await shortNotes.getByRole('link',{name:/Combined Charts/}).getAttribute('href'),
    'https://app.notion.com/p/42ba289da24f81d6bd4fd0ba410b8afb');
- const lessonUrl='https://app.notion.com/p/42ba289da24f812f9954e204fb06417e';
+ assert.equal(await shortNotes.getByRole('link',{name:/Advanced Mixed DI/}).getAttribute('href'),
+   'https://app.notion.com/p/42ba289da24f812f9954e204fb06417e');
+ await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'Module 5 · Statistical Distributions',exact:true}).click();
+ const lessonUrl='https://app.notion.com/p/42ba289da24f8191b850f87c057e7433';
  await context.route(lessonUrl,route=>route.fulfill({body:'Notion lesson'}));
  const [lesson]=await Promise.all([
    page.waitForEvent('popup'),
-   shortNotes.getByRole('link',{name:/Advanced Mixed DI/}).click(),
+   shortNotes.getByRole('link',{name:/Understanding Statistical Distributions/}).click(),
  ]);
  assert.equal(lesson.url(),lessonUrl);
  await lesson.close();

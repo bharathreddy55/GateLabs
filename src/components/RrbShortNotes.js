@@ -44,6 +44,13 @@ const shortNotes = {
             { title: 'Lesson 3 · Advanced Mixed DI & Complex Caselets', notionId: '42ba289da24f812f9954e204fb06417e' },
           ],
         },
+        {
+          title: 'Module 5 · Statistical Distributions',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'Lesson 1 · Understanding Statistical Distributions', notionId: '42ba289da24f8191b850f87c057e7433' },
+          ],
+        },
       ],
     },
     { title: 'Logical Capability' },
