@@ -112,6 +112,13 @@ const shortNotes = {
             { title: 'Lesson 21 · Trigonometry – Basic to Advanced', notionId: '42ca289da24f816a9ae5ea1a4e3682b7' },
           ],
         },
+        {
+          title: 'Module 16 · Statistics and Probability',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'Lesson 22 · Statistics and Probability – Basic to Advanced', notionId: '42ca289da24f814db5c8e5bc7f7173c3' },
+          ],
+        },
       ],
     },
     {

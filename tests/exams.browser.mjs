@@ -318,6 +318,10 @@ try{
  assert.equal(await shortNotes.getByRole('link',{name:/Lesson 21 · Trigonometry/}).getAttribute('href'),
    'https://app.notion.com/p/42ca289da24f816a9ae5ea1a4e3682b7');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'Module 16 · Statistics and Probability',exact:true}).click();
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 22 · Statistics and Probability/}).getAttribute('href'),
+   'https://app.notion.com/p/42ca289da24f814db5c8e5bc7f7173c3');
+ await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  for (const subject of ['Logical Capability','Mental Reasoning']) {
    await shortNotes.getByRole('button',{name:subject,exact:true}).click();
