@@ -42,6 +42,13 @@ const shortNotes = {
             { title: 'Lesson 10 · Percentages – Basic to Advanced', notionId: '42ba289da24f8137898df50c64e93ca7' },
           ],
         },
+        {
+          title: 'Module 5 · Profit and Loss',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'Lesson 11 · Profit and Loss – Basic to Advanced', notionId: '42ca289da24f8141aa93cc5d91c0c269' },
+          ],
+        },
       ],
     },
     {

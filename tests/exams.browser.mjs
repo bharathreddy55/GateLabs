@@ -278,6 +278,10 @@ try{
  assert.equal(await shortNotes.getByRole('link',{name:/Lesson 10 · Percentages/}).getAttribute('href'),
    'https://app.notion.com/p/42ba289da24f8137898df50c64e93ca7');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'Module 5 · Profit and Loss',exact:true}).click();
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 11 · Profit and Loss/}).getAttribute('href'),
+   'https://app.notion.com/p/42ca289da24f8141aa93cc5d91c0c269');
+ await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  for (const subject of ['Logical Capability','Mental Reasoning']) {
    await shortNotes.getByRole('button',{name:subject,exact:true}).click();
