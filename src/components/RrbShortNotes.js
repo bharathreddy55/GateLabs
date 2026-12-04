@@ -179,6 +179,7 @@ const shortNotes = {
           children: [
             { title: 'Lesson 1 · Introduction to Data Sufficiency', notionId: '42ca289da24f818196ced334a96790f9' },
             { title: 'Lesson 2 · Numbers, Ratios, Percentages and Averages', notionId: '42ca289da24f816aa674c0be44d00bb2' },
+            { title: 'Lesson 3 · Equations, Ages, Speed, Time and Work', notionId: '42ca289da24f810a8a0bc342afec6a51' },
           ],
         },
       ],
