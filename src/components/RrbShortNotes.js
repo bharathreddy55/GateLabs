@@ -230,6 +230,7 @@ const shortNotes = {
             { title: 'Lesson 2 · Advanced Comparison of Tables, Bar Graphs and Pie Charts', notionId: '42ca289da24f81668aeedea92fb7d699' },
             { title: 'Lesson 3 · Advanced Percentage Change and Comparative Data Interpretation', notionId: '42ca289da24f81409efdcecb3374af15' },
             { title: 'Lesson 4 · Advanced Ratio, Proportion and Comparative Data Interpretation', notionId: '42ca289da24f8182a3a9d493fd1eceb4' },
+            { title: 'Lesson 5 · Advanced Average-Based Comparative Data Interpretation', notionId: '42ca289da24f8187bbcffaee6f45c6e9' },
           ],
         },
       ],
