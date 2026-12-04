@@ -84,6 +84,13 @@ const shortNotes = {
             { title: 'Lesson 16 · Algebra and Linear Equations – Basic to Advanced', notionId: '42ca289da24f81438359e41530787edd' },
           ],
         },
+        {
+          title: 'Module 11 · Arithmetic Progressions',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'Lesson 17 · Arithmetic Progressions (AP) – Basic to Advanced', notionId: '42ca289da24f81c7a03ad1faa0652db0' },
+          ],
+        },
       ],
     },
     {

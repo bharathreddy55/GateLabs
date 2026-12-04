@@ -302,6 +302,10 @@ try{
  assert.equal(await shortNotes.getByRole('link',{name:/Lesson 16 · Algebra and Linear Equations/}).getAttribute('href'),
    'https://app.notion.com/p/42ca289da24f81438359e41530787edd');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'Module 11 · Arithmetic Progressions',exact:true}).click();
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 17 · Arithmetic Progressions/}).getAttribute('href'),
+   'https://app.notion.com/p/42ca289da24f81c7a03ad1faa0652db0');
+ await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  for (const subject of ['Logical Capability','Mental Reasoning']) {
    await shortNotes.getByRole('button',{name:subject,exact:true}).click();
