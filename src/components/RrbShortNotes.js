@@ -233,6 +233,7 @@ const shortNotes = {
             { title: 'Lesson 4 · Advanced Ratio, Proportion and Comparative Data Interpretation', notionId: '42ca289da24f8182a3a9d493fd1eceb4' },
             { title: 'Lesson 5 · Advanced Average-Based Comparative Data Interpretation', notionId: '42ca289da24f8187bbcffaee6f45c6e9' },
             { title: 'Lesson 6 · Advanced Mixed DI Caselets and Multi-Step Calculations', notionId: '42ca289da24f815b8b2ac82795988c0e' },
+            { title: 'Lesson 7 · Full-Length Advanced Mixed Data Interpretation Mock Test', notionId: '42ca289da24f81a59cedd7aa3d88a8d6' },
           ],
         },
       ],
