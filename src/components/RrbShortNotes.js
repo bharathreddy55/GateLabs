@@ -226,6 +226,7 @@ const shortNotes = {
           children: [
             { title: 'Lesson 1 · Data Comparison and Quantity Comparison', notionId: '42ca289da24f81b9bf4bd91e597b4be9' },
             { title: 'Lesson 2 · Advanced Comparison of Tables, Bar Graphs and Pie Charts', notionId: '42ca289da24f81668aeedea92fb7d699' },
+            { title: 'Lesson 3 · Advanced Percentage Change and Comparative Data Interpretation', notionId: '42ca289da24f81409efdcecb3374af15' },
           ],
         },
       ],
