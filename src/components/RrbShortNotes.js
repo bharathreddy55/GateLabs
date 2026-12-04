@@ -244,10 +244,11 @@ const shortNotes = {
 };
 
 export const stationMasterShortNotes = `
-  <section class="surface rrb-short-notes" aria-label="Short notes">
-    <button type="button" class="ui-button primary short-notes-trigger" data-short-notes-open
+  <section class="rrb-short-notes" aria-label="Short notes">
+    <button type="button" class="ui-button short-notes-trigger" data-short-notes-open
       aria-haspopup="dialog" aria-controls="rrb-short-notes-dialog">
-      ${icon('book')} Short notes ${icon('arrow')}
+      <span class="short-notes-emblem" aria-hidden="true">${icon('book')}</span>
+      <span>Short notes</span>${icon('arrow')}
     </button>
     <dialog class="short-notes-dialog" id="rrb-short-notes-dialog" aria-labelledby="rrb-short-notes-title">
       <header class="short-notes-header">
