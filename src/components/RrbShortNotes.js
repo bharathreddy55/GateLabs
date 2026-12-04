@@ -56,6 +56,13 @@ const shortNotes = {
             { title: 'Lesson 12 · Discounts and Marked Price – Basic to Advanced', notionId: '42ca289da24f817faeacef6c3acc9802' },
           ],
         },
+        {
+          title: 'Module 7 · Simple and Compound Interest',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'Lesson 13 · Simple Interest and Compound Interest', notionId: '42ca289da24f815ea4a9f5f75f8a4ab2' },
+          ],
+        },
       ],
     },
     {
