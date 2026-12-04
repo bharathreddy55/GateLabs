@@ -114,6 +114,13 @@ const shortNotes = {
             { title: 'Lesson 5 · Full-Length Scatter Plot Assessment', notionId: '42ba289da24f81a494c9f1b2555be839' },
           ],
         },
+        {
+          title: 'Module 7 · Advanced Data Interpretation',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'Lesson 2 · Missing Data in Complex Tables', notionId: '42ca289da24f8131ac69ed9c63a751f7' },
+          ],
+        },
       ],
     },
     { title: 'Logical Capability' },
