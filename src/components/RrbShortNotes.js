@@ -139,6 +139,7 @@ const shortNotes = {
             { title: 'Lesson 30 · Friction – Types, Causes, Advantages and Disadvantages', notionId: '42ca289da24f81d0b50bcf9e72873c1d' },
             { title: 'Lesson 31 · Speed, Velocity and Acceleration', notionId: '42ca289da24f8124ba8bcc1d02f434c6' },
             { title: 'Lesson 32 · Distance, Displacement and Motion Graphs – Advanced Practice', notionId: '42ca289da24f8186addcc9f9e8ae7d36' },
+            { title: 'Lesson 33 · Relative Speed and Relative Velocity', notionId: '42ca289da24f817cac2ce04f72f91730' },
           ],
         },
       ],
