@@ -119,6 +119,13 @@ const shortNotes = {
             { title: 'Lesson 22 · Statistics and Probability – Basic to Advanced', notionId: '42ca289da24f814db5c8e5bc7f7173c3' },
           ],
         },
+        {
+          title: 'Module 17 · Mixed Mathematics Revision',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'Lesson 23 · Number System, Arithmetic & Mixed Revision', notionId: '42ca289da24f814f8fecd392c1db761b' },
+          ],
+        },
       ],
     },
     {
