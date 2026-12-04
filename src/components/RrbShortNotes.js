@@ -63,6 +63,13 @@ const shortNotes = {
             { title: 'Lesson 13 · Simple Interest and Compound Interest', notionId: '42ca289da24f815ea4a9f5f75f8a4ab2' },
           ],
         },
+        {
+          title: 'Module 8 · Time and Work',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'Lesson 14 · Time and Work – Basic to Advanced', notionId: '42ca289da24f81f0996ed40264f4a294' },
+          ],
+        },
       ],
     },
     {
