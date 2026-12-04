@@ -355,6 +355,8 @@ try{
    'https://app.notion.com/p/42ca289da24f810aaeacd53432875f2a');
  assert.equal(await shortNotes.getByRole('link',{name:/Lesson 37 · Effects of Heat and Thermal Expansion/}).getAttribute('href'),
    'https://app.notion.com/p/42ca289da24f81729d02fc659f62c3ec');
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 38 · Electric Charge and Electric Current/}).getAttribute('href'),
+   'https://app.notion.com/p/42ca289da24f8196bb9ef1f09980cf12');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  for (const subject of ['Logical Capability','Mental Reasoning']) {
