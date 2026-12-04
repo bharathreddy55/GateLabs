@@ -105,6 +105,13 @@ const shortNotes = {
             { title: 'Lesson 20 · Mensuration – 2D and 3D Shapes', notionId: '42ca289da24f81ea9b7bc9810f2a4337' },
           ],
         },
+        {
+          title: 'Module 15 · Trigonometry',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'Lesson 21 · Trigonometry – Basic to Advanced', notionId: '42ca289da24f816a9ae5ea1a4e3682b7' },
+          ],
+        },
       ],
     },
     {
