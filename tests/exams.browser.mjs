@@ -310,6 +310,10 @@ try{
  assert.equal(await shortNotes.getByRole('link',{name:/Lesson 19 · Geometry/}).getAttribute('href'),
    'https://app.notion.com/p/42ca289da24f8159a7fbd465b106a9e2');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'Module 14 · Mensuration',exact:true}).click();
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 20 · Mensuration/}).getAttribute('href'),
+   'https://app.notion.com/p/42ca289da24f81ea9b7bc9810f2a4337');
+ await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  for (const subject of ['Logical Capability','Mental Reasoning']) {
    await shortNotes.getByRole('button',{name:subject,exact:true}).click();

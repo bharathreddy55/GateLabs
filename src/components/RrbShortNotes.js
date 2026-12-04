@@ -98,6 +98,13 @@ const shortNotes = {
             { title: 'Lesson 19 · Geometry – Basic Concepts, Lines, Angles and Shapes', notionId: '42ca289da24f8159a7fbd465b106a9e2' },
           ],
         },
+        {
+          title: 'Module 14 · Mensuration',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'Lesson 20 · Mensuration – 2D and 3D Shapes', notionId: '42ca289da24f81ea9b7bc9810f2a4337' },
+          ],
+        },
       ],
     },
     {
