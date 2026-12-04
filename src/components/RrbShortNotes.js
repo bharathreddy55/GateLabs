@@ -195,6 +195,7 @@ const shortNotes = {
             { title: 'Lesson 2 · Numbers, Ratios, Percentages and Averages', notionId: '42ca289da24f816aa674c0be44d00bb2' },
             { title: 'Lesson 3 · Equations, Ages, Speed, Time and Work', notionId: '42ca289da24f810a8a0bc342afec6a51' },
             { title: 'Lesson 4 · Logical Traps, Inequalities and Number Properties', notionId: '42ca289da24f81918e69da9b59c109c5' },
+            { title: 'Lesson 5 · Full-Length Data Sufficiency Mock Test', notionId: '42ca289da24f811aad89d8ba3762eaf7' },
           ],
         },
       ],
