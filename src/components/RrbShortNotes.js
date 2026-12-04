@@ -159,6 +159,13 @@ const shortNotes = {
             { title: 'Lesson 5 · Missing Data – Advanced Exam Mock Test', notionId: '42ca289da24f81d99ac9f3bdff1cb81b' },
           ],
         },
+        {
+          title: 'Module 8 · Data Sufficiency and Analytical Interpretation',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'Lesson 1 · Introduction to Data Sufficiency', notionId: '42ca289da24f818196ced334a96790f9' },
+          ],
+        },
       ],
     },
     { title: 'Logical Capability' },
