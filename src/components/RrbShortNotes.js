@@ -91,6 +91,13 @@ const shortNotes = {
             { title: 'Lesson 17 · Arithmetic Progressions (AP) – Basic to Advanced', notionId: '42ca289da24f81c7a03ad1faa0652db0' },
           ],
         },
+        {
+          title: 'Module 13 · Geometry',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'Lesson 19 · Geometry – Basic Concepts, Lines, Angles and Shapes', notionId: '42ca289da24f8159a7fbd465b106a9e2' },
+          ],
+        },
       ],
     },
     {
