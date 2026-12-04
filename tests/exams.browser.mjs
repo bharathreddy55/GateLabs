@@ -343,6 +343,8 @@ try{
    'https://app.notion.com/p/42ca289da24f81d0b50bcf9e72873c1d');
  assert.equal(await shortNotes.getByRole('link',{name:/Lesson 31 · Speed, Velocity and Acceleration/}).getAttribute('href'),
    'https://app.notion.com/p/42ca289da24f8124ba8bcc1d02f434c6');
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 32 · Distance, Displacement and Motion Graphs/}).getAttribute('href'),
+   'https://app.notion.com/p/42ca289da24f8186addcc9f9e8ae7d36');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  for (const subject of ['Logical Capability','Mental Reasoning']) {
