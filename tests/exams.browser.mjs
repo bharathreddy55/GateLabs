@@ -353,6 +353,8 @@ try{
    'https://app.notion.com/p/42ca289da24f8178953de1efa60f4408');
  assert.equal(await shortNotes.getByRole('link',{name:/Lesson 36 · Heat Transfer – Conduction, Convection and Radiation/}).getAttribute('href'),
    'https://app.notion.com/p/42ca289da24f810aaeacd53432875f2a');
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 37 · Effects of Heat and Thermal Expansion/}).getAttribute('href'),
+   'https://app.notion.com/p/42ca289da24f81729d02fc659f62c3ec');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  for (const subject of ['Logical Capability','Mental Reasoning']) {

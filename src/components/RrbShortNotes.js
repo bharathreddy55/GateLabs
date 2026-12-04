@@ -143,6 +143,7 @@ const shortNotes = {
             { title: 'Lesson 34 · Heat and Temperature – Basic Concepts', notionId: '42ca289da24f812c8cd4fb13cd1ae4b4' },
             { title: 'Lesson 35 · Temperature Scales and Conversions', notionId: '42ca289da24f8178953de1efa60f4408' },
             { title: 'Lesson 36 · Heat Transfer – Conduction, Convection and Radiation', notionId: '42ca289da24f810aaeacd53432875f2a' },
+            { title: 'Lesson 37 · Effects of Heat and Thermal Expansion', notionId: '42ca289da24f81729d02fc659f62c3ec' },
           ],
         },
       ],
