@@ -70,6 +70,13 @@ const shortNotes = {
             { title: 'Lesson 14 · Time and Work – Basic to Advanced', notionId: '42ca289da24f81f0996ed40264f4a294' },
           ],
         },
+        {
+          title: 'Module 9 · Speed, Time and Distance',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'Lesson 15 · Speed, Time and Distance – Basic to Advanced', notionId: '42ca289da24f8136af64f21698ab0fe0' },
+          ],
+        },
       ],
     },
     {
