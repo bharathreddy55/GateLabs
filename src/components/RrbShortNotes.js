@@ -141,6 +141,7 @@ const shortNotes = {
           children: [
             { title: 'Lesson 2 · Missing Data in Complex Tables', notionId: '42ca289da24f8131ac69ed9c63a751f7' },
             { title: 'Lesson 3 · Missing Data Using Multiple Conditions', notionId: '42ca289da24f81a9ab76e4c9fab50cf4' },
+            { title: 'Lesson 4 · Advanced Missing Data Caselets', notionId: '42ca289da24f81da82ede36c6d199e42' },
           ],
         },
       ],
