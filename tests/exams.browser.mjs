@@ -357,6 +357,8 @@ try{
    'https://app.notion.com/p/42ca289da24f81729d02fc659f62c3ec');
  assert.equal(await shortNotes.getByRole('link',{name:/Lesson 38 · Electric Charge and Electric Current/}).getAttribute('href'),
    'https://app.notion.com/p/42ca289da24f8196bb9ef1f09980cf12');
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 39 · Voltage, Resistance and Conductors/}).getAttribute('href'),
+   'https://app.notion.com/p/42ca289da24f8165b434e0d86d7e3868');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  for (const subject of ['Logical Capability','Mental Reasoning']) {
