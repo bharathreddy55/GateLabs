@@ -133,6 +133,7 @@ const shortNotes = {
           children: [
             { title: 'Lesson 25 · Units, Measurements, Mass, Weight and Density', notionId: '42ca289da24f81d3b948c888775200df' },
             { title: 'Lesson 26 · Work – Definition, Formula, SI Unit and Numerical Problems', notionId: '42ca289da24f81f1a710db126c484fad' },
+            { title: 'Lesson 27 · Power – Rate of Doing Work, SI Unit, Horsepower and Numericals', notionId: '42ca289da24f81efbcabd04d9cb348ea' },
           ],
         },
       ],
