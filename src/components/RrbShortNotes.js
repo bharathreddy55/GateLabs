@@ -205,6 +205,13 @@ const shortNotes = {
             { title: 'Lesson 5 · Full-Length Data Sufficiency Mock Test', notionId: '42ca289da24f811aad89d8ba3762eaf7' },
           ],
         },
+        {
+          title: 'Module 9 · Advanced Data Interpretation',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'Lesson 1 · Data Comparison and Quantity Comparison', notionId: '42ca289da24f81b9bf4bd91e597b4be9' },
+          ],
+        },
       ],
     },
     { title: 'Logical Capability' },
