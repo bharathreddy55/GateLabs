@@ -49,6 +49,13 @@ const shortNotes = {
             { title: 'Lesson 11 · Profit and Loss – Basic to Advanced', notionId: '42ca289da24f8141aa93cc5d91c0c269' },
           ],
         },
+        {
+          title: 'Module 6 · Discounts and Marked Price',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'Lesson 12 · Discounts and Marked Price – Basic to Advanced', notionId: '42ca289da24f817faeacef6c3acc9802' },
+          ],
+        },
       ],
     },
     {
