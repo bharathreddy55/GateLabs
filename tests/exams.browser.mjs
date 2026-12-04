@@ -298,6 +298,10 @@ try{
  assert.equal(await shortNotes.getByRole('link',{name:/Lesson 15 · Speed, Time and Distance/}).getAttribute('href'),
    'https://app.notion.com/p/42ca289da24f8136af64f21698ab0fe0');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'Module 10 · Algebra and Linear Equations',exact:true}).click();
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 16 · Algebra and Linear Equations/}).getAttribute('href'),
+   'https://app.notion.com/p/42ca289da24f81438359e41530787edd');
+ await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  for (const subject of ['Logical Capability','Mental Reasoning']) {
    await shortNotes.getByRole('button',{name:subject,exact:true}).click();

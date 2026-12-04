@@ -77,6 +77,13 @@ const shortNotes = {
             { title: 'Lesson 15 · Speed, Time and Distance – Basic to Advanced', notionId: '42ca289da24f8136af64f21698ab0fe0' },
           ],
         },
+        {
+          title: 'Module 10 · Algebra and Linear Equations',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'Lesson 16 · Algebra and Linear Equations – Basic to Advanced', notionId: '42ca289da24f81438359e41530787edd' },
+          ],
+        },
       ],
     },
     {
