@@ -335,6 +335,8 @@ try{
    'https://app.notion.com/p/42ca289da24f81f1a710db126c484fad');
  assert.equal(await shortNotes.getByRole('link',{name:/Lesson 27 · Power/}).getAttribute('href'),
    'https://app.notion.com/p/42ca289da24f81efbcabd04d9cb348ea');
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 28 · Energy/}).getAttribute('href'),
+   'https://app.notion.com/p/42ca289da24f8109befcf41521017cf5');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  for (const subject of ['Logical Capability','Mental Reasoning']) {
