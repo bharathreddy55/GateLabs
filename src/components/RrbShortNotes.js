@@ -127,6 +127,13 @@ const shortNotes = {
             { title: 'Lesson 24 · Advanced Mixed Practice & Exam-Level Problem Solving', notionId: '42ca289da24f81f78709cd6f877af783' },
           ],
         },
+        {
+          title: 'Physics – Module 1',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'Lesson 25 · Units, Measurements, Mass, Weight and Density', notionId: '42ca289da24f81d3b948c888775200df' },
+          ],
+        },
       ],
     },
     {

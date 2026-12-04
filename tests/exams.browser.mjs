@@ -328,6 +328,10 @@ try{
  assert.equal(await shortNotes.getByRole('link',{name:/Lesson 24 · Advanced Mixed Practice/}).getAttribute('href'),
    'https://app.notion.com/p/42ca289da24f81f78709cd6f877af783');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'Physics – Module 1',exact:true}).click();
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 25 · Units, Measurements/}).getAttribute('href'),
+   'https://app.notion.com/p/42ca289da24f81d3b948c888775200df');
+ await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  for (const subject of ['Logical Capability','Mental Reasoning']) {
    await shortNotes.getByRole('button',{name:subject,exact:true}).click();
