@@ -325,6 +325,8 @@ try{
  await shortNotes.getByRole('button',{name:'Module 17 · Mixed Mathematics Revision',exact:true}).click();
  assert.equal(await shortNotes.getByRole('link',{name:/Lesson 23 · Number System/}).getAttribute('href'),
    'https://app.notion.com/p/42ca289da24f814f8fecd392c1db761b');
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 24 · Advanced Mixed Practice/}).getAttribute('href'),
+   'https://app.notion.com/p/42ca289da24f81f78709cd6f877af783');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  for (const subject of ['Logical Capability','Mental Reasoning']) {
