@@ -135,6 +135,7 @@ const shortNotes = {
             { title: 'Lesson 26 · Work – Definition, Formula, SI Unit and Numerical Problems', notionId: '42ca289da24f81f1a710db126c484fad' },
             { title: 'Lesson 27 · Power – Rate of Doing Work, SI Unit, Horsepower and Numericals', notionId: '42ca289da24f81efbcabd04d9cb348ea' },
             { title: 'Lesson 28 · Energy – Forms, Transformation and Conservation', notionId: '42ca289da24f8109befcf41521017cf5' },
+            { title: 'Lesson 29 · Kinetic Energy and Potential Energy – Advanced Numericals and Applications', notionId: '42ca289da24f813aa6d3f37e09e7a7e3' },
           ],
         },
       ],
