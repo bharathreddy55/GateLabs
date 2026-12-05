@@ -125,6 +125,7 @@ const shortNotes = {
           children: [
             { title: 'Lesson 23 · Number System, Arithmetic & Mixed Revision', notionId: '42ca289da24f814f8fecd392c1db761b' },
             { title: 'Lesson 24 · Advanced Mixed Practice & Exam-Level Problem Solving', notionId: '42ca289da24f81f78709cd6f877af783' },
+            { title: 'Lesson 54 · Complete Mathematics Mock Test – RRB Station Master', notionId: '42da289da24f8189a761f2ad1d57c58f' },
           ],
         },
         {

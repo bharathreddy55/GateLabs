@@ -327,6 +327,8 @@ try{
    'https://app.notion.com/p/42ca289da24f814f8fecd392c1db761b');
  assert.equal(await shortNotes.getByRole('link',{name:/Lesson 24 · Advanced Mixed Practice/}).getAttribute('href'),
    'https://app.notion.com/p/42ca289da24f81f78709cd6f877af783');
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 54 · Complete Mathematics Mock Test – RRB Station Master/}).getAttribute('href'),
+   'https://app.notion.com/p/42da289da24f8189a761f2ad1d57c58f');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'Physics – Module 1',exact:true}).click();
  assert.equal(await shortNotes.getByRole('link',{name:/Lesson 25 · Units, Measurements/}).getAttribute('href'),
