@@ -158,6 +158,7 @@ const shortNotes = {
             { title: 'Lesson 49 · Work, Power, Energy and Motion – RRB Exam Practice Test', notionId: '42da289da24f8186bf81de76400919fc' },
             { title: 'Lesson 50 · Heat and Temperature – RRB Exam Practice Test', notionId: '42da289da24f8150b8a0c13405abc8af' },
             { title: 'Lesson 51 · Electricity – Topic-wise RRB Exam Practice Test', notionId: '42da289da24f81a8b795d66fe891f9c6' },
+            { title: 'Lesson 52 · Simple Machines – Topic-wise RRB Exam Practice Test', notionId: '42da289da24f815199bbcd578d0b904a' },
           ],
         },
       ],
