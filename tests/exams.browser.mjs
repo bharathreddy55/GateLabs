@@ -375,6 +375,8 @@ try{
    'https://app.notion.com/p/42da289da24f8157be70eab1541a79b7');
  assert.equal(await shortNotes.getByRole('link',{name:/Lesson 47 · Pulleys, Inclined Planes and Wheel & Axle/}).getAttribute('href'),
    'https://app.notion.com/p/42da289da24f8167a655c25f5c187231');
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 48 · Complete Physics Formula Revision/}).getAttribute('href'),
+   'https://app.notion.com/p/42da289da24f81eab722cd99003840d3');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  for (const subject of ['Logical Capability','Mental Reasoning']) {
