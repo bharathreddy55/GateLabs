@@ -1,5 +1,11 @@
 # Paper quality review
 
+## Figure Analogy lesson 08 review · 5 December 2026
+
+Reviewed CEN 08/2026 §15.1 and the adjacent June 2025 NTPC CBT 1 archive. The Station Master CBT has 100 one-mark MCQs in 120 minutes with a one-third penalty. Its indicative 20-mark Mental Reasoning section includes analogy. This introductory drill covers transformations using the supplied text and diagrams. Repeated rotations, fills and side counts reinforce the worked examples.
+
+Independent option review gives intended A (A/B), B, C/D, C, A/D, intended C with a reflection premise, D, B, C, C, B, intended A with a reflection premise, underdetermined, B, B. Coordinate reflection and quarter-turn checks confirm the competing rules. The supplied Q11 and reflection corrections are integrated into the relevant hidden answers, and a visible worked-example callout qualifies the left–right move. The six review items are excluded from the manual score out of nine. The published-paper audit checks the library separately from the Notion lesson.
+
 ## General Knowledge & Conceptual Analogy lesson 07 review · 5 December 2026
 
 Reopened CEN 08/2026 §15.1 and the adjacent June 2025 NTPC CBT 1 archive. The applicable blueprint places analogy in Mental Reasoning, with an indicative allocation of 20 marks in the 100-question CBT. This supplied practice set uses factual association and relationship transfer. Several practice stems repeat lesson examples and earlier analogy notes for reinforcement. The set covers 19 of the lesson's 20 models, repeating country and currency while leaving ocean and continent in the teaching examples. The original stems and choices are retained.

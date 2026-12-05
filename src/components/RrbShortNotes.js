@@ -415,6 +415,7 @@ const shortNotes = {
             { title: 'Mental Reasoning – Lesson 05: Alphabet Analogy', notionId: '42da289da24f81ada441f6e4a71ac664' },
             { title: 'Mental Reasoning – Lesson 06: Mixed Letter-Number Analogy', notionId: '42da289da24f81f5a99cd71124364acd' },
             { title: 'Mental Reasoning – Lesson 07: General Knowledge & Conceptual Analogy', notionId: '42da289da24f817aa906e63a99625c3c' },
+            { title: 'Mental Reasoning – Lesson 08: Figure Analogy (Non-Verbal Reasoning)', notionId: '42da289da24f812ca22ddbd3987ae2de' },
           ],
         },
       ],

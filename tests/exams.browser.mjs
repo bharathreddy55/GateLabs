@@ -453,6 +453,8 @@ try{
    'https://app.notion.com/p/42da289da24f81f5a99cd71124364acd');
  assert.equal(await shortNotes.getByRole('link',{name:/Mental Reasoning – Lesson 07: General Knowledge & Conceptual Analogy/}).getAttribute('href'),
    'https://app.notion.com/p/42da289da24f817aa906e63a99625c3c');
+ assert.equal(await shortNotes.getByRole('link',{name:/Mental Reasoning – Lesson 08: Figure Analogy/}).getAttribute('href'),
+   'https://app.notion.com/p/42da289da24f812ca22ddbd3987ae2de');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'Data Analysis and Interpretation',exact:true}).click();
