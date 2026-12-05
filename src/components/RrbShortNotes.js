@@ -155,6 +155,7 @@ const shortNotes = {
             { title: 'Lesson 46 · Mechanical Advantage, Velocity Ratio and Efficiency', notionId: '42da289da24f8157be70eab1541a79b7' },
             { title: 'Lesson 47 · Pulleys, Inclined Planes and Wheel & Axle', notionId: '42da289da24f8167a655c25f5c187231' },
             { title: 'Lesson 48 · Complete Physics Formula Revision', notionId: '42da289da24f81eab722cd99003840d3' },
+            { title: 'Lesson 49 · Work, Power, Energy and Motion – RRB Exam Practice Test', notionId: '42da289da24f8186bf81de76400919fc' },
           ],
         },
       ],
