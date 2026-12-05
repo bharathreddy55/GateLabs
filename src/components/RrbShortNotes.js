@@ -151,6 +151,7 @@ const shortNotes = {
             { title: 'Lesson 42 · Electrical Power and Electrical Energy', notionId: '42da289da24f81828425ec9408ae8cc3' },
             { title: 'Lesson 43 · Electrical Safety, Fuses, Earthing and Short Circuits', notionId: '42da289da24f81bba5fad093ca2c2171' },
             { title: 'Lesson 44 · Simple Machines – Introduction, Types and Mechanical Principles', notionId: '42da289da24f81409983ef6e15c79383' },
+            { title: 'Lesson 45 · Levers and Their Three Classes', notionId: '42da289da24f814e8832d6c8f5da4d4d' },
           ],
         },
       ],

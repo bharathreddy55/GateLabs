@@ -369,6 +369,8 @@ try{
    'https://app.notion.com/p/42da289da24f81bba5fad093ca2c2171');
  assert.equal(await shortNotes.getByRole('link',{name:/Lesson 44 · Simple Machines – Introduction, Types and Mechanical Principles/}).getAttribute('href'),
    'https://app.notion.com/p/42da289da24f81409983ef6e15c79383');
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 45 · Levers and Their Three Classes/}).getAttribute('href'),
+   'https://app.notion.com/p/42da289da24f814e8832d6c8f5da4d4d');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  for (const subject of ['Logical Capability','Mental Reasoning']) {
