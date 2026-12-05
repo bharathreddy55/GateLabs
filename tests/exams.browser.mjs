@@ -254,144 +254,136 @@ try{
    'Basic Science and Mathematics','Data Analysis and Interpretation','Logical Capability','Mental Reasoning'
  ]);
  await shortNotes.getByRole('button',{name:'Basic Science and Mathematics',exact:true}).click();
- await shortNotes.getByRole('button',{name:'Module 1 · Mathematics',exact:true}).click();
- assert.deepEqual(await shortNotes.getByRole('link').evaluateAll(links=>links.map(link=>link.href)),[
-   'https://app.notion.com/p/42ba289da24f81c0a551dbb70ecd7841',
-   'https://app.notion.com/p/42ba289da24f81f7983be5db851c7132',
-   'https://app.notion.com/p/42ba289da24f818bb3ace72d665faabe',
-   'https://app.notion.com/p/42ba289da24f818899d0d24ddb7a4eb0',
-   'https://app.notion.com/p/42ba289da24f81c784adca9ca0338b17',
-   'https://app.notion.com/p/42ba289da24f81ed9a09f584dda3b1fd'
- ]);
- await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
- await shortNotes.getByRole('button',{name:'Module 2 · Ratio and Proportion',exact:true}).click();
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 7 · Ratio and Proportion/}).getAttribute('href'),
-   'https://app.notion.com/p/42ba289da24f810c8737e5a2a229faed');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 8 · Advanced Ratio and Proportion/}).getAttribute('href'),
-   'https://app.notion.com/p/42ba289da24f8101bf5cfdca3feab9db');
- await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
- await shortNotes.getByRole('button',{name:'Module 3 · Averages',exact:true}).click();
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 9 · Averages/}).getAttribute('href'),
-   'https://app.notion.com/p/42ba289da24f811b8f61e2b566d1b885');
- await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
- await shortNotes.getByRole('button',{name:'Module 4 · Percentages',exact:true}).click();
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 10 · Percentages/}).getAttribute('href'),
-   'https://app.notion.com/p/42ba289da24f8137898df50c64e93ca7');
- await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
- await shortNotes.getByRole('button',{name:'Module 5 · Profit and Loss',exact:true}).click();
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 11 · Profit and Loss/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f8141aa93cc5d91c0c269');
- await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
- await shortNotes.getByRole('button',{name:'Module 6 · Discounts and Marked Price',exact:true}).click();
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 12 · Discounts and Marked Price/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f817faeacef6c3acc9802');
- await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
- await shortNotes.getByRole('button',{name:'Module 7 · Simple and Compound Interest',exact:true}).click();
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 13 · Simple Interest and Compound Interest/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f815ea4a9f5f75f8a4ab2');
- await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
- await shortNotes.getByRole('button',{name:'Module 8 · Time and Work',exact:true}).click();
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 14 · Time and Work/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f81f0996ed40264f4a294');
- await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
- await shortNotes.getByRole('button',{name:'Module 9 · Speed, Time and Distance',exact:true}).click();
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 15 · Speed, Time and Distance/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f8136af64f21698ab0fe0');
- await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
- await shortNotes.getByRole('button',{name:'Module 10 · Algebra and Linear Equations',exact:true}).click();
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 16 · Algebra and Linear Equations/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f81438359e41530787edd');
- await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
- await shortNotes.getByRole('button',{name:'Module 11 · Arithmetic Progressions',exact:true}).click();
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 17 · Arithmetic Progressions/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f81c7a03ad1faa0652db0');
- await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
- await shortNotes.getByRole('button',{name:'Module 13 · Geometry',exact:true}).click();
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 19 · Geometry/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f8159a7fbd465b106a9e2');
- await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
- await shortNotes.getByRole('button',{name:'Module 14 · Mensuration',exact:true}).click();
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 20 · Mensuration/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f81ea9b7bc9810f2a4337');
- await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
- await shortNotes.getByRole('button',{name:'Module 15 · Trigonometry',exact:true}).click();
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 21 · Trigonometry/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f816a9ae5ea1a4e3682b7');
- await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
- await shortNotes.getByRole('button',{name:'Module 16 · Statistics and Probability',exact:true}).click();
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 22 · Statistics and Probability/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f814db5c8e5bc7f7173c3');
- await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
- await shortNotes.getByRole('button',{name:'Module 17 · Mixed Mathematics Revision',exact:true}).click();
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 23 · Number System/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f814f8fecd392c1db761b');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 24 · Advanced Mixed Practice/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f81f78709cd6f877af783');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 54 · Complete Mathematics Mock Test – RRB Station Master/}).getAttribute('href'),
-   'https://app.notion.com/p/42da289da24f8189a761f2ad1d57c58f');
- await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
- await shortNotes.getByRole('button',{name:'Physics – Module 1',exact:true}).click();
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 25 · Units, Measurements/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f81d3b948c888775200df');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 26 · Work/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f81f1a710db126c484fad');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 27 · Power/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f81efbcabd04d9cb348ea');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 28 · Energy/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f8109befcf41521017cf5');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 29 · Kinetic Energy and Potential Energy/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f813aa6d3f37e09e7a7e3');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 30 · Friction/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f81d0b50bcf9e72873c1d');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 31 · Speed, Velocity and Acceleration/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f8124ba8bcc1d02f434c6');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 32 · Distance, Displacement and Motion Graphs/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f8186addcc9f9e8ae7d36');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 33 · Relative Speed and Relative Velocity/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f817cac2ce04f72f91730');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 34 · Heat and Temperature – Basic Concepts/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f812c8cd4fb13cd1ae4b4');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 35 · Temperature Scales and Conversions/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f8178953de1efa60f4408');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 36 · Heat Transfer – Conduction, Convection and Radiation/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f810aaeacd53432875f2a');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 37 · Effects of Heat and Thermal Expansion/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f81729d02fc659f62c3ec');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 38 · Electric Charge and Electric Current/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f8196bb9ef1f09980cf12');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 39 · Voltage, Resistance and Conductors/}).getAttribute('href'),
-   'https://app.notion.com/p/42ca289da24f8165b434e0d86d7e3868');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 40 · Ohm's Law and Numerical Problems/}).getAttribute('href'),
-   'https://app.notion.com/p/42da289da24f810bab60da2a500b0155');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 41 · Series and Parallel Electrical Circuits/}).getAttribute('href'),
-   'https://app.notion.com/p/42da289da24f81e490d5fcb1db3feb30');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 42 · Electrical Power and Electrical Energy/}).getAttribute('href'),
-   'https://app.notion.com/p/42da289da24f81828425ec9408ae8cc3');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 43 · Electrical Safety, Fuses, Earthing and Short Circuits/}).getAttribute('href'),
-   'https://app.notion.com/p/42da289da24f81bba5fad093ca2c2171');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 44 · Simple Machines – Introduction, Types and Mechanical Principles/}).getAttribute('href'),
-   'https://app.notion.com/p/42da289da24f81409983ef6e15c79383');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 45 · Levers and Their Three Classes/}).getAttribute('href'),
-   'https://app.notion.com/p/42da289da24f814e8832d6c8f5da4d4d');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 46 · Mechanical Advantage, Velocity Ratio and Efficiency/}).getAttribute('href'),
-   'https://app.notion.com/p/42da289da24f8157be70eab1541a79b7');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 47 · Pulleys, Inclined Planes and Wheel & Axle/}).getAttribute('href'),
-   'https://app.notion.com/p/42da289da24f8167a655c25f5c187231');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 48 · Complete Physics Formula Revision/}).getAttribute('href'),
-   'https://app.notion.com/p/42da289da24f81eab722cd99003840d3');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 49 · Work, Power, Energy and Motion – RRB Exam Practice Test/}).getAttribute('href'),
-   'https://app.notion.com/p/42da289da24f8186bf81de76400919fc');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 50 · Heat and Temperature – RRB Exam Practice Test/}).getAttribute('href'),
-   'https://app.notion.com/p/42da289da24f8150b8a0c13405abc8af');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 51 · Electricity – Topic-wise RRB Exam Practice Test/}).getAttribute('href'),
-   'https://app.notion.com/p/42da289da24f81a8b795d66fe891f9c6');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 52 · Simple Machines – Topic-wise RRB Exam Practice Test/}).getAttribute('href'),
-   'https://app.notion.com/p/42da289da24f815199bbcd578d0b904a');
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 53 · Complete General Science Mock Test – Physics/}).getAttribute('href'),
-   'https://app.notion.com/p/42da289da24f8111bfa3cfe1e8304783');
- await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
- assert.equal(await shortNotes.getByRole('link',{name:/Lesson 55 · Full RRB Station Master Mathematics \+ Physics Mock Test/}).getAttribute('href'),
-   'https://app.notion.com/p/42da289da24f818d8aead6771ca12d32');
+ const expectedLessons = {
+   Maths: {
+     'Number System': [
+       [1, '42ba289da24f81c0a551dbb70ecd7841'],
+       [2, '42ba289da24f81f7983be5db851c7132'],
+       [3, '42ba289da24f818bb3ace72d665faabe'],
+       [4, '42ba289da24f818899d0d24ddb7a4eb0'],
+       [5, '42ba289da24f81c784adca9ca0338b17'],
+       [6, '42ba289da24f81ed9a09f584dda3b1fd'],
+     ],
+     'Ratios & Proportions': [
+       [7, '42ba289da24f810c8737e5a2a229faed'],
+       [8, '42ba289da24f8101bf5cfdca3feab9db'],
+     ],
+     'Averages': [
+       [9, '42ba289da24f811b8f61e2b566d1b885'],
+     ],
+     'Percentages': [
+       [10, '42ba289da24f8137898df50c64e93ca7'],
+     ],
+     'Profit, Loss & Discounts': [
+       [11, '42ca289da24f8141aa93cc5d91c0c269'],
+       [12, '42ca289da24f817faeacef6c3acc9802'],
+     ],
+     'Simple & Compound Interest': [
+       [13, '42ca289da24f815ea4a9f5f75f8a4ab2'],
+     ],
+     'Time and Work': [
+       [14, '42ca289da24f81f0996ed40264f4a294'],
+     ],
+     'Speed and Distance': [
+       [15, '42ca289da24f8136af64f21698ab0fe0'],
+     ],
+     'Algebra': [
+       [16, '42ca289da24f81438359e41530787edd'],
+       [17, '42ca289da24f81c7a03ad1faa0652db0'],
+     ],
+     'LCM & HCF': [
+       [1, '42ba289da24f81c0a551dbb70ecd7841'],
+       [23, '42ca289da24f814f8fecd392c1db761b'],
+     ],
+     'Geometry & Trigonometry': [
+       [19, '42ca289da24f8159a7fbd465b106a9e2'],
+       [21, '42ca289da24f816a9ae5ea1a4e3682b7'],
+     ],
+     'Area and Volume': [
+       [20, '42ca289da24f81ea9b7bc9810f2a4337'],
+     ],
+     'Basic Probability & Statistics': [
+       [22, '42ca289da24f814db5c8e5bc7f7173c3'],
+     ],
+     'Revision and Mock Tests': [
+       [23, '42ca289da24f814f8fecd392c1db761b'],
+       [24, '42ca289da24f81f78709cd6f877af783'],
+       [54, '42da289da24f8189a761f2ad1d57c58f'],
+       [55, '42da289da24f818d8aead6771ca12d32'],
+     ],
+   },
+   Science: {
+     'Units & Measurements': [
+       [25, '42ca289da24f81d3b948c888775200df'],
+     ],
+     'Mass, Weight & Density': [
+       [25, '42ca289da24f81d3b948c888775200df'],
+     ],
+     'Work, Power & Energy': [
+       [26, '42ca289da24f81f1a710db126c484fad'],
+       [27, '42ca289da24f81efbcabd04d9cb348ea'],
+       [28, '42ca289da24f8109befcf41521017cf5'],
+       [49, '42da289da24f8186bf81de76400919fc'],
+     ],
+     'Kinetic Energy': [
+       [29, '42ca289da24f813aa6d3f37e09e7a7e3'],
+     ],
+     'Friction': [
+       [30, '42ca289da24f81d0b50bcf9e72873c1d'],
+     ],
+     'Speed, Velocity & Relative Velocity': [
+       [31, '42ca289da24f8124ba8bcc1d02f434c6'],
+       [32, '42ca289da24f8186addcc9f9e8ae7d36'],
+       [33, '42ca289da24f817cac2ce04f72f91730'],
+       [49, '42da289da24f8186bf81de76400919fc'],
+     ],
+     'Heat and Temperature': [
+       [34, '42ca289da24f812c8cd4fb13cd1ae4b4'],
+       [35, '42ca289da24f8178953de1efa60f4408'],
+       [36, '42ca289da24f810aaeacd53432875f2a'],
+       [37, '42ca289da24f81729d02fc659f62c3ec'],
+       [50, '42da289da24f8150b8a0c13405abc8af'],
+     ],
+     'Basic Electricity': [
+       [38, '42ca289da24f8196bb9ef1f09980cf12'],
+       [39, '42ca289da24f8165b434e0d86d7e3868'],
+       [40, '42da289da24f810bab60da2a500b0155'],
+       [41, '42da289da24f81e490d5fcb1db3feb30'],
+       [42, '42da289da24f81828425ec9408ae8cc3'],
+       [43, '42da289da24f81bba5fad093ca2c2171'],
+       [51, '42da289da24f81a8b795d66fe891f9c6'],
+     ],
+     'Levers & Simple Machines': [
+       [44, '42da289da24f81409983ef6e15c79383'],
+       [45, '42da289da24f814e8832d6c8f5da4d4d'],
+       [46, '42da289da24f8157be70eab1541a79b7'],
+       [47, '42da289da24f8167a655c25f5c187231'],
+       [52, '42da289da24f815199bbcd578d0b904a'],
+     ],
+     'Revision and Mock Tests': [
+       [48, '42da289da24f81eab722cd99003840d3'],
+       [53, '42da289da24f8111bfa3cfe1e8304783'],
+       [55, '42da289da24f818d8aead6771ca12d32'],
+     ],
+   },
+ };
+ assert.deepEqual((await shortNotes.locator('[data-short-notes-choice]').allTextContents()).map(label=>label.trim()), ['Maths', 'Science']);
+ assert.equal(await shortNotes.getByRole('link').count(), 0);
+ for (const [subject, topics] of Object.entries(expectedLessons)) {
+   await shortNotes.getByRole('button',{name:subject,exact:true}).click();
+   assert.deepEqual((await shortNotes.locator('[data-short-notes-choice]').allTextContents()).map(label=>label.trim()), Object.keys(topics));
+   for (const [topic, lessons] of Object.entries(topics)) {
+     await shortNotes.getByRole('button',{name:topic,exact:true}).click();
+     const links = shortNotes.getByRole('link');
+     assert.deepEqual(await links.evaluateAll(elements=>elements.map(link=>link.href)),
+       lessons.map(([,id])=>'https://app.notion.com/p/'+id), `${subject} → ${topic}`);
+     for (const [number] of lessons) {
+       assert.equal(await shortNotes.getByRole('link',{name:new RegExp(`^Lesson ${number} ·`)}).count(), 1);
+     }
+     await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+   }
+   await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ }
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  for (const subject of ['Logical Capability','Mental Reasoning']) {
    await shortNotes.getByRole('button',{name:subject,exact:true}).click();

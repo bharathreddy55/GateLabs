@@ -6,164 +6,223 @@ const shortNotes = {
   children: [
     {
       title: 'Basic Science and Mathematics',
-      prompt: 'Choose a module.',
+      prompt: 'Choose a subject.',
       children: [
         {
-          title: 'Module 1 · Mathematics',
-          prompt: 'Choose a lesson.',
+          title: 'Maths',
+          prompt: 'Choose a topic.',
           children: [
-            { title: 'Lesson 1 · Number System', notionId: '42ba289da24f81c0a551dbb70ecd7841' },
-            { title: 'Lesson 2 · Number System – Advanced Question Models', notionId: '42ba289da24f81f7983be5db851c7132' },
-            { title: 'Lesson 3 · Number System – Prime Factorisation and Factors', notionId: '42ba289da24f818bb3ace72d665faabe' },
-            { title: 'Lesson 4 · Number System – Consecutive Integers & Divisibility Patterns', notionId: '42ba289da24f818899d0d24ddb7a4eb0' },
-            { title: 'Lesson 5 · Number System – Fractions, Decimals & BODMAS', notionId: '42ba289da24f81c784adca9ca0338b17' },
-            { title: 'Lesson 6 · Number System – Advanced Models & Complete Chapter Revision', notionId: '42ba289da24f81ed9a09f584dda3b1fd' },
+            {
+              title: 'Number System',
+              prompt: 'Choose a lesson.',
+              children: [
+                { title: 'Lesson 1 · Number System', notionId: '42ba289da24f81c0a551dbb70ecd7841' },
+                { title: 'Lesson 2 · Number System – Advanced Question Models', notionId: '42ba289da24f81f7983be5db851c7132' },
+                { title: 'Lesson 3 · Number System – Prime Factorisation and Factors', notionId: '42ba289da24f818bb3ace72d665faabe' },
+                { title: 'Lesson 4 · Number System – Consecutive Integers & Divisibility Patterns', notionId: '42ba289da24f818899d0d24ddb7a4eb0' },
+                { title: 'Lesson 5 · Number System – Fractions, Decimals & BODMAS', notionId: '42ba289da24f81c784adca9ca0338b17' },
+                { title: 'Lesson 6 · Number System – Advanced Models & Complete Chapter Revision', notionId: '42ba289da24f81ed9a09f584dda3b1fd' },
+              ],
+            },
+            {
+              title: 'Ratios & Proportions',
+              prompt: 'Choose a lesson.',
+              children: [
+                { title: 'Lesson 7 · Ratio and Proportion – Complete Foundation to Advanced', notionId: '42ba289da24f810c8737e5a2a229faed' },
+                { title: 'Lesson 8 · Advanced Ratio and Proportion', notionId: '42ba289da24f8101bf5cfdca3feab9db' },
+              ],
+            },
+            {
+              title: 'Averages',
+              prompt: 'Choose a lesson.',
+              children: [
+                { title: 'Lesson 9 · Averages – Basic to Advanced', notionId: '42ba289da24f811b8f61e2b566d1b885' },
+              ],
+            },
+            {
+              title: 'Percentages',
+              prompt: 'Choose a lesson.',
+              children: [
+                { title: 'Lesson 10 · Percentages – Basic to Advanced', notionId: '42ba289da24f8137898df50c64e93ca7' },
+              ],
+            },
+            {
+              title: 'Profit, Loss & Discounts',
+              prompt: 'Choose a lesson.',
+              children: [
+                { title: 'Lesson 11 · Profit and Loss – Basic to Advanced', notionId: '42ca289da24f8141aa93cc5d91c0c269' },
+                { title: 'Lesson 12 · Discounts and Marked Price – Basic to Advanced', notionId: '42ca289da24f817faeacef6c3acc9802' },
+              ],
+            },
+            {
+              title: 'Simple & Compound Interest',
+              prompt: 'Choose a lesson.',
+              children: [
+                { title: 'Lesson 13 · Simple Interest and Compound Interest', notionId: '42ca289da24f815ea4a9f5f75f8a4ab2' },
+              ],
+            },
+            {
+              title: 'Time and Work',
+              prompt: 'Choose a lesson.',
+              children: [
+                { title: 'Lesson 14 · Time and Work – Basic to Advanced', notionId: '42ca289da24f81f0996ed40264f4a294' },
+              ],
+            },
+            {
+              title: 'Speed and Distance',
+              prompt: 'Choose a lesson.',
+              children: [
+                { title: 'Lesson 15 · Speed, Time and Distance – Basic to Advanced', notionId: '42ca289da24f8136af64f21698ab0fe0' },
+              ],
+            },
+            {
+              title: 'Algebra',
+              prompt: 'Choose a lesson.',
+              children: [
+                { title: 'Lesson 16 · Algebra and Linear Equations – Basic to Advanced', notionId: '42ca289da24f81438359e41530787edd' },
+                { title: 'Lesson 17 · Arithmetic Progressions (AP) – Basic to Advanced', notionId: '42ca289da24f81c7a03ad1faa0652db0' },
+              ],
+            },
+            {
+              title: 'LCM & HCF',
+              prompt: 'Choose a lesson.',
+              children: [
+                { title: 'Lesson 1 · Number System', notionId: '42ba289da24f81c0a551dbb70ecd7841' },
+                { title: 'Lesson 23 · Number System, Arithmetic & Mixed Revision', notionId: '42ca289da24f814f8fecd392c1db761b' },
+              ],
+            },
+            {
+              title: 'Geometry & Trigonometry',
+              prompt: 'Choose a lesson.',
+              children: [
+                { title: 'Lesson 19 · Geometry – Basic Concepts, Lines, Angles and Shapes', notionId: '42ca289da24f8159a7fbd465b106a9e2' },
+                { title: 'Lesson 21 · Trigonometry – Basic to Advanced', notionId: '42ca289da24f816a9ae5ea1a4e3682b7' },
+              ],
+            },
+            {
+              title: 'Area and Volume',
+              prompt: 'Choose a lesson.',
+              children: [
+                { title: 'Lesson 20 · Mensuration – 2D and 3D Shapes', notionId: '42ca289da24f81ea9b7bc9810f2a4337' },
+              ],
+            },
+            {
+              title: 'Basic Probability & Statistics',
+              prompt: 'Choose a lesson.',
+              children: [
+                { title: 'Lesson 22 · Statistics and Probability – Basic to Advanced', notionId: '42ca289da24f814db5c8e5bc7f7173c3' },
+              ],
+            },
+            {
+              title: 'Revision and Mock Tests',
+              prompt: 'Choose a lesson.',
+              children: [
+                { title: 'Lesson 23 · Number System, Arithmetic & Mixed Revision', notionId: '42ca289da24f814f8fecd392c1db761b' },
+                { title: 'Lesson 24 · Advanced Mixed Practice & Exam-Level Problem Solving', notionId: '42ca289da24f81f78709cd6f877af783' },
+                { title: 'Lesson 54 · Complete Mathematics Mock Test – RRB Station Master', notionId: '42da289da24f8189a761f2ad1d57c58f' },
+                { title: 'Lesson 55 · Full RRB Station Master Mathematics + Physics Mock Test', notionId: '42da289da24f818d8aead6771ca12d32' },
+              ],
+            },
           ],
         },
         {
-          title: 'Module 2 · Ratio and Proportion',
-          prompt: 'Choose a lesson.',
+          title: 'Science',
+          prompt: 'Choose a topic.',
           children: [
-            { title: 'Lesson 7 · Ratio and Proportion – Complete Foundation to Advanced', notionId: '42ba289da24f810c8737e5a2a229faed' },
-            { title: 'Lesson 8 · Advanced Ratio and Proportion', notionId: '42ba289da24f8101bf5cfdca3feab9db' },
+            {
+              title: 'Units & Measurements',
+              prompt: 'Choose a lesson.',
+              children: [
+                { title: 'Lesson 25 · Units, Measurements, Mass, Weight and Density', notionId: '42ca289da24f81d3b948c888775200df' },
+              ],
+            },
+            {
+              title: 'Mass, Weight & Density',
+              prompt: 'Choose a lesson.',
+              children: [
+                { title: 'Lesson 25 · Units, Measurements, Mass, Weight and Density', notionId: '42ca289da24f81d3b948c888775200df' },
+              ],
+            },
+            {
+              title: 'Work, Power & Energy',
+              prompt: 'Choose a lesson.',
+              children: [
+                { title: 'Lesson 26 · Work – Definition, Formula, SI Unit and Numerical Problems', notionId: '42ca289da24f81f1a710db126c484fad' },
+                { title: 'Lesson 27 · Power – Rate of Doing Work, SI Unit, Horsepower and Numericals', notionId: '42ca289da24f81efbcabd04d9cb348ea' },
+                { title: 'Lesson 28 · Energy – Forms, Transformation and Conservation', notionId: '42ca289da24f8109befcf41521017cf5' },
+                { title: 'Lesson 49 · Work, Power, Energy and Motion – RRB Exam Practice Test', notionId: '42da289da24f8186bf81de76400919fc' },
+              ],
+            },
+            {
+              title: 'Kinetic Energy',
+              prompt: 'Choose a lesson.',
+              children: [
+                { title: 'Lesson 29 · Kinetic Energy and Potential Energy – Advanced Numericals and Applications', notionId: '42ca289da24f813aa6d3f37e09e7a7e3' },
+              ],
+            },
+            {
+              title: 'Friction',
+              prompt: 'Choose a lesson.',
+              children: [
+                { title: 'Lesson 30 · Friction – Types, Causes, Advantages and Disadvantages', notionId: '42ca289da24f81d0b50bcf9e72873c1d' },
+              ],
+            },
+            {
+              title: 'Speed, Velocity & Relative Velocity',
+              prompt: 'Choose a lesson.',
+              children: [
+                { title: 'Lesson 31 · Speed, Velocity and Acceleration', notionId: '42ca289da24f8124ba8bcc1d02f434c6' },
+                { title: 'Lesson 32 · Distance, Displacement and Motion Graphs – Advanced Practice', notionId: '42ca289da24f8186addcc9f9e8ae7d36' },
+                { title: 'Lesson 33 · Relative Speed and Relative Velocity', notionId: '42ca289da24f817cac2ce04f72f91730' },
+                { title: 'Lesson 49 · Work, Power, Energy and Motion – RRB Exam Practice Test', notionId: '42da289da24f8186bf81de76400919fc' },
+              ],
+            },
+            {
+              title: 'Heat and Temperature',
+              prompt: 'Choose a lesson.',
+              children: [
+                { title: 'Lesson 34 · Heat and Temperature – Basic Concepts', notionId: '42ca289da24f812c8cd4fb13cd1ae4b4' },
+                { title: 'Lesson 35 · Temperature Scales and Conversions', notionId: '42ca289da24f8178953de1efa60f4408' },
+                { title: 'Lesson 36 · Heat Transfer – Conduction, Convection and Radiation', notionId: '42ca289da24f810aaeacd53432875f2a' },
+                { title: 'Lesson 37 · Effects of Heat and Thermal Expansion', notionId: '42ca289da24f81729d02fc659f62c3ec' },
+                { title: 'Lesson 50 · Heat and Temperature – RRB Exam Practice Test', notionId: '42da289da24f8150b8a0c13405abc8af' },
+              ],
+            },
+            {
+              title: 'Basic Electricity',
+              prompt: 'Choose a lesson.',
+              children: [
+                { title: 'Lesson 38 · Electric Charge and Electric Current', notionId: '42ca289da24f8196bb9ef1f09980cf12' },
+                { title: 'Lesson 39 · Voltage, Resistance and Conductors', notionId: '42ca289da24f8165b434e0d86d7e3868' },
+                { title: "Lesson 40 · Ohm's Law and Numerical Problems", notionId: '42da289da24f810bab60da2a500b0155' },
+                { title: 'Lesson 41 · Series and Parallel Electrical Circuits', notionId: '42da289da24f81e490d5fcb1db3feb30' },
+                { title: 'Lesson 42 · Electrical Power and Electrical Energy', notionId: '42da289da24f81828425ec9408ae8cc3' },
+                { title: 'Lesson 43 · Electrical Safety, Fuses, Earthing and Short Circuits', notionId: '42da289da24f81bba5fad093ca2c2171' },
+                { title: 'Lesson 51 · Electricity – Topic-wise RRB Exam Practice Test', notionId: '42da289da24f81a8b795d66fe891f9c6' },
+              ],
+            },
+            {
+              title: 'Levers & Simple Machines',
+              prompt: 'Choose a lesson.',
+              children: [
+                { title: 'Lesson 44 · Simple Machines – Introduction, Types and Mechanical Principles', notionId: '42da289da24f81409983ef6e15c79383' },
+                { title: 'Lesson 45 · Levers and Their Three Classes', notionId: '42da289da24f814e8832d6c8f5da4d4d' },
+                { title: 'Lesson 46 · Mechanical Advantage, Velocity Ratio and Efficiency', notionId: '42da289da24f8157be70eab1541a79b7' },
+                { title: 'Lesson 47 · Pulleys, Inclined Planes and Wheel & Axle', notionId: '42da289da24f8167a655c25f5c187231' },
+                { title: 'Lesson 52 · Simple Machines – Topic-wise RRB Exam Practice Test', notionId: '42da289da24f815199bbcd578d0b904a' },
+              ],
+            },
+            {
+              title: 'Revision and Mock Tests',
+              prompt: 'Choose a lesson.',
+              children: [
+                { title: 'Lesson 48 · Complete Physics Formula Revision', notionId: '42da289da24f81eab722cd99003840d3' },
+                { title: 'Lesson 53 · Complete General Science Mock Test – Physics', notionId: '42da289da24f8111bfa3cfe1e8304783' },
+                { title: 'Lesson 55 · Full RRB Station Master Mathematics + Physics Mock Test', notionId: '42da289da24f818d8aead6771ca12d32' },
+              ],
+            },
           ],
         },
-        {
-          title: 'Module 3 · Averages',
-          prompt: 'Choose a lesson.',
-          children: [
-            { title: 'Lesson 9 · Averages – Basic to Advanced', notionId: '42ba289da24f811b8f61e2b566d1b885' },
-          ],
-        },
-        {
-          title: 'Module 4 · Percentages',
-          prompt: 'Choose a lesson.',
-          children: [
-            { title: 'Lesson 10 · Percentages – Basic to Advanced', notionId: '42ba289da24f8137898df50c64e93ca7' },
-          ],
-        },
-        {
-          title: 'Module 5 · Profit and Loss',
-          prompt: 'Choose a lesson.',
-          children: [
-            { title: 'Lesson 11 · Profit and Loss – Basic to Advanced', notionId: '42ca289da24f8141aa93cc5d91c0c269' },
-          ],
-        },
-        {
-          title: 'Module 6 · Discounts and Marked Price',
-          prompt: 'Choose a lesson.',
-          children: [
-            { title: 'Lesson 12 · Discounts and Marked Price – Basic to Advanced', notionId: '42ca289da24f817faeacef6c3acc9802' },
-          ],
-        },
-        {
-          title: 'Module 7 · Simple and Compound Interest',
-          prompt: 'Choose a lesson.',
-          children: [
-            { title: 'Lesson 13 · Simple Interest and Compound Interest', notionId: '42ca289da24f815ea4a9f5f75f8a4ab2' },
-          ],
-        },
-        {
-          title: 'Module 8 · Time and Work',
-          prompt: 'Choose a lesson.',
-          children: [
-            { title: 'Lesson 14 · Time and Work – Basic to Advanced', notionId: '42ca289da24f81f0996ed40264f4a294' },
-          ],
-        },
-        {
-          title: 'Module 9 · Speed, Time and Distance',
-          prompt: 'Choose a lesson.',
-          children: [
-            { title: 'Lesson 15 · Speed, Time and Distance – Basic to Advanced', notionId: '42ca289da24f8136af64f21698ab0fe0' },
-          ],
-        },
-        {
-          title: 'Module 10 · Algebra and Linear Equations',
-          prompt: 'Choose a lesson.',
-          children: [
-            { title: 'Lesson 16 · Algebra and Linear Equations – Basic to Advanced', notionId: '42ca289da24f81438359e41530787edd' },
-          ],
-        },
-        {
-          title: 'Module 11 · Arithmetic Progressions',
-          prompt: 'Choose a lesson.',
-          children: [
-            { title: 'Lesson 17 · Arithmetic Progressions (AP) – Basic to Advanced', notionId: '42ca289da24f81c7a03ad1faa0652db0' },
-          ],
-        },
-        {
-          title: 'Module 13 · Geometry',
-          prompt: 'Choose a lesson.',
-          children: [
-            { title: 'Lesson 19 · Geometry – Basic Concepts, Lines, Angles and Shapes', notionId: '42ca289da24f8159a7fbd465b106a9e2' },
-          ],
-        },
-        {
-          title: 'Module 14 · Mensuration',
-          prompt: 'Choose a lesson.',
-          children: [
-            { title: 'Lesson 20 · Mensuration – 2D and 3D Shapes', notionId: '42ca289da24f81ea9b7bc9810f2a4337' },
-          ],
-        },
-        {
-          title: 'Module 15 · Trigonometry',
-          prompt: 'Choose a lesson.',
-          children: [
-            { title: 'Lesson 21 · Trigonometry – Basic to Advanced', notionId: '42ca289da24f816a9ae5ea1a4e3682b7' },
-          ],
-        },
-        {
-          title: 'Module 16 · Statistics and Probability',
-          prompt: 'Choose a lesson.',
-          children: [
-            { title: 'Lesson 22 · Statistics and Probability – Basic to Advanced', notionId: '42ca289da24f814db5c8e5bc7f7173c3' },
-          ],
-        },
-        {
-          title: 'Module 17 · Mixed Mathematics Revision',
-          prompt: 'Choose a lesson.',
-          children: [
-            { title: 'Lesson 23 · Number System, Arithmetic & Mixed Revision', notionId: '42ca289da24f814f8fecd392c1db761b' },
-            { title: 'Lesson 24 · Advanced Mixed Practice & Exam-Level Problem Solving', notionId: '42ca289da24f81f78709cd6f877af783' },
-            { title: 'Lesson 54 · Complete Mathematics Mock Test – RRB Station Master', notionId: '42da289da24f8189a761f2ad1d57c58f' },
-          ],
-        },
-        {
-          title: 'Physics – Module 1',
-          prompt: 'Choose a lesson.',
-          children: [
-            { title: 'Lesson 25 · Units, Measurements, Mass, Weight and Density', notionId: '42ca289da24f81d3b948c888775200df' },
-            { title: 'Lesson 26 · Work – Definition, Formula, SI Unit and Numerical Problems', notionId: '42ca289da24f81f1a710db126c484fad' },
-            { title: 'Lesson 27 · Power – Rate of Doing Work, SI Unit, Horsepower and Numericals', notionId: '42ca289da24f81efbcabd04d9cb348ea' },
-            { title: 'Lesson 28 · Energy – Forms, Transformation and Conservation', notionId: '42ca289da24f8109befcf41521017cf5' },
-            { title: 'Lesson 29 · Kinetic Energy and Potential Energy – Advanced Numericals and Applications', notionId: '42ca289da24f813aa6d3f37e09e7a7e3' },
-            { title: 'Lesson 30 · Friction – Types, Causes, Advantages and Disadvantages', notionId: '42ca289da24f81d0b50bcf9e72873c1d' },
-            { title: 'Lesson 31 · Speed, Velocity and Acceleration', notionId: '42ca289da24f8124ba8bcc1d02f434c6' },
-            { title: 'Lesson 32 · Distance, Displacement and Motion Graphs – Advanced Practice', notionId: '42ca289da24f8186addcc9f9e8ae7d36' },
-            { title: 'Lesson 33 · Relative Speed and Relative Velocity', notionId: '42ca289da24f817cac2ce04f72f91730' },
-            { title: 'Lesson 34 · Heat and Temperature – Basic Concepts', notionId: '42ca289da24f812c8cd4fb13cd1ae4b4' },
-            { title: 'Lesson 35 · Temperature Scales and Conversions', notionId: '42ca289da24f8178953de1efa60f4408' },
-            { title: 'Lesson 36 · Heat Transfer – Conduction, Convection and Radiation', notionId: '42ca289da24f810aaeacd53432875f2a' },
-            { title: 'Lesson 37 · Effects of Heat and Thermal Expansion', notionId: '42ca289da24f81729d02fc659f62c3ec' },
-            { title: 'Lesson 38 · Electric Charge and Electric Current', notionId: '42ca289da24f8196bb9ef1f09980cf12' },
-            { title: 'Lesson 39 · Voltage, Resistance and Conductors', notionId: '42ca289da24f8165b434e0d86d7e3868' },
-            { title: "Lesson 40 · Ohm's Law and Numerical Problems", notionId: '42da289da24f810bab60da2a500b0155' },
-            { title: 'Lesson 41 · Series and Parallel Electrical Circuits', notionId: '42da289da24f81e490d5fcb1db3feb30' },
-            { title: 'Lesson 42 · Electrical Power and Electrical Energy', notionId: '42da289da24f81828425ec9408ae8cc3' },
-            { title: 'Lesson 43 · Electrical Safety, Fuses, Earthing and Short Circuits', notionId: '42da289da24f81bba5fad093ca2c2171' },
-            { title: 'Lesson 44 · Simple Machines – Introduction, Types and Mechanical Principles', notionId: '42da289da24f81409983ef6e15c79383' },
-            { title: 'Lesson 45 · Levers and Their Three Classes', notionId: '42da289da24f814e8832d6c8f5da4d4d' },
-            { title: 'Lesson 46 · Mechanical Advantage, Velocity Ratio and Efficiency', notionId: '42da289da24f8157be70eab1541a79b7' },
-            { title: 'Lesson 47 · Pulleys, Inclined Planes and Wheel & Axle', notionId: '42da289da24f8167a655c25f5c187231' },
-            { title: 'Lesson 48 · Complete Physics Formula Revision', notionId: '42da289da24f81eab722cd99003840d3' },
-            { title: 'Lesson 49 · Work, Power, Energy and Motion – RRB Exam Practice Test', notionId: '42da289da24f8186bf81de76400919fc' },
-            { title: 'Lesson 50 · Heat and Temperature – RRB Exam Practice Test', notionId: '42da289da24f8150b8a0c13405abc8af' },
-            { title: 'Lesson 51 · Electricity – Topic-wise RRB Exam Practice Test', notionId: '42da289da24f81a8b795d66fe891f9c6' },
-            { title: 'Lesson 52 · Simple Machines – Topic-wise RRB Exam Practice Test', notionId: '42da289da24f815199bbcd578d0b904a' },
-            { title: 'Lesson 53 · Complete General Science Mock Test – Physics', notionId: '42da289da24f8111bfa3cfe1e8304783' },
-          ],
-        },
-        { title: 'Lesson 55 · Full RRB Station Master Mathematics + Physics Mock Test', notionId: '42da289da24f818d8aead6771ca12d32' },
       ],
     },
     {
