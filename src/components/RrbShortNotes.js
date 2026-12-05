@@ -417,6 +417,7 @@ const shortNotes = {
             { title: 'Mental Reasoning – Lesson 07: General Knowledge & Conceptual Analogy', notionId: '42da289da24f817aa906e63a99625c3c' },
             { title: 'Mental Reasoning – Lesson 08: Figure Analogy (Non-Verbal Reasoning)', notionId: '42da289da24f812ca22ddbd3987ae2de' },
             { title: 'Mental Reasoning – Lesson 09: Advanced & Tricky Analogy', notionId: '42da289da24f812284dafc6aac066c03' },
+            { title: 'Mental Reasoning – Lesson 10: Complete Analogy Mock Test', notionId: '42da289da24f81669aa8e6a83a1724c3' },
           ],
         },
       ],

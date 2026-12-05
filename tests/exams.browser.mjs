@@ -457,6 +457,8 @@ try{
    'https://app.notion.com/p/42da289da24f812ca22ddbd3987ae2de');
  assert.equal(await shortNotes.getByRole('link',{name:/Mental Reasoning – Lesson 09: Advanced & Tricky Analogy/}).getAttribute('href'),
    'https://app.notion.com/p/42da289da24f812284dafc6aac066c03');
+ assert.equal(await shortNotes.getByRole('link',{name:/Mental Reasoning – Lesson 10: Complete Analogy Mock Test/}).getAttribute('href'),
+   'https://app.notion.com/p/42da289da24f81669aa8e6a83a1724c3');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'Data Analysis and Interpretation',exact:true}).click();

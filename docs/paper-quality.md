@@ -1,5 +1,11 @@
 # Paper quality review
 
+## Complete Analogy Mock Test lesson 10 review · 5 December 2026
+
+The CEN 08/2026 §15.1 Station Master CBT has 100 one-mark MCQs over 120 minutes with a one-third penalty and an indicative 20 marks for Mental Reasoning, which includes analogy. The June 2025 NTPC CBT 1 archive provides adjacent reasoning context. This supplied 25-minute practice assessment uses +1 for correct answers and 0 otherwise. It combines word, number, alphabet, general knowledge and figure questions. Most processes and several stems recur from the teaching sequence, so this serves as module revision. The supplied stems, choices and answer-position distribution were preserved. There is no dedicated mixed letter-number item.
+
+Independent option checks give B, B, C, A/C, C, C, A/C, B, C, B, A, B, B, B, C, A, A, A, C/D, C. Q4 and Q7 permit a fixed multiplier and a successor product. Q19 permits adding one or doubling. Their hidden explanations show both rules and exclude them from the manual score out of 17. Q20 explicitly tests whether the two rules can fit and has one correct conclusion. The currency and vitamin explanations link to the Bank of Japan and NIH. The flattened revision cells were restored to a table. The published-bank audit does not ingest these Notion items.
+
 ## Advanced & Tricky Analogy lesson 09 review · 5 December 2026
 
 Reviewed CEN 08/2026 §15.1 and the adjacent June 2025 NTPC CBT 1 archive. Analogy is in the indicative 20-mark Mental Reasoning section of the 100-question, 120-minute CBT with a one-third penalty. The supplied practice set mixes calculation, alphabet and relationship checks with a two-part figure item and a question about rule ambiguity. Several practice stems repeat examples and patterns from earlier lessons as revision. Original choices and the resulting answer distribution were retained.
