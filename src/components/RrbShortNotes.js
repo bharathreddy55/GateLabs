@@ -324,8 +324,101 @@ const shortNotes = {
         },
       ],
     },
-    { title: 'Logical Capability' },
-    { title: 'Mental Reasoning' },
+    {
+      title: 'Logical Capability',
+      prompt: 'Choose a topic.',
+      children: [
+        {
+          title: '1. Binary Logic',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'LESSON 01 – BINARY LOGIC', notionId: '42ca289da24f8170bdb2f5dd1812239b' },
+          ],
+        },
+        {
+          title: '2. Syllogisms',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'LESSON 02 – SYLLOGISMS', notionId: '42ca289da24f814fad01e72de15ae904' },
+          ],
+        },
+        {
+          title: '3. Clocks and Calendars',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'LESSON 03 – CLOCKS (Part A)', notionId: '42ca289da24f81e6af1be1dbe4f6b868' },
+            { title: 'LESSON 03 – CALENDARS (Part B)', notionId: '42ca289da24f8111a3e6eea3ae4f4620' },
+          ],
+        },
+        {
+          title: '4. Assumptions',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'LESSON 04 – ASSUMPTIONS', notionId: '42ca289da24f816b8af1fb43244a9b59' },
+          ],
+        },
+        {
+          title: '5. Blood Relations',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'LESSON 05 – BLOOD RELATIONS', notionId: '42ca289da24f81fa96b3eef106082da2' },
+          ],
+        },
+        {
+          title: '6. Family Trees',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'LESSON 06 – FAMILY TREES', notionId: '42ca289da24f81bfbda0f9109ed3fd59' },
+          ],
+        },
+        {
+          title: '7. Logic Puzzles',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'LESSON 07 – LOGIC PUZZLES', notionId: '42ca289da24f81a4b842ffbc3096f06f' },
+          ],
+        },
+        {
+          title: 'English Reading Comprehension',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'Lesson 08 – English Reading Comprehension: Main Idea and Central Theme', notionId: '42ca289da24f8183b885e9dd876f9ee3' },
+            { title: 'Lesson 09 – Supporting Details, Facts and Inferences', notionId: '42ca289da24f8169ba75d4344289b592' },
+            { title: "Lesson 10 – Author's Purpose, Tone and Attitude", notionId: '42da289da24f819882cbed76b328c197' },
+            { title: 'Lesson 11 – Passage Organisation and Structure', notionId: '42da289da24f81d0a6d9d8c2b46ca2a5' },
+            { title: 'Lesson 12 – Applying Ideas from Passages', notionId: '42da289da24f81db9f36d75a4b562971' },
+            { title: 'Lesson 13 – Mixed Reading Comprehension Practice', notionId: '42da289da24f8103ae07f36fa3c13889' },
+            { title: 'Lesson 14 – Full Reading Comprehension Mock Test', notionId: '42da289da24f81278a8efa22e05dcab0' },
+          ],
+        },
+        {
+          title: 'Sectional Test Series',
+          prompt: 'Choose a test.',
+          children: [
+            { title: 'Lesson 15 – Logical Reasoning Sectional Mock Test 01', notionId: '42da289da24f818585a1cf76851a34f4' },
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Mental Reasoning',
+      prompt: 'Choose a topic.',
+      children: [
+        {
+          title: '1. Analogy',
+          prompt: 'Choose a lesson.',
+          children: [
+            { title: 'LESSON 01 – ANALOGY', notionId: '42da289da24f81ad829ac53574503339' },
+            { title: 'Mental Reasoning – Lesson 02: Word Analogy', notionId: '42da289da24f8113bff7c2be99a2f6a5' },
+            { title: 'Mental Reasoning – Lesson 03: Number Analogy', notionId: '42da289da24f81ab9fe2c3fa80dd35ff' },
+            { title: 'Mental Reasoning – Lesson 04: Advanced Number Analogy', notionId: '42da289da24f81eaa8c6cf885c0f3ff3' },
+            { title: 'Mental Reasoning – Lesson 05: Alphabet Analogy', notionId: '42da289da24f81ada441f6e4a71ac664' },
+            { title: 'Mental Reasoning – Lesson 06: Mixed Letter-Number Analogy', notionId: '42da289da24f81f5a99cd71124364acd' },
+            { title: 'Mental Reasoning – Lesson 07: General Knowledge & Conceptual Analogy', notionId: '42da289da24f817aa906e63a99625c3c' },
+          ],
+        },
+      ],
+    },
   ],
 };
 

@@ -385,11 +385,76 @@ try{
    await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  }
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
- for (const subject of ['Logical Capability','Mental Reasoning']) {
-   await shortNotes.getByRole('button',{name:subject,exact:true}).click();
-   await shortNotes.getByText('No short notes are available for this subject yet.').waitFor();
-   await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
- }
+ await shortNotes.getByRole('button',{name:'Logical Capability',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'1. Binary Logic',exact:true}).click();
+ assert.equal(await shortNotes.getByRole('link',{name:/LESSON 01 – BINARY LOGIC/}).getAttribute('href'),
+   'https://app.notion.com/p/42ca289da24f8170bdb2f5dd1812239b');
+ await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'2. Syllogisms',exact:true}).click();
+ assert.equal(await shortNotes.getByRole('link',{name:/LESSON 02 – SYLLOGISMS/}).getAttribute('href'),
+   'https://app.notion.com/p/42ca289da24f814fad01e72de15ae904');
+ await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'3. Clocks and Calendars',exact:true}).click();
+ assert.equal(await shortNotes.getByRole('link',{name:/LESSON 03 – CLOCKS/}).getAttribute('href'),
+   'https://app.notion.com/p/42ca289da24f81e6af1be1dbe4f6b868');
+ assert.equal(await shortNotes.getByRole('link',{name:/LESSON 03 – CALENDARS/}).getAttribute('href'),
+   'https://app.notion.com/p/42ca289da24f8111a3e6eea3ae4f4620');
+ await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'4. Assumptions',exact:true}).click();
+ assert.equal(await shortNotes.getByRole('link',{name:/LESSON 04 – ASSUMPTIONS/}).getAttribute('href'),
+   'https://app.notion.com/p/42ca289da24f816b8af1fb43244a9b59');
+ await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'5. Blood Relations',exact:true}).click();
+ assert.equal(await shortNotes.getByRole('link',{name:/LESSON 05 – BLOOD RELATIONS/}).getAttribute('href'),
+   'https://app.notion.com/p/42ca289da24f81fa96b3eef106082da2');
+ await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'6. Family Trees',exact:true}).click();
+ assert.equal(await shortNotes.getByRole('link',{name:/LESSON 06 – FAMILY TREES/}).getAttribute('href'),
+   'https://app.notion.com/p/42ca289da24f81bfbda0f9109ed3fd59');
+ await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'7. Logic Puzzles',exact:true}).click();
+ assert.equal(await shortNotes.getByRole('link',{name:/LESSON 07 – LOGIC PUZZLES/}).getAttribute('href'),
+   'https://app.notion.com/p/42ca289da24f81a4b842ffbc3096f06f');
+ await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'English Reading Comprehension',exact:true}).click();
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 08 – English Reading Comprehension/}).getAttribute('href'),
+   'https://app.notion.com/p/42ca289da24f8183b885e9dd876f9ee3');
+ assert.equal(await shortNotes.getByRole('link',{name:'Lesson 09 – Supporting Details, Facts and Inferences Open in Notion ↗',exact:true}).getAttribute('href'),
+   'https://app.notion.com/p/42ca289da24f8169ba75d4344289b592');
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 10 – Author's Purpose, Tone and Attitude/}).getAttribute('href'),
+   'https://app.notion.com/p/42da289da24f819882cbed76b328c197');
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 11 – Passage Organisation and Structure/}).getAttribute('href'),
+   'https://app.notion.com/p/42da289da24f81d0a6d9d8c2b46ca2a5');
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 12 – Applying Ideas from Passages/}).getAttribute('href'),
+   'https://app.notion.com/p/42da289da24f81db9f36d75a4b562971');
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 13 – Mixed Reading Comprehension Practice/}).getAttribute('href'),
+   'https://app.notion.com/p/42da289da24f8103ae07f36fa3c13889');
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 14 – Full Reading Comprehension Mock Test/}).getAttribute('href'),
+   'https://app.notion.com/p/42da289da24f81278a8efa22e05dcab0');
+ await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'Sectional Test Series',exact:true}).click();
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 15 – Logical Reasoning Sectional Mock Test 01/}).getAttribute('href'),
+   'https://app.notion.com/p/42da289da24f818585a1cf76851a34f4');
+ await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'Mental Reasoning',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'1. Analogy',exact:true}).click();
+ assert.equal(await shortNotes.getByRole('link',{name:/LESSON 01 – ANALOGY/}).getAttribute('href'),
+   'https://app.notion.com/p/42da289da24f81ad829ac53574503339');
+ assert.equal(await shortNotes.getByRole('link',{name:/Mental Reasoning – Lesson 02: Word Analogy/}).getAttribute('href'),
+   'https://app.notion.com/p/42da289da24f8113bff7c2be99a2f6a5');
+ assert.equal(await shortNotes.getByRole('link',{name:/Mental Reasoning – Lesson 03: Number Analogy/}).getAttribute('href'),
+   'https://app.notion.com/p/42da289da24f81ab9fe2c3fa80dd35ff');
+ assert.equal(await shortNotes.getByRole('link',{name:/Mental Reasoning – Lesson 04: Advanced Number Analogy/}).getAttribute('href'),
+   'https://app.notion.com/p/42da289da24f81eaa8c6cf885c0f3ff3');
+ assert.equal(await shortNotes.getByRole('link',{name:/Mental Reasoning – Lesson 05: Alphabet Analogy/}).getAttribute('href'),
+   'https://app.notion.com/p/42da289da24f81ada441f6e4a71ac664');
+ assert.equal(await shortNotes.getByRole('link',{name:/Mental Reasoning – Lesson 06: Mixed Letter-Number Analogy/}).getAttribute('href'),
+   'https://app.notion.com/p/42da289da24f81f5a99cd71124364acd');
+ assert.equal(await shortNotes.getByRole('link',{name:/Mental Reasoning – Lesson 07: General Knowledge & Conceptual Analogy/}).getAttribute('href'),
+   'https://app.notion.com/p/42da289da24f817aa906e63a99625c3c');
+ await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'Data Analysis and Interpretation',exact:true}).click();
  await shortNotes.getByRole('button',{name:'Module 1 · Tabular Data Interpretation',exact:true}).click();
  assert.deepEqual(await shortNotes.getByRole('link').evaluateAll(links=>links.map(link=>link.href)),[
