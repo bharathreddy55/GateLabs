@@ -148,6 +148,7 @@ const shortNotes = {
             { title: 'Lesson 39 · Voltage, Resistance and Conductors', notionId: '42ca289da24f8165b434e0d86d7e3868' },
             { title: "Lesson 40 · Ohm's Law and Numerical Problems", notionId: '42da289da24f810bab60da2a500b0155' },
             { title: 'Lesson 41 · Series and Parallel Electrical Circuits', notionId: '42da289da24f81e490d5fcb1db3feb30' },
+            { title: 'Lesson 42 · Electrical Power and Electrical Energy', notionId: '42da289da24f81828425ec9408ae8cc3' },
           ],
         },
       ],

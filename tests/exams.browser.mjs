@@ -363,6 +363,8 @@ try{
    'https://app.notion.com/p/42da289da24f810bab60da2a500b0155');
  assert.equal(await shortNotes.getByRole('link',{name:/Lesson 41 · Series and Parallel Electrical Circuits/}).getAttribute('href'),
    'https://app.notion.com/p/42da289da24f81e490d5fcb1db3feb30');
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 42 · Electrical Power and Electrical Energy/}).getAttribute('href'),
+   'https://app.notion.com/p/42da289da24f81828425ec9408ae8cc3');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  for (const subject of ['Logical Capability','Mental Reasoning']) {
