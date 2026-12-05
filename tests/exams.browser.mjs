@@ -390,6 +390,8 @@ try{
  assert.equal(await shortNotes.getByRole('link',{name:/Lesson 53 · Complete General Science Mock Test – Physics/}).getAttribute('href'),
    'https://app.notion.com/p/42da289da24f8111bfa3cfe1e8304783');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 55 · Full RRB Station Master Mathematics \+ Physics Mock Test/}).getAttribute('href'),
+   'https://app.notion.com/p/42da289da24f818d8aead6771ca12d32');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  for (const subject of ['Logical Capability','Mental Reasoning']) {
    await shortNotes.getByRole('button',{name:subject,exact:true}).click();
