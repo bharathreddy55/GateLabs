@@ -367,6 +367,8 @@ try{
    'https://app.notion.com/p/42da289da24f81828425ec9408ae8cc3');
  assert.equal(await shortNotes.getByRole('link',{name:/Lesson 43 · Electrical Safety, Fuses, Earthing and Short Circuits/}).getAttribute('href'),
    'https://app.notion.com/p/42da289da24f81bba5fad093ca2c2171');
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 44 · Simple Machines – Introduction, Types and Mechanical Principles/}).getAttribute('href'),
+   'https://app.notion.com/p/42da289da24f81409983ef6e15c79383');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  for (const subject of ['Logical Capability','Mental Reasoning']) {
