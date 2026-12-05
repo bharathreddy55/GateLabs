@@ -385,6 +385,8 @@ try{
    'https://app.notion.com/p/42da289da24f81a8b795d66fe891f9c6');
  assert.equal(await shortNotes.getByRole('link',{name:/Lesson 52 · Simple Machines – Topic-wise RRB Exam Practice Test/}).getAttribute('href'),
    'https://app.notion.com/p/42da289da24f815199bbcd578d0b904a');
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 53 · Complete General Science Mock Test – Physics/}).getAttribute('href'),
+   'https://app.notion.com/p/42da289da24f8111bfa3cfe1e8304783');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  for (const subject of ['Logical Capability','Mental Reasoning']) {
