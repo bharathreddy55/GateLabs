@@ -1,5 +1,11 @@
 # Paper quality review
 
+## Advanced & Tricky Analogy lesson 09 review · 5 December 2026
+
+Reviewed CEN 08/2026 §15.1 and the adjacent June 2025 NTPC CBT 1 archive. Analogy is in the indicative 20-mark Mental Reasoning section of the 100-question, 120-minute CBT with a one-third penalty. The supplied practice set mixes calculation, alphabet and relationship checks with a two-part figure item and a question about rule ambiguity. Several practice stems repeat examples and patterns from earlier lessons as revision. Original choices and the resulting answer distribution were retained.
+
+Independent option checks give A/C, C, A/D, C, B, C, B, A, B, C, B, C, C, A/C, C. Q1 permits a fixed multiplier or multiplication by the successor. Q3 permits an affine or cube-based rule. Q14 permits rotation or diagonal reflection alongside the fill change. The three review items stay outside the manual score out of twelve. Q15 deliberately asks which rules fit, so its meta-answer is uniquely C. Worked-example notes correct the successor wording and clarify the digit-example mismatch and the unspecified type of egg. The library audit and Notion readback check different deliverables.
+
 ## Figure Analogy lesson 08 review · 5 December 2026
 
 Reviewed CEN 08/2026 §15.1 and the adjacent June 2025 NTPC CBT 1 archive. The Station Master CBT has 100 one-mark MCQs in 120 minutes with a one-third penalty. Its indicative 20-mark Mental Reasoning section includes analogy. This introductory drill covers transformations using the supplied text and diagrams. Repeated rotations, fills and side counts reinforce the worked examples.
