@@ -373,6 +373,8 @@ try{
    'https://app.notion.com/p/42da289da24f814e8832d6c8f5da4d4d');
  assert.equal(await shortNotes.getByRole('link',{name:/Lesson 46 · Mechanical Advantage, Velocity Ratio and Efficiency/}).getAttribute('href'),
    'https://app.notion.com/p/42da289da24f8157be70eab1541a79b7');
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 47 · Pulleys, Inclined Planes and Wheel & Axle/}).getAttribute('href'),
+   'https://app.notion.com/p/42da289da24f8167a655c25f5c187231');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  for (const subject of ['Logical Capability','Mental Reasoning']) {

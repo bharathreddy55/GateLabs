@@ -153,6 +153,7 @@ const shortNotes = {
             { title: 'Lesson 44 · Simple Machines – Introduction, Types and Mechanical Principles', notionId: '42da289da24f81409983ef6e15c79383' },
             { title: 'Lesson 45 · Levers and Their Three Classes', notionId: '42da289da24f814e8832d6c8f5da4d4d' },
             { title: 'Lesson 46 · Mechanical Advantage, Velocity Ratio and Efficiency', notionId: '42da289da24f8157be70eab1541a79b7' },
+            { title: 'Lesson 47 · Pulleys, Inclined Planes and Wheel & Axle', notionId: '42da289da24f8167a655c25f5c187231' },
           ],
         },
       ],
