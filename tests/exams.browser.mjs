@@ -361,6 +361,8 @@ try{
    'https://app.notion.com/p/42ca289da24f8165b434e0d86d7e3868');
  assert.equal(await shortNotes.getByRole('link',{name:/Lesson 40 · Ohm's Law and Numerical Problems/}).getAttribute('href'),
    'https://app.notion.com/p/42da289da24f810bab60da2a500b0155');
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 41 · Series and Parallel Electrical Circuits/}).getAttribute('href'),
+   'https://app.notion.com/p/42da289da24f81e490d5fcb1db3feb30');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  for (const subject of ['Logical Capability','Mental Reasoning']) {
