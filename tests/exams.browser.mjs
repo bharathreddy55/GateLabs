@@ -379,6 +379,8 @@ try{
    'https://app.notion.com/p/42da289da24f81eab722cd99003840d3');
  assert.equal(await shortNotes.getByRole('link',{name:/Lesson 49 · Work, Power, Energy and Motion – RRB Exam Practice Test/}).getAttribute('href'),
    'https://app.notion.com/p/42da289da24f8186bf81de76400919fc');
+ assert.equal(await shortNotes.getByRole('link',{name:/Lesson 50 · Heat and Temperature – RRB Exam Practice Test/}).getAttribute('href'),
+   'https://app.notion.com/p/42da289da24f8150b8a0c13405abc8af');
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  await shortNotes.getByRole('button',{name:'← Back',exact:true}).click();
  for (const subject of ['Logical Capability','Mental Reasoning']) {
