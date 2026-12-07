@@ -276,9 +276,44 @@
 }
 .short-notes-choices {
   display: grid;
-  gap: .5rem;
+  gap: .65rem;
   margin-top: .8rem;
 }
+.short-notes-branch {
+  display: grid;
+  gap: .45rem;
+  padding: .7rem;
+  border: 1px solid var(--ws-border);
+  border-radius: .75rem;
+}
+.short-notes-branch .short-notes-choice { width: 100%; }
+.short-notes-coverage {
+  display: grid;
+  gap: .28rem;
+  color: var(--ws-muted);
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
+}
+.short-notes-coverage progress { width: 100%; height: .5rem; accent-color: var(--ws-primary); }
+.short-notes-lesson {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: .45rem;
+}
+.short-notes-complete {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .4rem .5rem;
+  border: 1px solid var(--ws-border);
+  border-radius: .65rem;
+  cursor: pointer;
+  font-size: .8rem;
+  font-weight: 650;
+}
+.short-notes-complete input { accent-color: var(--ws-primary); }
+.short-notes-complete:has(input:checked) { background: var(--ws-soft); }
 .short-notes-choice {
   display: flex;
   align-items: center;

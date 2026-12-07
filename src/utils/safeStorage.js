@@ -13,6 +13,7 @@ export function readStored(key,fallback=[],storage=globalThis.localStorage){
       else if(key.startsWith('gate_custom_formulas:'))recordsValid=value.every(c=>plain(c)&&['id','subject','topic','concept','formula'].every(k=>typeof c[k]==='string'));
       else if(key.startsWith('gate_bookmarks:'))recordsValid=value.every(q=>plain(q)&&typeof q.id==='string'&&typeof q.question==='string'&&typeof q.subject==='string');
       else if(/^exam-(progress|bookmarks):/.test(key))recordsValid=value.every(s=>typeof s==='string');
+      else if(key.startsWith('exam-short-notes-progress:'))recordsValid=value.every(id=>typeof id==='string'&&/^[a-f0-9]{32}$/i.test(id));
     }
     if(!valid||!recordsValid)throw Error('Unexpected saved data shape');
     return value;

@@ -256,7 +256,7 @@ export function createExamPrep(examId){
     const root=document.getElementById(`prep-${examId}`);if(!root)return;
     localStorage.setItem('last-exam:'+auth.currentUser?.uid,examId);
     bindCountdowns();
-    if (examId==='rrb') bindStationMasterShortNotes(root);
+    if (examId==='rrb') bindStationMasterShortNotes(root,this.key('short-notes-progress'));
     const progressKey=this.key('progress'),noteKey=this.key('note-progress');
     const dailyForm=root.querySelector('[data-daily-practice] form');
     if (dailyForm) dailyForm.onsubmit=event=>{

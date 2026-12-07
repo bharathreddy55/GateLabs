@@ -5,7 +5,7 @@ const plain=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
 const base=['gate_custom_questions','gate_bookmarks','gate_syllabus_progress','gate_custom_formulas','gate_unlocked_badges','gate_study_time','gate_community_posts','gate_attempts','exam-results','exam-active','last-exam','rrb-cbat-practice'];
 base.push('rrb-study');
 const perExam=['exam-progress','exam-note-progress','exam-bookmarks','exam-target','exam-papers'];
-export const backupNames=[...base,...perExam.flatMap(kind=>Object.keys(EXAMS).map(id=>`${kind}/${id}`))];
+export const backupNames=[...base,...perExam.flatMap(kind=>Object.keys(EXAMS).map(id=>`${kind}/${id}`)),'exam-short-notes-progress/rrb'];
 export function backupKey(name,uid){if(!backupNames.includes(name))throw Error('Unknown backup field');const [kind,id]=name.split('/');return `${kind}:${uid}${id?':'+id:''}`;}
 function retiredBackupEntry(name,value){
  return (name.endsWith('/tet')&&perExam.includes(name.slice(0,-4))) ||
@@ -21,6 +21,7 @@ function valid(name,value){
  if(name==='exam-active')return plain(value)&&plain(value.pending)&&!!EXAMS[value.pending.examId]&&Number.isFinite(value.deadline)&&Number.isFinite(value.startedAt)&&!validatePaper(value.pending.examId,value.pending.questions,value.pending.full).length;
  if(['gate_syllabus_progress','gate_study_time'].includes(name))return plain(value)&&Object.entries(value).every(([k,v])=>!['__proto__','constructor','prototype'].includes(k)&&(name==='gate_study_time'?Number.isFinite(v)&&v>=0:typeof v==='boolean'));
  if(!Array.isArray(value))return false;
+ if(name==='exam-short-notes-progress/rrb')return value.every(id=>typeof id==='string'&&/^[a-f0-9]{32}$/i.test(id));
  if(name.startsWith('exam-papers/'))return value.every(p=>plain(p)&&typeof p.title==='string'&&!validatePaper(name.split('/')[1],p.questions,true).length);
  if(name.startsWith('exam-progress/')||name.startsWith('exam-note-progress/')||name.startsWith('exam-bookmarks/')||name==='gate_unlocked_badges')return value.every(x=>typeof x==='string');
  if(name==='gate_attempts'||name==='exam-results')return value.every(a=>plain(a)&&typeof a.id==='string'&&Number.isFinite(a.score)&&(!a.responses||Array.isArray(a.responses)));

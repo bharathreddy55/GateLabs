@@ -1,7 +1,8 @@
 import { icon } from '../config/navigation.js';
 import { escapeHtml } from '../utils/examEngine.js';
+import { readStored } from '../utils/safeStorage.js';
 
-const shortNotes = {
+export const shortNotes = {
   title: 'Choose a subject',
   children: [
     {
@@ -441,25 +442,47 @@ export const stationMasterShortNotes = `
     </dialog>
   </section>`;
 
-export function bindStationMasterShortNotes(root) {
+function lessonIds(node) {
+  return new Set(node.notionId ? [node.notionId] : node.children?.flatMap(child => [...lessonIds(child)]));
+}
+
+export function shortNotesProgress(node, completed) {
+  const ids = lessonIds(node);
+  const done = [...ids].filter(id => completed.has(id)).length;
+  return { done, total: ids.size, percent: ids.size ? Math.round(done / ids.size * 100) : 0 };
+}
+
+function progressMarkup(node, completed, id = '') {
+  const { done, total, percent } = shortNotesProgress(node, completed);
+  return `<div class="short-notes-coverage" ${id ? `id="${id}"` : ''}>
+    <span>${total ? `${done} of ${total} complete · ${percent}%` : 'No published lessons'}</span>
+    ${total ? `<progress value="${done}" max="${total}" aria-label="${escapeHtml(node.title)} lesson completion"></progress>` : ''}
+  </div>`;
+}
+
+export function bindStationMasterShortNotes(root, progressKey) {
   const trigger = root.querySelector('[data-short-notes-open]');
   const dialog = root.querySelector('#rrb-short-notes-dialog');
   const content = dialog.querySelector('[data-short-notes-content]');
   const trail = [shortNotes];
+  let completed = new Set();
 
-  function render() {
+  function render(focusHeading = true) {
     const current = trail.at(-1);
     const parents = trail.slice(1, -1);
     const options = current.children ?? [];
-    const rows = options.map(({ title, notionId }, index) => {
+    const rows = options.map((option, index) => {
+      const { title, notionId } = option;
       const label = `<strong>${escapeHtml(title)}</strong>`;
+      const progressId = `short-notes-coverage-${index}`;
       return notionId
-        ? `<a class="short-notes-choice" href="https://app.notion.com/p/${notionId}" target="_blank" rel="noopener">
+        ? `<div class="short-notes-lesson"><a class="short-notes-choice" href="https://app.notion.com/p/${notionId}" target="_blank" rel="noopener">
             ${label}<span class="short-notes-link-label">Open in Notion ↗</span>
-          </a>`
-        : `<button type="button" class="short-notes-choice" data-short-notes-choice="${index}">
+          </a><label class="short-notes-complete"><input type="checkbox" data-lesson-complete="${notionId}" ${completed.has(notionId) ? 'checked' : ''}
+            aria-label="Mark ${escapeHtml(title)} complete"><span>Done</span></label></div>`
+        : `<div class="short-notes-branch"><button type="button" class="short-notes-choice" data-short-notes-choice="${index}" aria-describedby="${progressId}">
             ${label}${icon('arrow')}
-          </button>`;
+          </button>${progressMarkup(option, completed, progressId)}</div>`;
     }).join('');
 
     content.innerHTML = `
@@ -467,16 +490,39 @@ export function bindStationMasterShortNotes(root) {
       ${parents.length ? `<p class="short-notes-path">${parents.map(({ title }) => escapeHtml(title)).join(' › ')}</p>` : ''}
       <h3 tabindex="-1">${escapeHtml(current.title)}</h3>
       ${current.prompt ? `<p>${escapeHtml(current.prompt)}</p>` : ''}
+      ${trail.length > 1 ? progressMarkup(current, completed) : '<p class="muted">Mark lessons done to track your progress through the published notes. Saved on this device for your account.</p>'}
+      <p class="short-notes-save-status" role="status" hidden></p>
       ${rows ? `<div class="short-notes-choices">${rows}</div>` : '<p>No short notes are available for this subject yet.</p>'}`;
 
-    if (dialog.open) content.querySelector('h3').focus();
+    if (focusHeading && dialog.open) content.querySelector('h3').focus();
   }
 
   trigger.addEventListener('click', () => {
+    completed = new Set(readStored(progressKey));
     trail.length = 1;
     render();
     dialog.showModal();
     content.querySelector('h3').focus();
+  });
+  content.addEventListener('change', event => {
+    const input = event.target;
+    const id = input.dataset.lessonComplete;
+    if (!id) return;
+    const updated = new Set(readStored(progressKey));
+    if (input.checked) updated.add(id);
+    else updated.delete(id);
+    try {
+      localStorage.setItem(progressKey, JSON.stringify([...updated]));
+    } catch {
+      input.checked = completed.has(id);
+      const status = content.querySelector('.short-notes-save-status');
+      status.hidden = false;
+      status.textContent = 'Could not save lesson progress on this device.';
+      return;
+    }
+    completed = updated;
+    render(false);
+    content.querySelector(`[data-lesson-complete="${id}"]`).focus({ preventScroll: true });
   });
   content.addEventListener('click', event => {
     const button = event.target.closest('button');
