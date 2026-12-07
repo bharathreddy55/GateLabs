@@ -455,8 +455,8 @@ export function shortNotesProgress(node, completed) {
 function progressMarkup(node, completed, id = '') {
   const { done, total, percent } = shortNotesProgress(node, completed);
   return `<div class="short-notes-coverage" ${id ? `id="${id}"` : ''}>
-    <span>${total ? `${done} of ${total} complete · ${percent}%` : 'No published lessons'}</span>
-    ${total ? `<progress value="${done}" max="${total}" aria-label="${escapeHtml(node.title)} lesson completion"></progress>` : ''}
+    ${total ? `<span class="short-notes-ring" style="--lesson-progress:${100 * done / total}%"><strong>${percent}%</strong></span>
+      <span>${done} of ${total} complete</span>` : '<span>No published lessons</span>'}
   </div>`;
 }
 
