@@ -36,3 +36,18 @@ test('older aliases are recognised and missing section results cannot look like 
   assert.deepEqual(sections.map(row => row.missing), [1, 1, 1, 2]);
   assert.deepEqual(rrbSectionProgress([]).map(row => [row.total, row.rows.length]), [[0, 0], [0, 0], [0, 0], [0, 0]]);
 });
+
+test('attempt topics use original paper numbering across sections and incomplete records', () => {
+  const attempt = mock(25, 0);
+  attempt.responses[30].topic = 'Tables';
+  attempt.responses[31] = null;
+  attempt.responses[32] = { section: 'Data Analysis and Interpretation', topic: 'Tables', status: 'wrong' };
+  const sections = rrbSectionProgress([attempt]);
+  const data = sections[1].rows[0];
+  assert.equal(data.result, null);
+  assert.deepEqual(data.topics[0], { name: 'Tables', questions: [
+    { number: 31, status: 'skipped' }, { number: 33, status: 'wrong' }
+  ] });
+  assert.equal(sections[2].rows[0].topics[0].questions[0].number, 61);
+  assert.equal(sections[3].rows[0].topics[0].questions[0].number, 81);
+});
