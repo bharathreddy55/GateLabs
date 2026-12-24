@@ -81,7 +81,7 @@ function renderSteps(steps, layout) {
   return `<ol class="${className}">${steps.map(step => `<li>${renderStepContent(step)}</li>`).join('')}</ol>`;
 }
 
-function renderSolution(q, examId, battery, renderOption, solution) {
+export function renderSolution(q, examId, battery, renderOption, solution = explainAnswer(q, {examId,battery})) {
   const {approach,steps,reason,tip,finalAnswer,shortcut,picture,rule,working,method} = solution;
   if (!approach && !steps.length && !reason) return '<p class="review-note">A worked explanation is unavailable for this question.</p>';
   const isStationMaster = examId === 'rrb' || Boolean(battery);

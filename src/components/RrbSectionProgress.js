@@ -2,6 +2,8 @@ import { icon } from '../config/navigation.js';
 import { escapeHtml as h } from '../utils/examEngine.js';
 import { rrbSectionProgress } from '../utils/rrbSectionProgress.js';
 import { outcomeLabels, outcomes } from '../utils/attemptInsights.js';
+import { renderMath } from '../utils/documentLibraries.js';
+import { renderSolution } from './AnswerReview.js';
 import { renderQuestionContext } from './QuestionView.js';
 
 const formatDate = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
@@ -72,6 +74,53 @@ export function stationMasterSectionProgress(attempts) {
   </section>`;
 }
 
+function renderPreviewChoices(options) {
+  if (!Array.isArray(options) || !options.length) return '<p class="muted">No answer choices were saved.</p>';
+  return `<fieldset class="rrb-preview-options">
+    <legend class="muted">Select an option to reveal the answer and explanation.</legend>
+    ${options.map((option, index) => `<label class="rrb-preview-option">
+      <input type="radio" name="rrb-preview-answer" value="${index}">
+      <span><strong>${String.fromCharCode(65 + index)}.</strong> ${h(option)}</span>
+      <span class="rrb-preview-badges"></span>
+    </label>`).join('')}
+  </fieldset>
+  <p class="rrb-preview-feedback" role="status"></p>
+  <div class="answer-review rrb-preview-solution"></div>`;
+}
+
+function bindPreviewChoices(content, question) {
+  const choices = content.querySelector('.rrb-preview-options');
+  if (!choices) return;
+  const feedback = content.querySelector('.rrb-preview-feedback');
+  const solution = content.querySelector('.rrb-preview-solution');
+  const savedIndex = value => value == null || value === '' ? -1 : Number(value);
+  const original = savedIndex(question.userAnswer);
+  const correct = savedIndex(question.correctAnswer);
+  const rows = [...choices.querySelectorAll('.rrb-preview-option')];
+
+  choices.addEventListener('change', event => {
+    rows.forEach((row, index) => {
+      row.toggleAttribute('data-correct', index === correct);
+      row.querySelector('.rrb-preview-badges').innerHTML = [
+        index === original ? '<span>Your exam choice</span>' : '',
+        index === correct ? '<span>Correct answer</span>' : '',
+      ].join('');
+    });
+    const retryResult = rows[correct]
+      ? Number(event.target.value) === correct ? 'Correct on this retry.' : 'Incorrect on this retry.'
+      : 'The correct answer is unavailable.';
+    const examResult = rows[original] ? `Your exam choice was ${String.fromCharCode(65 + original)}.`
+      : question.status === 'skipped' || question.userAnswer === null || question.userAnswer === ''
+        ? 'You skipped this question in the exam.' : 'Your original choice is unavailable.';
+    feedback.textContent = `${retryResult} ${examResult}`;
+    choices.querySelector('legend').textContent = 'Answer choices';
+    if (!solution.hasChildNodes()) {
+      solution.innerHTML = renderSolution(question, 'rrb');
+      if (solution.querySelector('.katex-render')) renderMath(solution);
+    }
+  });
+}
+
 export function bindStationMasterQuestionPreview(root, attempts) {
   const region = root.querySelector('.rrb-section-progress');
   const dialog = region.querySelector('#rrb-question-dialog');
@@ -91,8 +140,9 @@ export function bindStationMasterQuestionPreview(root, attempts) {
       <p class="muted">${h(attempt.scope || 'Station Master CBT')}${question.topic ? ` · ${h(question.topic)}` : ''}</p>
       ${renderQuestionContext(question, { examId: 'rrb' })}
       <p class="rrb-preview-prompt">${h(question.question)}</p>
-      ${Array.isArray(question.options) && question.options.length ? `<ol class="rrb-preview-options" type="A">${question.options.map(option => `<li>${h(option)}</li>`).join('')}</ol>` : '<p class="muted">No answer choices were saved.</p>'}`
+      ${renderPreviewChoices(question.options)}`
     : '<p>The question text is unavailable in this saved attempt.</p>';
+    bindPreviewChoices(content, question);
     trigger = button;
     dialog.showModal();
     dialog.scrollTop = 0;
