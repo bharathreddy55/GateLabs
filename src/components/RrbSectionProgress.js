@@ -2,6 +2,7 @@ import { icon } from '../config/navigation.js';
 import { escapeHtml as h } from '../utils/examEngine.js';
 import { rrbSectionProgress } from '../utils/rrbSectionProgress.js';
 import { outcomeLabels, outcomes } from '../utils/attemptInsights.js';
+import { renderQuestionContext } from './QuestionView.js';
 
 const formatDate = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
 const statusSymbols = { correct: '✓', wrong: '×', skipped: '–', unknown: '?' };
@@ -26,7 +27,7 @@ function attemptBar(row, index, questionsPerPaper) {
         <dl>${row.topics.map(({ name, questions }) => `<div><dt>${h(name)}</dt><dd>${questions.map(({ number, status }) => {
           const outcome = outcomes.includes(status) ? status : 'unknown';
           const label = outcomeLabels[outcome] ?? 'Result unavailable';
-          return `<span class="rrb-question-status status-${outcome}" title="${label}">Q${number} <span aria-hidden="true">${statusSymbols[outcome]}</span><span class="sr-only">, ${label}</span></span>`;
+          return `<button type="button" class="rrb-question-status rrb-question-preview status-${outcome}" data-preview-attempt="${h(row.attemptId ?? '')}" data-preview-question="${number}" aria-haspopup="dialog" aria-controls="rrb-question-dialog" aria-label="View question ${number}, ${label}">Q${number} <span aria-hidden="true">${statusSymbols[outcome]}</span></button>`;
         }).join('')}</dd></div>`).join('')}</dl>` : '<p class="muted">No question details were saved for this section.</p>'}
     </div>
   </details></li>`;
@@ -61,5 +62,40 @@ export function stationMasterSectionProgress(attempts) {
       </div>
     </details>`;
     }).join('')}
+    <dialog class="rrb-question-dialog" id="rrb-question-dialog" aria-labelledby="rrb-question-dialog-title">
+      <header class="rrb-question-dialog-header">
+        <h3 id="rrb-question-dialog-title">Question preview</h3>
+        <form method="dialog"><button type="submit" class="ui-button">Close</button></form>
+      </header>
+      <div data-rrb-preview-content></div>
+    </dialog>
   </section>`;
+}
+
+export function bindStationMasterQuestionPreview(root, attempts) {
+  const region = root.querySelector('.rrb-section-progress');
+  const dialog = region.querySelector('#rrb-question-dialog');
+  const title = dialog.querySelector('h3');
+  const content = dialog.querySelector('[data-rrb-preview-content]');
+  const byId = new Map(attempts.map(attempt => [attempt.id, attempt]));
+  let trigger;
+
+  region.addEventListener('click', event => {
+    const button = event.target.closest('[data-preview-question]');
+    if (!button) return;
+    const number = Number(button.dataset.previewQuestion);
+    const attempt = byId.get(button.dataset.previewAttempt);
+    const question = attempt?.responses?.[number - 1];
+    title.textContent = `Question ${number}`;
+    content.innerHTML = question?.question ? `
+      <p class="muted">${h(attempt.scope || 'Station Master CBT')}${question.topic ? ` · ${h(question.topic)}` : ''}</p>
+      ${renderQuestionContext(question, { examId: 'rrb' })}
+      <p class="rrb-preview-prompt">${h(question.question)}</p>
+      ${Array.isArray(question.options) && question.options.length ? `<ol class="rrb-preview-options" type="A">${question.options.map(option => `<li>${h(option)}</li>`).join('')}</ol>` : '<p class="muted">No answer choices were saved.</p>'}`
+    : '<p>The question text is unavailable in this saved attempt.</p>';
+    trigger = button;
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  });
+  dialog.addEventListener('close', () => trigger?.focus());
 }

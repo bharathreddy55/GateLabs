@@ -12,6 +12,7 @@ export function rrbSectionProgress(attempts) {
       const timestamp = Date.parse(attempt.timestamp);
       const responses = Array.isArray(attempt.responses) ? attempt.responses.map(response => response ?? {}) : [];
       return {
+        attemptId: attempt.id,
         timestamp: Number.isFinite(timestamp) ? timestamp : null,
         title: attempt.scope || 'Station Master CBT',
         responses,
@@ -21,7 +22,7 @@ export function rrbSectionProgress(attempts) {
     .sort((a, b) => (a.timestamp ?? Infinity) - (b.timestamp ?? Infinity));
 
   return exam.sections.map(([section, questionsPerPaper]) => {
-    const rows = papers.map(({ timestamp, title, responses, groups }) => {
+    const rows = papers.map(({ attemptId, timestamp, title, responses, groups }) => {
       const matches = groups.filter(group => group.section === section ||
         (section === 'Data Analysis' && group.section === dataAnalysisLabel));
       const totals = { correct: 0, wrong: 0, skipped: 0 };
@@ -36,7 +37,7 @@ export function rrbSectionProgress(attempts) {
       }
       const classified = outcomes.reduce((sum, status) => sum + totals[status], 0);
       const complete = classified === questionsPerPaper && matches.reduce((sum, group) => sum + group.total, 0) === classified;
-      return { timestamp, title, result: complete ? totals : null, topics: [...topics].map(([name, questions]) => ({
+      return { attemptId, timestamp, title, result: complete ? totals : null, topics: [...topics].map(([name, questions]) => ({
         name, questions: questions.sort((a, b) => a.number - b.number)
       })) };
     });

@@ -15,7 +15,7 @@ import { reviewSbiPractice } from '../utils/sbiPractice.js';
 import { MockTest } from './ExamRunner.js';
 import {dailyPractice} from '../components/RrbStudy.js';
 import { bindStationMasterShortNotes, stationMasterShortNotes } from '../components/RrbShortNotes.js';
-import { stationMasterSectionProgress } from '../components/RrbSectionProgress.js';
+import { bindStationMasterQuestionPreview, stationMasterSectionProgress } from '../components/RrbSectionProgress.js';
 import {studyAttempts} from '../utils/rrbStudy.js';
 import {selectRailwayPaperEdition} from '../utils/railwayPaperEdition.js';
 import {hasRailwayReadingVariant} from '../config/railwayReading.js';
@@ -256,7 +256,10 @@ export function createExamPrep(examId){
     const root=document.getElementById(`prep-${examId}`);if(!root)return;
     localStorage.setItem('last-exam:'+auth.currentUser?.uid,examId);
     bindCountdowns();
-    if (examId==='rrb') bindStationMasterShortNotes(root,this.key('short-notes-progress'));
+    if (examId==='rrb') {
+      bindStationMasterShortNotes(root,this.key('short-notes-progress'));
+      bindStationMasterQuestionPreview(root,this.attempts);
+    }
     const progressKey=this.key('progress'),noteKey=this.key('note-progress');
     const dailyForm=root.querySelector('[data-daily-practice] form');
     if (dailyForm) dailyForm.onsubmit=event=>{
