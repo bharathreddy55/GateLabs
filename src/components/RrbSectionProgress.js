@@ -41,10 +41,16 @@ export function stationMasterSectionProgress(attempts) {
         <p>${papers ? `Across ${papers} completed full ${papers === 1 ? 'mock' : 'mocks'}. Open a section to see mistakes by attempt.` : 'Complete a full CBT mock to see your section totals and mistakes.'}</p>
       </div>
     </div>
-    ${sections.map(({ label, total, correct, missing, rows, questionsPerPaper }) => `<details class="rrb-section-result" name="rrb-section-performance">
+    ${sections.map(({ label, total, correct, missing, rows, questionsPerPaper }) => {
+      const percent = total && !missing ? 100 * correct / total : null;
+      const ringLabel = percent === null ? 'Percentage correct unavailable' : `${Math.round(percent)}% correct`;
+      return `<details class="rrb-section-result" name="rrb-section-performance">
       <summary>
         <span><strong>${h(label)}</strong><small>${questionsPerPaper} questions per full mock</small></span>
-        <span class="rrb-section-score"><strong>${missing && missing === papers ? '—' : correct} / ${total}</strong><small>${missing ? 'Correct recorded' : 'Correct'}</small></span>
+        <span class="rrb-section-score">
+          <span><strong>${missing && missing === papers ? '—' : correct} / ${total}</strong><small>${missing ? 'Correct recorded' : 'Correct'}</small></span>
+          <span class="progress-ring rrb-section-ring" style="--ring-progress:${percent ?? 0}%" role="img" aria-label="${ringLabel}" title="${ringLabel}"><strong>${percent === null ? '—' : `${Math.round(percent)}%`}</strong></span>
+        </span>
         <span class="rrb-section-chevron" aria-hidden="true">${icon('arrow')}</span>
       </summary>
       <div class="rrb-section-chart">
@@ -53,6 +59,7 @@ export function stationMasterSectionProgress(attempts) {
           <ol class="rrb-section-attempts" role="list">${rows.map((row, index) => attemptBar(row, index, questionsPerPaper)).join('')}</ol>`
           : '<p class="muted">No full CBT attempts yet.</p>'}
       </div>
-    </details>`).join('')}
+    </details>`;
+    }).join('')}
   </section>`;
 }

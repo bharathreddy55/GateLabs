@@ -218,8 +218,8 @@
   color: var(--ws-muted);
   font-size: .8rem;
 }
-.rrb-section-score { text-align: end; }
-.rrb-section-score strong { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.rrb-section-score { display: flex; align-items: center; gap: clamp(.35rem, 1.4vw, .75rem); text-align: end; }
+.rrb-section-score > span:first-child > strong { font-size: 1.15rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rrb-section-chevron { display: grid; color: var(--ws-primary); }
 .rrb-section-chevron svg { width: 1rem; height: 1rem; }
 .rrb-section-result[open] .rrb-section-chevron { transform: rotate(90deg); }
@@ -330,17 +330,18 @@
   font-size: .72rem;
   line-height: 1.25;
 }
-.short-notes-ring {
+.progress-ring {
   display: grid;
   flex: none;
-  width: 3rem;
-  height: 3rem;
-  padding: .25rem;
+  width: var(--ring-size, 3rem);
+  height: var(--ring-size, 3rem);
+  padding: var(--ring-width, .25rem);
   border-radius: 50%;
-  background: conic-gradient(var(--ws-primary) var(--lesson-progress), var(--ws-border) 0);
+  background: conic-gradient(var(--ws-primary) var(--ring-progress), var(--ws-border) 0);
   color: var(--ws-text);
+  font-variant-numeric: tabular-nums;
 }
-.short-notes-ring strong {
+.progress-ring strong {
   display: grid;
   place-items: center;
   border-radius: inherit;
@@ -348,8 +349,9 @@
   font-size: .78rem;
   line-height: 1;
 }
+.rrb-section-ring { --ring-size: 2.55rem; --ring-width: .2rem; }
 @media (forced-colors: active) {
-  .short-notes-ring { border: 1px solid currentColor; }
+  .progress-ring { border: 1px solid currentColor; }
 }
 .short-notes-lesson {
   display: grid;
