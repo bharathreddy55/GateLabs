@@ -2,6 +2,7 @@ import {invalidateAttemptHistory} from '../utils/attemptCache.js';
 import {readAttemptArchive,writeAttemptArchive,deleteArchivedAttempt,compactAttemptCache} from '../utils/attemptArchive.js';
 import {loadPublishedQuestions,filterQuestionBank} from '../utils/questionBank.js';
 import {readStored} from '../utils/safeStorage.js';
+import {guestSessionActive, guestUser, seedGuestAttempts, setGuestSession} from '../utils/guestDemo.js';
 import {parseExamText,validateStudyQuestion} from '../utils/parseExamText.js';
 // Firebase configuration and mock fallback system
 import { initializeApp } from "firebase/app";
@@ -52,10 +53,9 @@ const firebaseConfig = {
 
 function networkAvailable(){return typeof navigator==='undefined'||navigator.onLine!==false;}
 function boundedWrite(operation,ms=5000){let timer;return Promise.race([operation,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Cloud sync timed out')),ms);})]).finally(()=>clearTimeout(timer));}
-function personalStorageKey(base){const uid=(useMock?readStored('gate_current_user',null)?.uid:authInstance?.currentUser?.uid)||'anonymous';return base+':'+uid;}
+function personalStorageKey(base){return base+':'+(auth.currentUser?.uid||'anonymous');}
 function attemptStorageKey(){
-  const uid=(useMock ? readStored('gate_current_user',null)?.uid : authInstance?.currentUser?.uid) || 'anonymous';
-  return 'gate_attempts:'+uid;
+  return personalStorageKey('gate_attempts');
 }
 let useMock = true;
 let app;
@@ -84,7 +84,6 @@ if (hasRealConfig) {
   }
 } else {
   console.log("Using Mock Database mode (LocalStorage). Please configure Firebase in `src/config/firebase.js` for production.");
-  initializeMockDb();
 }
 
 // Mock Authentication API
@@ -219,9 +218,14 @@ const mockFirestore = {
   },
   
   async getAttempts() {
+    const key=attemptStorageKey();
+    if (auth.currentUser?.isGuest) {
+      await seedGuestAttempts().catch(console.warn);
+      return readStored(key, []).sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+    }
     return new Promise((resolve) => {
       setTimeout(() => {
-        const list = readStored(attemptStorageKey(),[]);
+        const list = readStored(key,[]);
         resolve(list.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp)));
       }, 400);
     });
@@ -619,12 +623,48 @@ const realFirestore = {
 };
 
 // Export services depending on configuration mode
-export const auth = useMock ? mockAuth : realAuth;
-const databaseAdapter=useMock?mockFirestore:realFirestore;
-export const db={...databaseAdapter};
-for(const method of ['saveAttempt','deleteAttempt']){
-  db[method]=async function(...args){const uid=auth.currentUser?.uid||'anonymous';invalidateAttemptHistory(uid);try{return await databaseAdapter[method].apply(this,args);}finally{invalidateAttemptHistory(uid);}};
-}
+const accountAuth = useMock ? mockAuth : realAuth;
+let guestActive = guestSessionActive();
+const identityListeners = new Set();
+export const auth = {
+  get currentUser() { return accountAuth.currentUser || (guestActive ? guestUser : null); },
+  onAuthStateChanged(callback) {
+    identityListeners.add(callback);
+    const unsubscribe = accountAuth.onAuthStateChanged(user => {
+      if (user && guestActive) {
+        guestActive = false;
+        setGuestSession(false);
+      }
+      callback(this.currentUser);
+    });
+    return () => { identityListeners.delete(callback); unsubscribe(); };
+  },
+  signIn(...args) { return accountAuth.signIn(...args); },
+  signUp(...args) { return accountAuth.signUp(...args); },
+  startGuest() {
+    if (this.currentUser) return false;
+    guestActive = true;
+    setGuestSession(true);
+    identityListeners.forEach(callback => callback(guestUser));
+    return true;
+  },
+  async signOut() {
+    if (!this.currentUser?.isGuest) return accountAuth.signOut();
+    guestActive = false;
+    setGuestSession(false);
+    identityListeners.forEach(callback => callback(null));
+  },
+};
+if (useMock && !hasRealConfig) initializeMockDb();
+
+export const db = Object.fromEntries(Object.keys(realFirestore).map(method => [method, async (...args) => {
+  const user = auth.currentUser;
+  const adapter = useMock || user?.isGuest ? mockFirestore : realFirestore;
+  const changesHistory = method === 'saveAttempt' || method === 'deleteAttempt';
+  if (changesHistory) invalidateAttemptHistory(user?.uid || 'anonymous');
+  try { return await adapter[method]?.(...args); }
+  finally { if (changesHistory) invalidateAttemptHistory(user?.uid || 'anonymous'); }
+}]));
 export const isMockMode = useMock;
 export { firebaseConfig };
 

@@ -1,5 +1,6 @@
 import {readStored} from '../src/utils/safeStorage.js';
 import {parseExamText,validateStudyQuestion} from '../src/utils/parseExamText.js';
+import {guestSessionActive,guestUser,seedGuestAttempts,setGuestSession} from '../src/utils/guestDemo.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
@@ -14,7 +15,8 @@ test('actual Firebase adapter isolates accounts, preserves IDs and removes local
   setDoc:async(ref,data)=>{if(failCloud)throw Error('permission-denied');cloud.set(ref.collection+'/'+ref.id,structuredClone(data));},
   getDocs:async q=>{cloudReads++;return {forEach:fn=>{for(const [key,value] of cloud)if(key.startsWith(q.collection+'/')&&(!q.condition||value[q.condition.field]===q.condition.value))fn({data:()=>structuredClone(value)});}};},
   getDoc:async()=>({exists:()=>false}),deleteDoc:async ref=>cloud.delete(ref.collection+'/'+ref.id),
-  signInWithEmailAndPassword(){},createUserWithEmailAndPassword(){},signOut(){},onAuthStateChanged(){},updateProfile(){}};
+  signInWithEmailAndPassword(){},createUserWithEmailAndPassword(){},signOut(){},onAuthStateChanged(){},updateProfile(){},
+  guestSessionActive,guestUser,seedGuestAttempts,setGuestSession};
  const dependency=new vm.SyntheticModule(Object.keys(exports),function(){for(const [k,v]of Object.entries(exports))this.setExport(k,v);},{context});
  const module=new vm.SourceTextModule(fs.readFileSync('src/config/firebase.js','utf8'),{context,importModuleDynamically:async()=>dependency});
  await module.link(()=>dependency);await module.evaluate();const {db}=module.namespace;

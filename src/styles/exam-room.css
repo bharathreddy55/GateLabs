@@ -3,7 +3,7 @@ body:has([data-exam-session]) { overflow: hidden; }
 #app:fullscreen { width: 100%; height: 100%; background: var(--ws-bg); }
 #app:fullscreen .test-room-expand { display: none; }
 .app-shell:has([data-exam-session]) > :is(.skip-link, .sidebar-backdrop, #sidebar-container),
-.app-shell:has([data-exam-session]) .app-main > :is(#layout-header, .workspace-footer),
+.app-shell:has([data-exam-session]) .app-main > :is(#layout-header, .demo-mode-notice, .workspace-footer),
 .app-shell:has([data-exam-session]) #sub-page-container > .notice,
 #rrb-cbat:has([data-exam-session]) > :not(.mock-test-library),
 #rrb-cbat:has([data-exam-session]) .mock-test-library > :not(#cbat-practice) { display: none; }

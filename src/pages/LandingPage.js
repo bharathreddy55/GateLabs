@@ -41,15 +41,34 @@ export const LandingPage = {
             <div class="landing-copy">
               <h1>Prepare for your next <em>exam.</em></h1>
               <p>Study your syllabus, sit timed mock tests, and review every answer in one place.</p>
-              <button id="hero-get-started" class="ui-button focus-action">Start preparing ${icon('arrow')}</button>
+              <div class="landing-actions">
+                <a href="#/demo" class="ui-button focus-action">Try the guest demo ${icon('arrow')}</a>
+                <button id="hero-get-started" class="ui-button landing-create">Create an account</button>
+              </div>
+              <p class="demo-availability">No account required. Sample results are ready to explore.</p>
             </div>
-            <div class="landing-preview">
-              <h2>Your exam workspace</h2>
-              <ul>
-                <li><span>${icon('book')}</span><div><h3>Syllabus and detailed notes</h3><p>Track your topics and revise with quick-recall cards.</p></div></li>
-                <li><span>${icon('edit')}</span><div><h3>Full-screen mock tests</h3><p>Practise with exam-specific timing and marking.</p></div></li>
-                <li><span>${icon('chart')}</span><div><h3>Answer review</h3><p>See explanations and revisit weak topics.</p></div></li>
-              </ul>
+            <figure class="landing-preview demo-hero-preview">
+              <img src="/demo/workspace.png" width="1440" height="1000" alt="GateLabs guest workspace with sample mock results and four exam preparation areas">
+              <figcaption>Guest workspace preview</figcaption>
+            </figure>
+          </section>
+          <section class="landing-media" aria-labelledby="walkthrough-title">
+            <h2 id="walkthrough-title">GateLabs walkthroughs</h2>
+            <div class="landing-media-grid">
+              <figure>
+                <video controls playsinline preload="none" poster="/demo/mock-room.png" aria-label="Timed mock walkthrough">
+                  <source src="/demo/timed-mock.webm" type="video/webm">
+                  <track kind="captions" src="/demo/timed-mock.vtt" srclang="en" label="English" default>
+                </video>
+                <figcaption><a href="/demo/timed-mock.webm">Start and navigate a timed mock</a></figcaption>
+              </figure>
+              <figure>
+                <video controls playsinline preload="none" poster="/demo/answer-review.png" aria-label="Sample result walkthrough">
+                  <source src="/demo/sample-result.webm" type="video/webm">
+                  <track kind="captions" src="/demo/sample-result.vtt" srclang="en" label="English" default>
+                </video>
+                <figcaption><a href="/demo/sample-result.webm">Explore a result and worked solution</a></figcaption>
+              </figure>
             </div>
           </section>
           <section class="landing-exams">

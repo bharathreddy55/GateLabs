@@ -1,6 +1,7 @@
 import { NAV_GROUPS, PAGE_TITLES, icon } from '../config/navigation.js';
 import { escapeHtml as h } from '../utils/examEngine.js';
 import { auth } from '../config/firebase';
+import { accountRoutes } from '../utils/guestDemo.js';
 import { toggleTheme, getTheme } from '../utils/theme';
 import { showToast } from '../utils/toast';
 import { getSavedPalette, applyAccentPalette, initAccentPalette } from '../utils/accentTheme';
@@ -13,19 +14,21 @@ export const Layout = {
 
     const userInitial = user.displayName ? user.displayName.charAt(0).toUpperCase() : 'B';
     const userName = user.displayName || 'Bharath';
-    const userEmail = user.email || 'aspirant@gate.edu';
+    const userEmail = user.isGuest ? 'Sample workspace' : user.email || 'aspirant@gate.edu';
+    const exitLabel = user.isGuest ? 'Exit demo' : 'Sign out';
 
     return `
-      <div class="app-shell" data-page="${activePage}">
+      <div class="app-shell" data-page="${activePage}" data-viewer="${h(user.uid)}">
         <a class="skip-link" href="#sub-page-container">Skip to content</a>
         <button class="sidebar-backdrop" id="sidebar-backdrop" aria-label="Close navigation" hidden></button>
         <aside id="sidebar-container" class="app-sidebar" aria-label="Main navigation">
           <a class="app-brand" href="#/dashboard"><span class="brand-mark" aria-hidden="true">g</span><span>GateLabs</span></a>
-          <nav class="sidebar-nav">${NAV_GROUPS.map(group=>`<div class="nav-group"><p>${group.label}</p>${group.items.map(([route,label,glyph])=>`<a href="#/${route}" class="sidebar-link ${activePage===route?'nav-active':''}" ${activePage===route?'aria-current="page"':''}>${icon(glyph)}<span>${label}</span></a>`).join('')}</div>`).join('')}</nav>
-          <div class="sidebar-footer"><div class="profile-row"><span class="profile-avatar">${h(userInitial)}</span><div><strong>${h(userName)}</strong><small>${h(userEmail)}</small></div><button id="logout-btn" aria-label="Sign out" title="Sign out">${icon('logout')}</button></div><div class="sidebar-settings"><button id="theme-studio-btn">Appearance</button><button id="settings-btn">AI settings</button></div></div>
+          <nav class="sidebar-nav">${NAV_GROUPS.map(group=>`<div class="nav-group"><p>${group.label}</p>${group.items.filter(([route])=>!user.isGuest||!accountRoutes.has(route)).map(([route,label,glyph])=>`<a href="#/${route}" class="sidebar-link ${activePage===route?'nav-active':''}" ${activePage===route?'aria-current="page"':''}>${icon(glyph)}<span>${label}</span></a>`).join('')}</div>`).join('')}</nav>
+          <div class="sidebar-footer"><div class="profile-row"><span class="profile-avatar">${h(userInitial)}</span><div><strong>${h(userName)}</strong><small>${h(userEmail)}</small></div><button id="logout-btn" aria-label="${exitLabel}" title="${exitLabel}">${icon('logout')}</button></div><div class="sidebar-settings"><button id="theme-studio-btn">Appearance</button>${user.isGuest?'':'<button id="settings-btn">AI settings</button>'}</div></div>
         </aside>
         <div class="app-main">
           <header id="layout-header" class="app-header"><div class="header-location"><button id="mobile-menu-toggle" aria-label="Open navigation" aria-controls="sidebar-container" aria-expanded="false">${icon('menu')}</button><span>Workspace <span class="breadcrumb-divider">/</span> <strong id="page-location">${PAGE_TITLES[activePage]||'GateLabs'}</strong></span></div><div class="header-actions"><a href="#/exams" class="header-exams-link">Explore exams</a><button id="layout-theme-toggle" aria-label="Toggle light and dark appearance" title="Toggle appearance">${icon('moon')}<i id="layout-theme-sun" class="hidden"></i><i id="layout-theme-moon" class="hidden"></i></button><span class="header-avatar" title="${h(userName)}">${h(userInitial)}</span></div></header>
+          ${user.isGuest?'<div class="demo-mode-notice"><span><strong>Guest demo</strong> · Sample results and new activity stay on this device.</span><button type="button" id="exit-demo-btn">Exit demo</button></div>':''}
           <main id="sub-page-container" tabindex="-1">${contentHtml}</main>
           <footer class="workspace-footer"><span>GateLabs</span><a href="#/about">About & help</a></footer>
         </div>
@@ -420,12 +423,16 @@ export const Layout = {
     });
 
     // ---- LOGOUT ----
-    document.getElementById('logout-btn')?.addEventListener('click', async () => {
-      if (confirm('Are you sure you want to sign out?')) {
+    const exit = async () => {
+      const guest = auth.currentUser?.isGuest;
+      if (guest || confirm('Are you sure you want to sign out?')) {
+        if (guest) history.replaceState(null, '', '#/');
         await auth.signOut();
-        showToast('Signed out.', 'info');
+        if (!guest) showToast('Signed out.', 'info');
         window.location.hash = '#/';
       }
-    });
+    };
+    document.getElementById('logout-btn')?.addEventListener('click', exit);
+    document.getElementById('exit-demo-btn')?.addEventListener('click', exit);
   }
 };

@@ -1,6 +1,7 @@
 import { getAttemptRecords } from '../utils/attemptRepository.js';
 import { readStored } from '../utils/safeStorage.js';
 import { auth } from '../config/firebase';
+import { accountRoutes } from '../utils/guestDemo.js';
 import { EXAM_CATALOG, icon } from '../config/navigation.js';
 import { EXAMS } from '../config/exams.js';
 import { escapeHtml as h, countdown } from '../utils/examEngine.js';
@@ -74,22 +75,27 @@ export const WorkspaceHome = {
             route:recent.route, action:'Continue preparation' }
         : { label:'Exam preparation', title:'Start with your exam.', description:'Choose an exam to see the pattern, syllabus, and practice tests.',
             route:'exams', action:'Choose an exam' };
+    const latestSample = latest.find(attempt => attempt.id.startsWith('sample-rrb-'));
+    const displayedFocus = user?.isGuest && !active && !recent && latestSample
+      ? { label:'Sample result', title:'Explore a completed mock', description:'See section-level results, retry a question, and read the worked explanation.',
+          route:`mock-test?attempt=${encodeURIComponent(latestSample.id)}`, action:'Open sample result' }
+      : focus;
 
     return `<div class="workspace-page dashboard-workspace">
       <header class="page-heading">
-        <div><h1>Welcome back${firstName ? ', ' + h(firstName) : ''}.</h1></div>
+        <div><h1>${user?.isGuest ? 'Explore GateLabs' : `Welcome back${firstName ? ', ' + h(firstName) : ''}.`}</h1></div>
         <span class="today-label">${icon('calendar')}${new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</span>
       </header>
       ${syncState === 'offline' ? '<div class="notice" role="status">Cloud history is unavailable. Showing saved device results.</div>' : ''}
       <section class="home-focus">
         <div class="home-focus-copy">
-          <span class="eyebrow">${focus.label}</span>
-          <h2>${h(focus.title)}</h2>
-          <p>${focus.description}</p>
-          <a class="ui-button focus-action" href="#/${h(focus.route)}">${focus.action} ${icon('arrow')}</a>
+          <span class="eyebrow">${displayedFocus.label}</span>
+          <h2>${h(displayedFocus.title)}</h2>
+          <p>${displayedFocus.description}</p>
+          <a class="ui-button focus-action" href="#/${h(displayedFocus.route)}">${displayedFocus.action} ${icon('arrow')}</a>
         </div>
         <nav class="home-shortcuts" aria-label="Study shortcuts">
-          ${studyLinks.map(([route, label, glyph]) => `<a href="#/${route}"><span>${icon(glyph)}</span>${label}${icon('arrow')}</a>`).join('')}
+          ${studyLinks.filter(([route])=>!user?.isGuest||!accountRoutes.has(route)).map(([route, label, glyph]) => `<a href="#/${route}"><span>${icon(glyph)}</span>${label}${icon('arrow')}</a>`).join('')}
         </nav>
       </section>
       <div class="home-stats dashboard-stats">

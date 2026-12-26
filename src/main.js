@@ -5,6 +5,7 @@ import '@fortawesome/fontawesome-free/css/solid.min.css';
 import '@fortawesome/fontawesome-free/css/regular.min.css';
 import {storageRecoveryEntries,clearStorageRecovery} from './utils/safeStorage.js';
 import { setStorageUser } from './utils/userStorage.js';
+import { accountRoutes } from './utils/guestDemo.js';
 import { auth, db } from './config/firebase';
 import { initTheme } from './utils/theme';
 import { showToast } from './utils/toast';
@@ -99,6 +100,17 @@ async function router() {
 
   // Check auth protection
   const currentUser = auth.currentUser;
+  if (hashPath === '/demo') {
+    history.replaceState(null, '', '#/dashboard');
+    if (!auth.startGuest()) router();
+    return;
+  }
+
+  if (currentUser?.isGuest && accountRoutes.has(route.name)) {
+    showToast('This feature is available with a GateLabs account.', 'info');
+    window.location.hash = '#/dashboard';
+    return;
+  }
   
   if (route.requiresAuth && !currentUser) {
     sessionStorage.setItem('gate-return-to',window.location.hash);
@@ -108,6 +120,10 @@ async function router() {
   }
 
   if (route.name === 'home' && currentUser) {
+    if (currentUser.isGuest) {
+      window.location.hash = '#/dashboard';
+      return;
+    }
     const destination=sessionStorage.getItem('gate-return-to');sessionStorage.removeItem('gate-return-to');
     window.location.hash=destination?.startsWith('#/')?destination:'#/dashboard';
     return;
@@ -119,7 +135,7 @@ async function router() {
     const loading='<div class="workspace-loading" role="status"><span></span> Opening your workspace…</div>';
     let pageContainer=appContainer;
     if(workspace){
-      if(!document.getElementById('sidebar-container')){appContainer.innerHTML=Layout.render(loading,route.name);Layout.init(route.name);}
+      if(document.querySelector('.app-shell')?.dataset.viewer!==currentUser.uid){appContainer.innerHTML=Layout.render(loading,route.name);Layout.init(route.name);}
       else Layout.updateNavigation(route.name);
       pageContainer=document.getElementById('sub-page-container');
     }
@@ -181,7 +197,7 @@ auth.onAuthStateChanged((user) => {
 window.addEventListener('DOMContentLoaded', router);
 export { router };
 
-window.addEventListener('online',()=>{invalidateAttemptHistory();if(auth.currentUser)db.retryPendingAttempts?.().catch(error=>console.warn('Sync retry pending',error));});
+window.addEventListener('online',()=>{invalidateAttemptHistory();if(auth.currentUser&&!auth.currentUser.isGuest)db.retryPendingAttempts?.().catch(error=>console.warn('Sync retry pending',error));});
 
 window.addEventListener('storage',event=>{if(event.key?.startsWith('gate_attempts:')||event.key?.startsWith('exam-results:'))invalidateAttemptHistory();});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')invalidateAttemptHistory();});
