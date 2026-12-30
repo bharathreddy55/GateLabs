@@ -322,7 +322,9 @@ try{
    await paper.getByRole('button',{name:'Start full mock'}).click({timeout:12000}).catch(async error=>{
      throw new Error(`${error.message}\nRoute: ${page.url()}\nBrowser errors: ${errors.join(' | ')}\n${(await page.locator('body').innerText()).slice(-1200)}`);
    });
-   await page.getByRole('heading',{name:`RRB Station Master CBT · Practice model ${model}`,exact:true}).waitFor();
+   // The library card has the same heading. Wait for the async launch to leave the library.
+   await page.waitForURL('**/#/mock-test',{timeout:12000});
+   await page.getByRole('heading',{name:title,exact:true}).waitFor();
    const started=await page.evaluate(async()=>{
      const {MockTest}=await import('/src/pages/ExamRunner.js');
      return {revision:MockTest.pending.paperRevision ?? null,railway:MockTest.pending.questions.filter(q=>q.id.startsWith('rrb-rail-reading-')).length};
