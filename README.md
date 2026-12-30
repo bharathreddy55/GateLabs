@@ -1,6 +1,12 @@
 # GateLabs
 
-An exam preparation workspace for GATE CS & IT, APPSC Group 2 Prelims and Mains, RRB Station Master CBT and CBAT, and SBI Clerk Prelims.
+[![Verify GateLabs](https://github.com/bharathreddy55/GateLabs/actions/workflows/ci.yml/badge.svg)](https://github.com/bharathreddy55/GateLabs/actions/workflows/ci.yml)
+
+[**Open sample results**](https://gatelabs-taupe.vercel.app/#/demo) · [Run locally](#development) · [Testing](#verification) · [Configuration](docs/ai-proxy-configuration.md)
+
+GateLabs helps candidates decide what to revise after a timed practice paper. Each attempt links the score to individual answers, explanations and topics.
+
+Supported exams include GATE CS & IT, APPSC Group 2 Prelims and Mains, RRB Station Master CBT and CBAT, and SBI Clerk Prelims.
 
 Choose an exam to find its pattern, official source links, syllabus checklist, target countdown, practice papers and progress. Each runner uses the configured exam's marking rules. Full papers and section practice are distinguished. GATE study questions support MCQ, MSQ and numeric answers.
 
@@ -8,7 +14,7 @@ Results support review links, wrong/unanswered/bookmarked filters, missed-questi
 
 ## Try GateLabs without an account
 
-Open the demo while signed out, or select **Try the guest demo** on the landing page. The workspace starts with three sample Station Master attempts and some syllabus progress. Select **Open sample result** to explore the charts and worked answers, or run a timed mock from any exam’s preparation page. Guest progress stays in your browser. The study assistant, study planner and backup, and personal study notes are available with an account. [Launch the GateLabs demo](https://gatelabs-taupe.vercel.app/#/demo)
+Open the demo while signed out, or select **Try the guest demo** on the landing page. The workspace starts with three sample Station Master attempts and some syllabus progress. Select **Open sample result** to explore the charts and worked answers, or run a timed mock from any exam’s preparation page. Guest progress stays in your browser. The study assistant, study planner and backup, and personal study notes are available with an account.
 
 ### Screenshots
 
@@ -25,6 +31,21 @@ Open the demo while signed out, or select **Try the guest demo** on the landing 
 
 Both walkthroughs have English captions in the app’s landing-page player.
 
+## How an attempt becomes a result
+
+```mermaid
+flowchart TD
+  A["Choose exam and paper"] --> B["Timed exam runner"]
+  B --> C["Apply marking rules"]
+  C --> D["Save attempt"]
+  D --> E["Guest browser storage"]
+  D --> F["Account history and sync status"]
+  E --> G["Review answers and topic trends"]
+  F --> G
+```
+
+The application uses JavaScript, Vite, Tailwind CSS, Chart.js and Firebase. See the [exam engine](src/utils/examEngine.js), [attempt repository](src/utils/attemptRepository.js), [guest fixtures](src/utils/guestDemo.js) and [Firestore rules](firestore.rules).
+
 ## Development
 
 Use Node.js 24.12 or newer and npm:
@@ -36,9 +57,25 @@ npm test
 npm run build
 ```
 
-Browser checks use declared Playwright tooling. See package scripts and the CI workflow for browser and emulator setup. External provider and production Firebase services are not needed for fixture-based checks.
+## Verification
 
-After building, run `node tests/guestDemo.browser.mjs` to verify guest entry, seeded results, local mock submission, and account data isolation.
+Install Chromium after `npm ci`. Build first because the guest test serves the compiled app.
+
+```sh
+npx playwright install chromium
+npm run build
+node tests/guestDemo.browser.mjs
+npm run test:browser:all
+npm run test:rules
+```
+
+The guest test checks the seeded attempts, answer review, mock submission and storage isolation. The separate Firestore emulator job uses Java 21. See the [CI workflow](.github/workflows/ci.yml) for Linux browser dependencies.
+
+**Regression to check:** In [run 183](https://github.com/bharathreddy55/GateLabs/actions/runs/51903079850), unit tests, the build and Firestore checks passed. The workspace test found zero railway reading items instead of four for model 17. Reproduce with `npm run test:workspace` and inspect [edition selection](src/utils/railwayPaperEdition.js) alongside [the test](tests/workspace.browser.mjs). A successful build alone does not verify the browser flows.
+
+## Deployment
+
+Publish the Vite output in `dist/` at the site root. Check `/#/demo` in a new browser profile and open a sample result. For hosted AI, deploy [the optional endpoint](api/gemini.js) separately from static assets and configure [server variables](docs/ai-proxy-configuration.md). Guest practice requires no model credentials.
 
 ## Content and operations
 

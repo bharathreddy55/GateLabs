@@ -17,6 +17,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - run: npm run build
+      - name: Verify the guest workspace and storage isolation
+        run: node tests/guestDemo.browser.mjs
       - run: npm run test:browser:all
   firestore:
     runs-on: ubuntu-latest
