@@ -71,7 +71,9 @@ npm run test:rules
 
 The guest test checks the seeded attempts, answer review, mock submission and storage isolation. The separate Firestore emulator job uses Java 21. See the [CI workflow](.github/workflows/ci.yml) for Linux browser dependencies.
 
-**Regression to check:** In [run 183](https://github.com/bharathreddy55/GateLabs/actions/runs/51903079850), unit tests, the build and Firestore checks passed. The workspace test found zero railway reading items instead of four for model 17. Reproduce with `npm run test:workspace` and inspect [edition selection](src/utils/railwayPaperEdition.js) alongside [the test](tests/workspace.browser.mjs). A successful build alone does not verify the browser flows.
+**Edition regression** · Run `npm run test:workspace` to compare an original saved attempt (model 14), an existing reading revision (model 11) and a fresh paper (model 17). The test waits for the exam route before reading the selected paper. See [edition selection](src/utils/railwayPaperEdition.js) and [the browser test](tests/workspace.browser.mjs).
+
+[Run 52699740686](https://github.com/bharathreddy55/GateLabs/actions/runs/52699740686) passed the guest flow and Firestore checks. The workspace check showed four railway items in the current edition but expected an older revision. Use the workflow badge for the latest full result.
 
 ## Deployment
 

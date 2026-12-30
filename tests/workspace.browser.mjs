@@ -313,9 +313,13 @@ try{
    const attempts=JSON.parse(localStorage.getItem(key) || '[]');
    attempts.push({id:'railway-edition-legacy',examId:'rrb',mode:'full',scope:'RRB Station Master CBT · Practice model 14',
      score:0,timestamp:new Date().toISOString()});
+   // A saved reading edition must remain available for review after a library upgrade.
+   attempts.push({id:'railway-edition-reading',examId:'rrb',mode:'full',scope:'RRB Station Master CBT · Practice model 11',
+     paperRevision:'rail-reading-v1',score:0,timestamp:new Date().toISOString()});
    localStorage.setItem(key,JSON.stringify(attempts));
  });
- for(const [model,revision] of [[14,null],[17,'rail-reading-v1']]){
+ // Cover a legacy attempt, a saved reading revision and a fresh paper separately.
+ for(const [model,revision] of [[14,null],[11,'rail-reading-v1'],[17,'station-master-diversity-v1']]){
    await page.goto('http://127.0.0.1:3011/#/rrb-station-master?tab=mocks');
    const title=`RRB Station Master CBT · Practice model ${model}`;
    const paper=page.locator('[data-panel=mocks] [data-library-card]').filter({has:page.getByRole('heading',{name:title,exact:true})});
